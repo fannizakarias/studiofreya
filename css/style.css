@@ -3924,6 +3924,19 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
 .section-custom-kapcs { display: block; margin-top: .35rem; }
 .section--booking p.section-custom { max-width: 52rem; text-wrap: pretty; }
 
+/* ── Mobil hero: a logó és a „Veszprém” felül, fekete sávon; alatta szabadon a kép, alján a két választás.
+   (Gépen a logó a középső képen ül; telefonon ott a fotón lévő alak mellkasára esett.) ── */
+@media (max-width: 900px) {
+  .hero { --mobil-fej: clamp(9.5rem, 24svh, 12rem); }
+  .hero-stage { background: #111; }
+  .hero-slides { top: var(--mobil-fej); }
+  .hero-stage::after { top: var(--mobil-fej); background: linear-gradient(to top, rgba(0,0,0,.78) 0, rgba(0,0,0,.35) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,.18) 100%); }
+  .hero-frame .hero-stage, .hero-frame .hero-stage:has(~ .hero-ajanlat) { padding-top: 0; }
+  .hero-content { flex: 1; }
+  .hero-content .hero-logo { width: min(60vw, 26svh, 260px); margin: calc(var(--mobil-fej) / 2 - min(30vw, 13svh, 130px) * .52 - 1.1rem) 0 0; filter: brightness(0) invert(1); }
+  .hero-content .hero-tagline { margin: .1rem 0 auto; font-size: clamp(1.2rem, 5vw, 1.5rem); }
+}
+
 /* ── Stúdióbérlet 2027 ── */
 .pass-ev { font-style: italic; }
 .pass-lead { max-width: 24em; margin: clamp(1.6rem, 2.8vw, 2.8rem) 0 0; font-family: var(--f-serif); font-size: clamp(1.5rem, 2.1vw, 2.3rem); font-weight: 300; line-height: 1.28; color: #fff; }

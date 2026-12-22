@@ -238,7 +238,7 @@ const teremNezet = (() => {
   const lapozo = document.createElement('div');
   lapozo.className = 'room-lapozo';
   fejlec.insertBefore(lapozo, zarGomb);
-  let sor = null, honnan = null, sajatLepes = false;
+  let sor = null, honnan = null, sajatLepes = false, mentettY = 0;
   const kepek  = () => [...sor.querySelectorAll('.room-shot')];
   const balra  = k => k.offsetLeft - kepek()[0].offsetLeft;
   /* a (legalább nagyrészt) látszó képek sorszáma: „1–2” */
@@ -287,6 +287,9 @@ const teremNezet = (() => {
   };
   function nyit(id, gomb) {
     honnan = gomb || null;
+    /* iPhone-on a body overflow: hidden nem állítja meg a háttér görgetését: ha a nézet
+       aljáról tovább húzzák, alatta lecsúszik az oldal. Ezért megjegyezzük a helyet. */
+    if (nezet.hidden) mentettY = window.scrollY;
     nezet.hidden = false;
     hatterbe(true);
     mutat(id);
@@ -298,6 +301,7 @@ const teremNezet = (() => {
     nezet.hidden = true;
     hatterbe(false);
     sajatLepes = false;
+    window.scrollTo({ top: mentettY, behavior: 'instant' });   // oda vissza, ahonnan megnyitották
     honnan?.focus({ preventScroll: true });
   };
   const bezar = () => {
@@ -497,7 +501,8 @@ const csomagos = () => st.withFanni || rendeles();
 /* stúdióbérlés megadott bérletkóddal */
 const berlettel = () => !!st.berlet && !csomagos();
 /* A bérletesek adatait a Worker a kódhoz menti: feltöltéskor és bérletes foglaláskor nem kérjük be újra. */
-const mentettAdattal = () => berlettel() || st.berletVetel === 'feltoltes';
+/* A név, e-mail, telefon a bérletből jön: bérlettel foglalva, bérlettel fizetve vagy feltöltéskor nem kérjük. */
+const mentettAdattal = () => berlettel() || berletFizetes() || st.berletVetel === 'feltoltes';
 /* a kiválasztott nap évére hány óra maradt a bérleten */
 const berletMaradt = () => Math.max(0, (st.berlet?.evek[(st.dateStr || '').slice(0, 4)] || { maradt: 0 }).maradt);
 /* Ha a foglalás hosszabb, mint ami a bérleten maradt, a többi óra a további óra díjával fizetendő. */
@@ -779,11 +784,6 @@ function modElemek() {
   $('bk-field-berlet-kod').hidden = st.berletVetel !== 'feltoltes';
   $('b-berlet-kod').required      = st.berletVetel === 'feltoltes';
 
-  const mentett = mentettAdattal();
-  $('bk-mentett').hidden = !mentett;
-  ['b-nev', 'b-email', 'b-telefon'].forEach(id => { $(id).closest('.bk-field').hidden = mentett; });
-  $('b-nev').required = $('b-email').required = !mentett;
-
   $('bk-field-szemelyek').hidden = rendeles();
   szemMezo();
   /* ajándékutalvánnyal csak stúdiófotózást lehet fizetni */
@@ -831,6 +831,15 @@ function pluszFizetes() {
   document.querySelectorAll('input[name="fizetesi_mod"]').forEach(r => { r.required = kell; });
 }
 
+/* Bérletes foglalásnál (kóddal vagy bérlettel fizetve) a személyes adatok a bérletből jönnek. */
+function adatMezok() {
+  const $ = id => document.getElementById(id);
+  const mentett = mentettAdattal();
+  $('bk-mentett').hidden = !mentett;
+  ['b-nev', 'b-email', 'b-telefon'].forEach(id => { $(id).closest('.bk-field').hidden = mentett; });
+  $('b-nev').required = $('b-email').required = !mentett;
+}
+
 /* Az utalványkód mezője csak akkor kell, ha ajándékutalvánnyal fizetnek.
    Ilyenkor számlázási adat sem kell: az utalvány már ki van fizetve. */
 const berletFizetes = () => !csomagos() && !berlettel() && document.getElementById('b-fizetes-berlet').checked;
@@ -841,6 +850,7 @@ function kodMezo() {
   const berletFiz = berletFizetes();
   document.getElementById('bk-field-fiz-berlet').hidden = !berletFiz;
   document.getElementById('b-fiz-berlet-kod').required = berletFiz;
+  adatMezok();
   const kifizetve = kell || berletFiz || berlettel() || mentettAdattal();   // nincs mit számlázni, vagy megvannak az adatok
   document.getElementById('bk-billing').hidden = kifizetve;
   ['b-szamla-nev', 'b-iranyitoszam', 'b-telepules', 'b-kozterulet', 'b-hazszam']
