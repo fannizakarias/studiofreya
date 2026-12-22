@@ -886,6 +886,44 @@
             <input type="hidden" name="ar" id="hidden-price" />
             <input type="hidden" name="datum" id="hidden-date" />
             <input type="hidden" name="idopont" id="hidden-time" />
+            <p class="bk-form-section-title" id="bk-payment-title">Fizetési mód</p>
+            <p class="bk-gift-pay" id="bk-gift-pay" hidden>Az utalvány árát előre, <strong>átutalással</strong> kell kifizetni. A számlaszámot a megrendelés után e-mailben küldjük.</p>
+            <p class="bk-gift-pay" id="bk-berlet-pay" hidden>A bérlet árát előre, <strong>átutalással</strong> kell kifizetni. A számlaszámot a megrendelés után e-mailben küldjük.</p>
+            <div class="bk-radio-group" id="bk-payment-group">
+              <label class="bk-radio-wrap" for="b-fizetes-keszpenz">
+                <input type="radio" class="bk-radio-input" id="b-fizetes-keszpenz" name="fizetesi_mod" value="Készpénz" required />
+                <span class="bk-radio-box"></span>
+                <span class="bk-radio-text">Készpénz</span>
+              </label>
+              <label class="bk-radio-wrap" for="b-fizetes-atutalas">
+                <input type="radio" class="bk-radio-input" id="b-fizetes-atutalas" name="fizetesi_mod" value="Átutalás" required />
+                <span class="bk-radio-box"></span>
+                <span class="bk-radio-text">Átutalás</span>
+              </label>
+              <label class="bk-radio-wrap" for="b-fizetes-utalvany" id="bk-pay-utalvany" hidden>
+                <input type="radio" class="bk-radio-input" id="b-fizetes-utalvany" name="fizetesi_mod" value="Ajándékutalvány" required />
+                <span class="bk-radio-box"></span>
+                <span class="bk-radio-text">Ajándékutalvány</span>
+              </label>
+              <label class="bk-radio-wrap" for="b-fizetes-berlet" id="bk-pay-berlet" hidden>
+                <input type="radio" class="bk-radio-input" id="b-fizetes-berlet" name="fizetesi_mod" value="Stúdióbérlet" required />
+                <span class="bk-radio-box"></span>
+                <span class="bk-radio-text">Stúdióbérlet</span>
+              </label>
+            </div>
+            <div class="bk-field bk-field--full bk-kod-field" id="bk-field-fiz-berlet" hidden>
+              <label for="b-fiz-berlet-kod">Bérletkód *</label>
+              <div class="bk-kod-sor">
+                <input type="text" id="b-fiz-berlet-kod" placeholder="SB-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="bk-fiz-berlet-hiba" />
+                <button type="button" class="btn" id="bk-fiz-berlet-ok">Megadom</button>
+              </div>
+              <p class="bk-pass-hiba" id="bk-fiz-berlet-hiba" role="alert" hidden></p>
+            </div>
+            <div class="bk-field bk-field--full bk-kod-field" id="bk-field-kod" hidden>
+              <label for="b-utalvany-kod">Ajándékutalvány kódja * <span class="bk-field-hint">(az utalványon találod)</span></label>
+              <input type="text" id="b-utalvany-kod" name="utalvany_kod" placeholder="SF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" />
+            </div>
+
             <p class="bk-mentett" id="bk-mentett" hidden>A bérletednél megadott adataidat használjuk, nem kell újra beírnod őket. Ha megváltoztak, írj nekünk: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> <button type="button" class="bk-pass-link" id="bk-mentett-le">Bérlet nélkül foglalok</button></p>
             <div class="bk-form-grid">
               <div class="bk-field">
@@ -958,44 +996,6 @@
                 <label for="b-megjegyzes">Megjegyzés</label>
                 <textarea id="b-megjegyzes" name="megjegyzes" rows="3" placeholder="Egyéb kívánságok, kérdések..."></textarea>
               </div>
-            </div>
-
-            <p class="bk-form-section-title" id="bk-payment-title">Fizetési mód</p>
-            <p class="bk-gift-pay" id="bk-gift-pay" hidden>Az utalvány árát előre, <strong>átutalással</strong> kell kifizetni. A számlaszámot a megrendelés után e-mailben küldjük.</p>
-            <p class="bk-gift-pay" id="bk-berlet-pay" hidden>A bérlet árát előre, <strong>átutalással</strong> kell kifizetni. A számlaszámot a megrendelés után e-mailben küldjük.</p>
-            <div class="bk-radio-group" id="bk-payment-group">
-              <label class="bk-radio-wrap" for="b-fizetes-keszpenz">
-                <input type="radio" class="bk-radio-input" id="b-fizetes-keszpenz" name="fizetesi_mod" value="Készpénz" required />
-                <span class="bk-radio-box"></span>
-                <span class="bk-radio-text">Készpénz</span>
-              </label>
-              <label class="bk-radio-wrap" for="b-fizetes-atutalas">
-                <input type="radio" class="bk-radio-input" id="b-fizetes-atutalas" name="fizetesi_mod" value="Átutalás" required />
-                <span class="bk-radio-box"></span>
-                <span class="bk-radio-text">Átutalás</span>
-              </label>
-              <label class="bk-radio-wrap" for="b-fizetes-utalvany" id="bk-pay-utalvany" hidden>
-                <input type="radio" class="bk-radio-input" id="b-fizetes-utalvany" name="fizetesi_mod" value="Ajándékutalvány" required />
-                <span class="bk-radio-box"></span>
-                <span class="bk-radio-text">Ajándékutalvány</span>
-              </label>
-              <label class="bk-radio-wrap" for="b-fizetes-berlet" id="bk-pay-berlet" hidden>
-                <input type="radio" class="bk-radio-input" id="b-fizetes-berlet" name="fizetesi_mod" value="Stúdióbérlet" required />
-                <span class="bk-radio-box"></span>
-                <span class="bk-radio-text">Stúdióbérlet</span>
-              </label>
-            </div>
-            <div class="bk-field bk-field--full bk-kod-field" id="bk-field-fiz-berlet" hidden>
-              <label for="b-fiz-berlet-kod">Bérletkód *</label>
-              <div class="bk-kod-sor">
-                <input type="text" id="b-fiz-berlet-kod" placeholder="SB-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="bk-fiz-berlet-hiba" />
-                <button type="button" class="btn" id="bk-fiz-berlet-ok">Megadom</button>
-              </div>
-              <p class="bk-pass-hiba" id="bk-fiz-berlet-hiba" role="alert" hidden></p>
-            </div>
-            <div class="bk-field bk-field--full bk-kod-field" id="bk-field-kod" hidden>
-              <label for="b-utalvany-kod">Ajándékutalvány kódja * <span class="bk-field-hint">(az utalványon találod)</span></label>
-              <input type="text" id="b-utalvany-kod" name="utalvany_kod" placeholder="SF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" />
             </div>
 
             <div id="bk-billing">

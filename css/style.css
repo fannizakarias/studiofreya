@@ -3937,6 +3937,33 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
   .hero-content .hero-tagline { margin: .1rem 0 auto; font-size: clamp(1.2rem, 5vw, 1.5rem); }
 }
 
+/* A fizetési mód az űrlap tetején: alatta kis térköz a személyes adatok előtt */
+.bk-mentett + .bk-form-grid { margin-top: 1.4rem; }
+
+/* Foglalás gépen: a naptár és az időpontok egy képernyőn — két oszlopban az időpontok, laposabb napok */
+@media (min-width: 641px) {
+  .bk-slots-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: .5rem; }
+  .bk-slots-list > .bk-no-slots, .bk-slots-list > .bk-slots-placeholder { grid-column: 1 / -1; }
+  .bk-slots-list .bk-slot { padding: .8rem 1rem; gap: .7rem; }
+  .bk-slots-list .bk-slot-time { font-size: 1.05rem; white-space: nowrap; }
+  .bk-slots-list .bk-slot-label { font-size: .9rem; white-space: nowrap; }
+  .bk-cal-grid .bk-cal-day { aspect-ratio: auto; height: clamp(3.1rem, 6.2vh, 3.8rem); }
+  .bk-slots-header { padding-top: 1.6rem; }
+}
+/* keskenyebb gépi nézetben (két oszlopban nem fér ki egy sorba): felül az idő, alatta a felirat */
+@media (min-width: 641px) and (max-width: 1260px) {
+  .bk-slots-list .bk-slot { position: relative; flex-direction: column; align-items: flex-start; gap: .15rem; padding: .75rem .9rem; }
+  .bk-slots-list .bk-slot-dot { position: absolute; bottom: .85rem; right: .8rem; }
+}
+/* A „Tovább” sáv a képernyő aljára tapad: a hidden túlcsordulás ezt megakadályozta, a clip ugyanúgy vág, de nem */
+.bk-widget { overflow: clip; }
+
+/* Naptár telefonon: a pöttyös napok (szám + pötty) nem lehetnek magasabbak a cellánál —
+   a négyzetes cella különben kiszélesedett, és a vasárnap kilógott a jobb szélen */
+.bk-cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.bk-cal-grid .bk-cal-day { min-width: 0; }
+@media (max-width: 640px) { .bk-cal-day .bk-day-num { line-height: 1.1; } }
+
 /* ── Stúdióbérlet 2027 ── */
 .pass-ev { font-style: italic; }
 .pass-lead { max-width: 24em; margin: clamp(1.6rem, 2.8vw, 2.8rem) 0 0; font-family: var(--f-serif); font-size: clamp(1.5rem, 2.1vw, 2.3rem); font-weight: 300; line-height: 1.28; color: #fff; }
