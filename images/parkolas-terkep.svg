@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1000 734" role="img" aria-label="Térkép a Studio Freya környéki parkolóhelyekről" xmlns="http://www.w3.org/2000/svg">
-<rect width="100%" height="100%" fill="#e7e4de"/>
-<g fill="none" stroke="#d6d2ca" stroke-linecap="round" stroke-linejoin="round">
+<rect width="100%" height="100%" fill="#eceae5"/>
+<g fill="none" stroke="#cfccc5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M935.7 -63.9 L1039.0 -132.3 L1048.9 -140.2 L1052.1 -152.7 L1048.5 -163.5 L1041.3 -170.6 L1029.8 -172.9 L1016.9 -169.4 L912.6 -100.6" stroke-width="4.2"/>
 <path d="M922.3 406.3 L954.2 403.5 L983.1 401.0 L1010.2 398.5 L1014.8 398.0 L1065.8 393.4 L1071.3 392.9 L1086.6 391.5 L1159.9 384.3 L1170.3 382.7 L1186.0 377.2 L1203.7 370.2" stroke-width="4.2"/>
 <path d="M687.5 763.8 L699.4 745.0 L705.5 727.3 L707.0 716.4 L704.0 685.1 L702.2 669.0 L700.6 653.1 L703.4 649.3 L738.1 642.8 L746.3 641.3 L792.3 631.5 L868.8 622.1 L918.8 618.6 L934.5 642.3" stroke-width="4.2"/>
@@ -36,7 +36,7 @@
 <path d="M-95.1 40.0 L-84.5 28.1" stroke-width="4.2"/>
 <path d="M329.4 344.0 L334.5 344.5 L374.2 348.3" stroke-width="4.2"/>
 </g>
-<g fill="none" stroke="#faf9f7" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
 <path d="M935.7 -63.9 L1039.0 -132.3 L1048.9 -140.2 L1052.1 -152.7 L1048.5 -163.5 L1041.3 -170.6 L1029.8 -172.9 L1016.9 -169.4 L912.6 -100.6" stroke-width="2.6"/>
 <path d="M922.3 406.3 L954.2 403.5 L983.1 401.0 L1010.2 398.5 L1014.8 398.0 L1065.8 393.4 L1071.3 392.9 L1086.6 391.5 L1159.9 384.3 L1170.3 382.7 L1186.0 377.2 L1203.7 370.2" stroke-width="2.6"/>
 <path d="M687.5 763.8 L699.4 745.0 L705.5 727.3 L707.0 716.4 L704.0 685.1 L702.2 669.0 L700.6 653.1 L703.4 649.3 L738.1 642.8 L746.3 641.3 L792.3 631.5 L868.8 622.1 L918.8 618.6 L934.5 642.3" stroke-width="2.6"/>
@@ -72,7 +72,7 @@
 <path d="M-95.1 40.0 L-84.5 28.1" stroke-width="2.6"/>
 <path d="M329.4 344.0 L334.5 344.5 L374.2 348.3" stroke-width="2.6"/>
 </g>
-<g fill="none" stroke="#d6d2ca" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5">
+<g fill="none" stroke="#cfccc5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5">
 <path d="M373.3 690.5 L374.9 680.3 L379.8 671.4 L389.3 665.1 L404.5 664.0 L469.5 663.1 L519.9 677.1 L598.3 718.1 L642.4 748.2 L684.4 777.0 L845.1 883.8 L870.9 892.8 L876.7 894.8" stroke-width="3.0"/>
 <path d="M94.4 277.9 L76.1 267.1 L55.6 254.0 L23.9 237.7 L24.3 233.0 L24.7 226.9 L5.0 222.0 L15.4 170.1 L6.3 167.9 L16.7 127.3 L23.7 133.6 L28.5 136.6 L59.3 150.1 L61.5 155.4 L67.1 157.3 L74.4 161.9 L99.5 183.0 L125.0 204.4 L163.4 169.3 L170.2 163.0 L196.1 137.6 L201.6 132.2 L182.7 113.0 L187.0 100.1 L191.2 96.0 L207.5 105.3 L209.9 103.9 L229.4 144.2 L237.4 166.8 L241.4 197.7 L245.6 230.9 L248.2 230.5 L250.7 254.6 L252.9 281.8 L251.7 281.9 L253.9 313.2 L252.7 313.2 L252.7 323.0 L238.8 323.1 L220.6 323.8 L205.9 335.8 L192.9 324.2 L170.5 312.5 L144.4 304.2 L94.4 277.9" stroke-width="5.6"/>
 <path d="M70.8 -92.4 L77.1 -49.6 L85.5 -16.8 L91.3 0.5 L101.9 13.0" stroke-width="3.0"/>
@@ -241,7 +241,7 @@
 <path d="M-74.8 108.0 L-82.7 113.4" stroke-width="3.0"/>
 <path d="M-66.6 103.5 L-74.8 108.0" stroke-width="3.0"/>
 </g>
-<g fill="none" stroke="#faf9f7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5">
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5">
 <path d="M373.3 690.5 L374.9 680.3 L379.8 671.4 L389.3 665.1 L404.5 664.0 L469.5 663.1 L519.9 677.1 L598.3 718.1 L642.4 748.2 L684.4 777.0 L845.1 883.8 L870.9 892.8 L876.7 894.8" stroke-width="1.4"/>
 <path d="M94.4 277.9 L76.1 267.1 L55.6 254.0 L23.9 237.7 L24.3 233.0 L24.7 226.9 L5.0 222.0 L15.4 170.1 L6.3 167.9 L16.7 127.3 L23.7 133.6 L28.5 136.6 L59.3 150.1 L61.5 155.4 L67.1 157.3 L74.4 161.9 L99.5 183.0 L125.0 204.4 L163.4 169.3 L170.2 163.0 L196.1 137.6 L201.6 132.2 L182.7 113.0 L187.0 100.1 L191.2 96.0 L207.5 105.3 L209.9 103.9 L229.4 144.2 L237.4 166.8 L241.4 197.7 L245.6 230.9 L248.2 230.5 L250.7 254.6 L252.9 281.8 L251.7 281.9 L253.9 313.2 L252.7 313.2 L252.7 323.0 L238.8 323.1 L220.6 323.8 L205.9 335.8 L192.9 324.2 L170.5 312.5 L144.4 304.2 L94.4 277.9" stroke-width="4.0"/>
 <path d="M70.8 -92.4 L77.1 -49.6 L85.5 -16.8 L91.3 0.5 L101.9 13.0" stroke-width="1.4"/>
@@ -410,7 +410,7 @@
 <path d="M-74.8 108.0 L-82.7 113.4" stroke-width="1.4"/>
 <path d="M-66.6 103.5 L-74.8 108.0" stroke-width="1.4"/>
 </g>
-<g fill="none" stroke="#d6d2ca" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#cfccc5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M336.6 552.6 L345.8 584.8 L360.3 626.2 L362.5 634.1 L363.2 646.7" stroke-width="7.6"/>
 <path d="M333.1 474.9 L334.4 459.5 L333.8 451.8 L333.5 448.7" stroke-width="7.6"/>
 <path d="M237.5 348.2 L256.9 385.7 L261.3 393.5 L267.5 404.5" stroke-width="7.6"/>
@@ -466,7 +466,7 @@
 <path d="M45.7 209.9 L45.2 206.6 L43.6 203.6 L38.2 191.1" stroke-width="7.6"/>
 <path d="M24.5 212.0 L25.8 215.4 L28.2 218.2 L31.4 220.1 L35.0 220.7 L38.6 220.1 L41.5 218.5 L43.8 216.1 L45.3 213.2 L45.7 209.9" stroke-width="7.6"/>
 </g>
-<g fill="none" stroke="#faf9f7" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
 <path d="M336.6 552.6 L345.8 584.8 L360.3 626.2 L362.5 634.1 L363.2 646.7" stroke-width="6.0"/>
 <path d="M333.1 474.9 L334.4 459.5 L333.8 451.8 L333.5 448.7" stroke-width="6.0"/>
 <path d="M237.5 348.2 L256.9 385.7 L261.3 393.5 L267.5 404.5" stroke-width="6.0"/>
@@ -522,7 +522,7 @@
 <path d="M45.7 209.9 L45.2 206.6 L43.6 203.6 L38.2 191.1" stroke-width="6.0"/>
 <path d="M24.5 212.0 L25.8 215.4 L28.2 218.2 L31.4 220.1 L35.0 220.7 L38.6 220.1 L41.5 218.5 L43.8 216.1 L45.3 213.2 L45.7 209.9" stroke-width="6.0"/>
 </g>
-<g fill="none" stroke="#d6d2ca" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#cfccc5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M434.8 646.3 L451.4 647.7 L471.8 650.6 L515.5 662.5 L546.1 675.7 L568.1 688.5 L579.4 695.5 L601.9 709.2 L610.2 714.4 L649.8 739.8 L687.5 763.8" stroke-width="10.6"/>
 <path d="M390.2 923.9 L389.2 893.0 L387.2 876.4 L373.4 796.7 L366.5 757.1 L366.3 755.5 L365.5 750.8 L354.9 690.2" stroke-width="9.1"/>
 <path d="M1032.1 807.6 L1084.3 764.8 L1095.3 755.6" stroke-width="10.6"/>
@@ -535,7 +535,7 @@
 <path d="M687.5 763.8 L799.1 835.0 L827.7 846.4 L858.5 856.1 L868.5 859.2" stroke-width="10.6"/>
 <path d="M354.9 690.2 L363.2 646.7" stroke-width="9.1"/>
 </g>
-<g fill="none" stroke="#faf9f7" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
 <path d="M434.8 646.3 L451.4 647.7 L471.8 650.6 L515.5 662.5 L546.1 675.7 L568.1 688.5 L579.4 695.5 L601.9 709.2 L610.2 714.4 L649.8 739.8 L687.5 763.8" stroke-width="9.0"/>
 <path d="M390.2 923.9 L389.2 893.0 L387.2 876.4 L373.4 796.7 L366.5 757.1 L366.3 755.5 L365.5 750.8 L354.9 690.2" stroke-width="7.5"/>
 <path d="M1032.1 807.6 L1084.3 764.8 L1095.3 755.6" stroke-width="9.0"/>
@@ -548,42 +548,35 @@
 <path d="M687.5 763.8 L799.1 835.0 L827.7 846.4 L858.5 856.1 L868.5 859.2" stroke-width="9.0"/>
 <path d="M354.9 690.2 L363.2 646.7" stroke-width="7.5"/>
 </g>
-<g font-family="DM Sans, system-ui, sans-serif" font-size="14" fill="#8a877f" text-anchor="middle">
-<text transform="translate(298.8 471.8) rotate(65.1)" x="10" y="-6" text-anchor="start" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Rákóczi Ferenc utca</text>
-<text transform="translate(714.7 505.9) rotate(-6.6)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Kossuth Lajos utca</text>
-<text transform="translate(837.9 128.3) rotate(-14.2)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Bagolyvári út</text>
-<text transform="translate(337.1 176.5) rotate(85.3)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Buhim utca</text>
-<text transform="translate(415.7 229.8) rotate(-76.7)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Thököly Imre utca</text>
-<text transform="translate(121.9 353.1) rotate(18.7)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Vas Gereben utca</text>
-<text transform="translate(103.2 565.3) rotate(65.0)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Szeglethy György utca</text>
-<text transform="translate(527.3 667.5) rotate(23.3)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Brusznyai Árpád utca</text>
-<text transform="translate(198.8 562.3) rotate(-9.8)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Virág Benedek utca</text>
-<text transform="translate(424.2 496.0) rotate(-75.3)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Kereszt utca</text>
-<text transform="translate(284.0 680.5) rotate(-27.5)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Óvári Ferenc út</text>
-<text transform="translate(94.3 65.7) rotate(-82.0)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Ányos Pál utca</text>
-<text transform="translate(506.3 58.9) rotate(-55.7)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Galamb utca</text>
-<text transform="translate(897.4 437.6) rotate(85.9)" x="0" y="-6" text-anchor="middle" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Főposta tér</text>
+<g font-family="DM Sans, system-ui, sans-serif" font-size="14" fill="#6f6f6f" text-anchor="middle">
+<text transform="translate(298.8 471.8) rotate(65.1)" x="10" y="-6" text-anchor="start" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Rákóczi Ferenc utca</text>
+<text transform="translate(714.7 505.9) rotate(-6.6)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Kossuth Lajos utca</text>
+<text transform="translate(837.9 128.3) rotate(-14.2)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Bagolyvári út</text>
+<text transform="translate(337.1 176.5) rotate(85.3)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Buhim utca</text>
+<text transform="translate(415.7 229.8) rotate(-76.7)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Thököly Imre utca</text>
+<text transform="translate(121.9 353.1) rotate(18.7)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Vas Gereben utca</text>
+<text transform="translate(103.2 565.3) rotate(65.0)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Szeglethy György utca</text>
+<text transform="translate(527.3 667.5) rotate(23.3)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Brusznyai Árpád utca</text>
+<text transform="translate(198.8 562.3) rotate(-9.8)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Virág Benedek utca</text>
+<text transform="translate(424.2 496.0) rotate(-75.3)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Kereszt utca</text>
+<text transform="translate(284.0 680.5) rotate(-27.5)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Óvári Ferenc út</text>
+<text transform="translate(94.3 65.7) rotate(-82.0)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Ányos Pál utca</text>
+<text transform="translate(506.3 58.9) rotate(-55.7)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Galamb utca</text>
+<text transform="translate(897.4 437.6) rotate(85.9)" x="0" y="-6" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Főposta tér</text>
 </g>
 <g font-family="DM Sans, system-ui, sans-serif">
-<circle cx="229.0" cy="241.7" r="15.0" fill="#4a6251" stroke="#faf9f7" stroke-width="2.0"/>
-<text x="229.0" y="247.2" text-anchor="middle" font-size="17" fill="#f6f5f2">1</text>
-<text x="229.0" y="215.7" text-anchor="middle" font-size="16" fill="#1a1916" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Óváros tér</text>
-<circle cx="483.9" cy="454.9" r="15.0" fill="#4a6251" stroke="#faf9f7" stroke-width="2.0"/>
-<text x="483.9" y="460.4" text-anchor="middle" font-size="17" fill="#f6f5f2">2</text>
-<text x="506.9" y="451.9" text-anchor="start" font-size="16" fill="#1a1916" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Fortuna udvar</text>
-<circle cx="654.8" cy="286.7" r="15.0" fill="#4a6251" stroke="#faf9f7" stroke-width="2.0"/>
-<text x="654.8" y="292.2" text-anchor="middle" font-size="17" fill="#f6f5f2">3</text>
-<text x="677.8" y="275.7" text-anchor="start" font-size="16" fill="#1a1916" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Bagolyvári</text>
-<text x="677.8" y="292.7" text-anchor="start" font-size="16" fill="#1a1916" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">parkolóház</text>
-<circle cx="150.0" cy="627.8" r="15.0" fill="#4a6251" stroke="#faf9f7" stroke-width="2.0"/>
-<text x="150.0" y="633.3" text-anchor="middle" font-size="17" fill="#f6f5f2">4</text>
-<text x="150.0" y="661.8" text-anchor="middle" font-size="16" fill="#1a1916" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Szeglethy utcai</text>
-<text x="150.0" y="678.8" text-anchor="middle" font-size="16" fill="#1a1916" stroke="#faf9f7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">mélygarázs</text>
+<circle cx="229.0" cy="241.7" r="15.0" fill="#111111" stroke="#ffffff" stroke-width="2.0"/>
+<text x="229.0" y="247.2" text-anchor="middle" font-size="17" fill="#ffffff">1</text>
+<text x="229.0" y="215.7" text-anchor="middle" font-size="16" fill="#111111" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Óváros tér</text>
+<circle cx="483.9" cy="454.9" r="15.0" fill="#111111" stroke="#ffffff" stroke-width="2.0"/>
+<text x="483.9" y="460.4" text-anchor="middle" font-size="17" fill="#ffffff">2</text>
+<text x="506.9" y="451.9" text-anchor="start" font-size="16" fill="#111111" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Fortuna udvar</text>
+<circle cx="654.8" cy="286.7" r="15.0" fill="#111111" stroke="#ffffff" stroke-width="2.0"/>
+<text x="654.8" y="292.2" text-anchor="middle" font-size="17" fill="#ffffff">3</text>
+<text x="677.8" y="275.7" text-anchor="start" font-size="16" fill="#111111" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Bagolyvári</text>
+<text x="677.8" y="292.7" text-anchor="start" font-size="16" fill="#111111" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">parkolóház</text>
 </g>
-<circle cx="287.3" cy="407.9" r="27.0" fill="none" stroke="#1a1916" stroke-width="1" opacity=".3"/>
-<circle cx="287.3" cy="407.9" r="9.0" fill="#1a1916" stroke="#faf9f7" stroke-width="2.0"/>
-<text x="287.3" y="369.9" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" fill="#1a1916" stroke="#faf9f7" stroke-width="4.0" stroke-linejoin="round" paint-order="stroke">Studio Freya</text>
-<g stroke="#8a877f" stroke-width="1.5"><path d="M28 708 L240.8 708"/><path d="M28 704 L28 712"/><path d="M240.8 704 L240.8 712"/></g>
-<text x="28" y="698" font-family="DM Sans, system-ui, sans-serif" font-size="13" fill="#8a877f">100 m</text>
-<text x="986" y="720" text-anchor="end" font-family="DM Sans, system-ui, sans-serif" font-size="12" fill="#8a877f">OpenStreetMap</text>
+<circle cx="287.3" cy="407.9" r="27.0" fill="none" stroke="#111111" stroke-width="1" opacity=".3"/>
+<circle cx="287.3" cy="407.9" r="9.0" fill="#111111" stroke="#ffffff" stroke-width="2.0"/>
+<text x="287.3" y="369.9" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" fill="#111111" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" paint-order="stroke">Studio Freya</text>
 </svg>

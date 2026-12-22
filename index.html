@@ -89,7 +89,7 @@
             "closes": "18:00"
           }
         ],
-        "priceRange": "10 000 – 65 000 Ft",
+        "priceRange": "10 000 – 70 000 Ft",
         "currenciesAccepted": "HUF",
         "paymentAccepted": "Cash, Bank Transfer",
         "image": "https://studiofreya.hu/images/studio/web/IMG_1930.jpg",
@@ -108,7 +108,7 @@
             {
               "@type": "Offer",
               "name": "Stúdióbérlés",
-              "description": "Az első óra 10 000 Ft, minden további megkezdett óra 8 000 Ft. Az ár a teljes felszerelés használatát is tartalmazza: világítás, hátterek, berendezett enteriőr.",
+              "description": "A 2026. december 31-ig leadott foglalásoknál az első óra 10 000 Ft, minden további megkezdett óra 8 000 Ft, 2027-es időpontra is. 2027. január 1-jétől az első óra 13 000 Ft, minden további megkezdett óra 11 000 Ft. Az ár a teljes felszerelés használatát is tartalmazza: világítás, hátterek, berendezett enteriőr.",
               "itemOffered": {
                 "@type": "Service",
                 "name": "Stúdióbérlés"
@@ -119,6 +119,7 @@
                   "name": "Első óra",
                   "price": 10000,
                   "priceCurrency": "HUF",
+                  "validThrough": "2026-12-31",
                   "referenceQuantity": {
                     "@type": "QuantitativeValue",
                     "value": 1,
@@ -130,6 +131,31 @@
                   "name": "Minden további megkezdett óra",
                   "price": 8000,
                   "priceCurrency": "HUF",
+                  "validThrough": "2026-12-31",
+                  "referenceQuantity": {
+                    "@type": "QuantitativeValue",
+                    "value": 1,
+                    "unitCode": "HUR"
+                  }
+                },
+                {
+                  "@type": "UnitPriceSpecification",
+                  "name": "Első óra",
+                  "price": 13000,
+                  "priceCurrency": "HUF",
+                  "validFrom": "2027-01-01",
+                  "referenceQuantity": {
+                    "@type": "QuantitativeValue",
+                    "value": 1,
+                    "unitCode": "HUR"
+                  }
+                },
+                {
+                  "@type": "UnitPriceSpecification",
+                  "name": "Minden további megkezdett óra",
+                  "price": 11000,
+                  "priceCurrency": "HUF",
+                  "validFrom": "2027-01-01",
                   "referenceQuantity": {
                     "@type": "QuantitativeValue",
                     "value": 1,
@@ -142,8 +168,10 @@
               "@type": "Offer",
               "name": "Stúdiófotózás – Kis csomag",
               "description": "30 perces fotózás · 10 retusált kép. A csomag a stúdió használatát is tartalmazza.",
-              "price": 25000,
-              "priceCurrency": "HUF",
+              "priceSpecification": [
+                { "@type": "PriceSpecification", "price": 25000, "priceCurrency": "HUF", "validThrough": "2026-12-31" },
+                { "@type": "PriceSpecification", "price": 30000, "priceCurrency": "HUF", "validFrom": "2027-01-01" }
+              ],
               "itemOffered": {
                 "@type": "Service",
                 "name": "Stúdiófotózás Zakariás Fannival – Kis csomag",
@@ -156,8 +184,10 @@
               "@type": "Offer",
               "name": "Stúdiófotózás – Közepes csomag",
               "description": "60 perces fotózás · 20 retusált kép. A csomag a stúdió használatát is tartalmazza.",
-              "price": 45000,
-              "priceCurrency": "HUF",
+              "priceSpecification": [
+                { "@type": "PriceSpecification", "price": 45000, "priceCurrency": "HUF", "validThrough": "2026-12-31" },
+                { "@type": "PriceSpecification", "price": 50000, "priceCurrency": "HUF", "validFrom": "2027-01-01" }
+              ],
               "itemOffered": {
                 "@type": "Service",
                 "name": "Stúdiófotózás Zakariás Fannival – Közepes csomag",
@@ -170,14 +200,28 @@
               "@type": "Offer",
               "name": "Stúdiófotózás – Nagy csomag",
               "description": "90 perces fotózás · 30 retusált kép. A csomag a stúdió használatát is tartalmazza.",
-              "price": 65000,
-              "priceCurrency": "HUF",
+              "priceSpecification": [
+                { "@type": "PriceSpecification", "price": 65000, "priceCurrency": "HUF", "validThrough": "2026-12-31" },
+                { "@type": "PriceSpecification", "price": 70000, "priceCurrency": "HUF", "validFrom": "2027-01-01" }
+              ],
               "itemOffered": {
                 "@type": "Service",
                 "name": "Stúdiófotózás Zakariás Fannival – Nagy csomag",
                 "provider": {
                   "@id": "https://www.studiofreya.hu/#zakarias-fanni"
                 }
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Stúdióbérlet",
+              "description": "5 óra stúdióbérlés. Egy naptári évre szól, ugyanarra a kódra újratölthető.",
+              "price": 55000,
+              "priceCurrency": "HUF",
+              "validFrom": "2027-01-01",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Stúdióbérlet – 5 óra"
               }
             }
           ]
@@ -219,7 +263,15 @@
             "name": "Mennyibe kerül a stúdióbérlés?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Az első óra 10 000 Ft, minden további megkezdett óra 8 000 Ft. Az ár a teljes felszerelés használatát is tartalmazza: világítás, hátterek, berendezett enteriőr. Fizetni a foglalás napján lehet, készpénzben a helyszínen vagy banki átutalással."
+              "text": "A 2026. december 31-ig leadott foglalásoknál az első óra 10 000 Ft, minden további megkezdett óra 8 000 Ft, 2027-es időpontra is. 2027. január 1-jétől az első óra 13 000 Ft, minden további megkezdett óra 11 000 Ft. Az ár a teljes felszerelés használatát is tartalmazza: világítás, hátterek, berendezett enteriőr. Fizetni a foglalás napján lehet, készpénzben a helyszínen vagy banki átutalással."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hogyan működik a stúdióbérlet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A stúdióbérlet 55 000 Ft, és 5 óra stúdióbérlést tartalmaz, amelyet egyben vagy több foglalásra elosztva is felhasználhatsz. A foglalási felületen a Stúdióbérlet gombbal rendelheted meg, és előre, átutalással kell kifizetned. A befizetés után 1 munkanapon belül e-mailben küldjük a saját kódodat, amelyet foglaláskor kell megadnod. Ha elfogynak az órák, ugyanazt a kódot újra feltöltheted. Egy bérlet egy naptári évre szól: a 2027. évi bérlettel 2027-es időpontokat foglalhatsz, a fel nem használt órák az év végén elvesznek. A november–decemberi, karácsonyi időpontokat bérlettel már augusztus 1-jétől lefoglalhatod, bérlet nélkül szeptember 1-jétől."
             }
           },
           {
@@ -243,7 +295,7 @@
             "name": "Mikor kapom meg a retusált képeket?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A fotózás után Fanni előválogatja a képeket, és a nyers felvételeket online galériában (Pixieset) megosztja veled. Ebből a megosztástól számított 7 napon belül kiválasztod a csomagodnak megfelelő számú képet. A retusált képeket a választásodat követő 14 munkanapon belül kapod meg, szintén online galériában. Extra retusált képet 1000 Ft/db áron rendelhetsz."
+              "text": "A fotózás után Fanni előválogatja a képeket, és a nyers felvételeket online galériában (Pixieset) megosztja veled. Ebből a megosztástól számított 7 napon belül kiválasztod a csomagodnak megfelelő számú képet. A retusált képeket a választásodat követő 14 munkanapon belül kapod meg, szintén online galériában. Extra retusált képet a 2026. december 31-ig leadott foglalásoknál 1&nbsp;000&nbsp;Ft/db, utána 1&nbsp;500&nbsp;Ft/db áron rendelhetsz."
             }
           },
           {
@@ -302,7 +354,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -318,7 +370,7 @@
       </button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#studio">A stúdió</a></li>
-        <li><a href="#fotos">A fotós</a></li>
+        <li><a href="#fotos">Stúdiófotózás</a></li>
         <li><a href="#ajandekutalvany">Utalvány</a></li>
         <li><a href="#foglalas" class="nav-link-booking">Foglalás</a></li>
         <li><a href="#gyik">GYIK</a></li>
@@ -334,19 +386,21 @@
       <div class="hero-stage">
         <!-- Diavetítés: a js/main.js váltja a képeket, lassú ráközelítéssel -->
         <div class="hero-slides">
-          <div class="hero-slide is-active"><picture>
+          <!-- Fanni képei: gépen három egymás mellett, telefonon a középső -->
+          <div class="hero-slide is-active" data-kepek="fotozas"><div class="hero-trio"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_2844-2-640.webp 640w, images/portfolio/portre/web/IMG_2844-2.webp 1280w, images/portfolio/portre/web/IMG_2844-2-2000.webp 2000w" sizes="(max-width: 900px) max(100vw, 80vh), max(34vw, 80vh)" /><img width="1280" height="1600" src="images/portfolio/portre/web/IMG_2844-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" /></picture><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0081-Edit-2-2-640.webp 640w, images/portfolio/portre/web/IMG_0081-Edit-2-2.webp 1280w, images/portfolio/portre/web/IMG_0081-Edit-2-2-2000.webp 2000w" sizes="(max-width: 900px) max(100vw, 80vh), max(34vw, 80vh)" /><img width="1280" height="1600" src="images/portfolio/portre/web/IMG_0081-Edit-2-2.jpg" alt="Portré portfólió – Zakariás Fanni" fetchpriority="high" /></picture><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4446-640.webp 640w, images/portfolio/portre/web/IMG_4446.webp 1333w, images/portfolio/portre/web/IMG_4446-2000.webp 2000w" sizes="(max-width: 900px) max(100vw, 80vh), max(34vw, 80vh)" /><img width="1333" height="2000" src="images/portfolio/portre/web/IMG_4446.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" /></picture></div></div>
+          <div class="hero-slide" data-kepek="berles"><picture>
             <source type="image/webp" media="(max-width: 640px)" srcset="images/studio/hero/kanape-mobil.webp" />
             <source type="image/webp" srcset="images/studio/hero/kanape-1280.webp 1280w, images/studio/hero/kanape.webp 2560w" sizes="100vw" />
             <source media="(max-width: 640px)" srcset="images/studio/hero/kanape-mobil.jpg" />
-            <img width="2560" height="1600" src="images/studio/hero/kanape.jpg" alt="Bézs kanapé boho párnákkal és növényekkel" fetchpriority="high" />
+            <img width="2560" height="1600" src="images/studio/hero/kanape.jpg" alt="Bézs kanapé boho párnákkal és növényekkel" fetchpriority="low" />
           </picture></div>
-          <div class="hero-slide"><picture>
+          <div class="hero-slide" data-kepek="berles"><picture>
             <source type="image/webp" media="(max-width: 640px)" srcset="images/studio/hero/fotel-mobil.webp" />
             <source type="image/webp" srcset="images/studio/hero/fotel-1280.webp 1280w, images/studio/hero/fotel.webp 2560w" sizes="100vw" />
             <source media="(max-width: 640px)" srcset="images/studio/hero/fotel-mobil.jpg" />
             <img width="2560" height="1600" src="images/studio/hero/fotel.jpg" alt="Bézs fotel, fehér asztalka eukaliptusszal az ablak előtt" loading="lazy" />
           </picture></div>
-          <div class="hero-slide"><picture>
+          <div class="hero-slide" data-kepek="berles"><picture>
             <source type="image/webp" media="(max-width: 640px)" srcset="images/studio/hero/vilagitas-mobil.webp" />
             <source type="image/webp" srcset="images/studio/hero/vilagitas-1280.webp 1280w, images/studio/hero/vilagitas.webp 2560w" sizes="100vw" />
             <source media="(max-width: 640px)" srcset="images/studio/hero/vilagitas-mobil.jpg" />
@@ -360,15 +414,14 @@
         <span class="hero-corner hero-corner--br" aria-hidden="true"></span>
         <div class="hero-content">
           <img src="images/logo-aperture.svg" alt="Studio Freya" class="hero-logo" />
-          <h1 class="hero-tagline">Otthonos fotóstúdió <em>Veszprémben</em></h1>
+          <h1 class="hero-tagline"><span class="rejtett">Otthonos fotóstúdió: </span>Veszprém</h1>
           <!-- A két lehetőség: a kártya a hozzá tartozó bemutató szekcióhoz visz -->
           <div class="hero-choices">
-            <a href="#studio" class="hero-choice">
+            <a href="#studio" class="hero-choice" data-kepek="berles">
               <span class="hero-choice-title">Stúdióbérlés</span>
-              <span class="hero-choice-text">Önállóan vagy saját fotóssal</span>
               <span class="hero-choice-meta">A stúdió</span>
             </a>
-            <a href="#fotos" class="hero-choice">
+            <a href="#fotos" class="hero-choice is-active" data-kepek="fotozas">
               <span class="hero-choice-title">Stúdiófotózás</span>
               <span class="hero-choice-text">Zakariás Fannival</span>
               <span class="hero-choice-meta">A fotós</span>
@@ -378,118 +431,61 @@
         <a href="#studio" class="hero-scroll" aria-label="Görgess lejjebb">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 12 16 19 9"/></svg>
         </a>
+        <!-- A kép alja: balra a cím, jobbra az Instagram (középre rövid közlemények tehetők: <div class="hero-notices">, data-eddig-gel) -->
       </div>
-      <!-- A kép alja: balra a cím, jobbra az Instagram (középre rövid közlemények tehetők: <div class="hero-notices">, data-eddig-gel) -->
-      <div class="hero-foot">
-        <span class="hero-foot-addr">Veszprém, Rákóczi Ferenc utca 4.</span>
-        <div class="hero-notices">
-          <a href="#foglalas" class="hero-notice" data-eddig="2026-12-23">
-            <svg class="hero-notice-fenyo" viewBox="0 0 12 14" aria-hidden="true">
-              <path d="M6 1.2 9.6 6.2H7.9L10.8 10.4H1.2L4.1 6.2H2.4Z" fill="#8cc08a"/>
-              <rect x="5.2" y="10.4" width="1.6" height="2.4" fill="#c9a36b"/>
-              <circle cx="6" cy="1.2" r="1.1" fill="#f3cf6f"/>
-            </svg>Meghosszabbított nyitvatartás: december 23-ig <span class="hero-notice-nw">este 20:00-ig</span> foglalhatsz
-          </a>
-        </div>
-        <a href="https://www.instagram.com/studiofreyaveszprem/" class="hero-foot-insta" target="_blank" rel="noopener" aria-label="Instagram – studiofreyaveszprem">@studiofreyaveszprem</a>
-      </div>
+      <!-- Időszakos ajánlat: fekete sáv a keret alján – a data-eddig napja után magától eltűnik -->
+      <a href="#foglalas" class="hero-ajanlat" data-eddig="2026-12-31">
+        <span class="hero-ajanlat-cim">2027-re is idei áron</span>
+        <span class="hero-ajanlat-szoveg">Foglalj december 31-ig, januártól emelkednek az áraink</span>
+        <span class="hero-ajanlat-link">Foglalok <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+      </a>
     </div>
   </section>
 
   <!-- Stúdió -->
   <section class="section section--studio" id="studio">
     <div class="container">
-      <!-- Bevezető: balra a cím és egy mondat, jobbra a stúdió három fő adata, alattuk a két lehetőség -->
-      <header class="section-header studio-head">
-        <div class="studio-head-main">
-          <h2 class="section-title section-title--caps">A stúdió</h2>
-          <p class="studio-lead">Berendezett fotóstúdió <em>Veszprém belvárosában</em></p>
-        </div>
-        <div class="studio-head-side">
-          <ul class="studio-facts">
-            <li><strong>3</strong><span>terem</span></li>
-            <li><strong>85 m²</strong><span>alapterület</span></li>
-            <li><strong>1</strong><span>foglalás mindhárom teremre</span></li>
-          </ul>
-          <p class="studio-note">A termeket egyszerre használhatod, nem kell őket külön foglalni. A stúdió <a href="#foglalas">önállóan is bérelhető</a>, de <a href="#fotos">stúdiófotózást is foglalhatsz Zakariás Fannival</a>.</p>
-        </div>
-      </header>
-
-      <!-- Időszakos közlemény a termek fölött — a data-eddig napja után magától eltűnik -->
-      <p class="studio-season" data-eddig="2026-12-31"><strong>Jelenleg a karácsonyi enteriőr érhető el.</strong> Sol és Mani ünnepi díszben vár, a papírhátteres Saga változatlan.</p>
-
-      <!-- A három terem, mindegyik egy külön sávban: felül a név és az alcím, alatta a terem képei
-           egy sorban, széltől szélig (egyszerre három látszik, a többi nyilakkal / húzással lapozható).
-           A képre kattintva nagyítható. Sagánál egy fekvő kép, mellette a papírhátterek.
+      <!-- A stúdió: osztott képernyő. Balra fent a cím és a bevezető, alul a három terem neve;
+           jobbra teljes magasságban az éppen kiválasztott terem képe. Rámutatáskor a kép vált,
+           kattintásra megnyílik a terem galériája (#terem-nezet, a lap alján).
            Sol és Mani most a karácsonyi képeket mutatja — karácsony után kézzel cseréljük őket. -->
-      <div class="rooms">
-        <article class="room">
-          <div class="room-info">
-            <div class="room-title">
-              <h3 class="room-name">Sol terem</h3>
-              <p class="room-myth">A Nap istennője az északi mitológiában</p>
-            </div>
-          </div>
-          <div class="room-gallery">
-            <div class="room-strip">
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5266-640.webp 640w, images/studio/karacsony/web/IMG_5266.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5266.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5266.jpg" alt="Karácsonyi dekoráció a Sol teremben: bézs kanapé piros és cukorpálcás párnákkal, fénylő díszfa a falpanel előtt" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5264-640.webp 640w, images/studio/karacsony/web/IMG_5264.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5264.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5264.jpg" alt="Piros hintaló a kandalló előtt, karácsonyi zoknikkal és fenyőfával" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5257-640.webp 640w, images/studio/karacsony/web/IMG_5257.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5257.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5257.jpg" alt="Piros „Letters to Santa” postaláda a feldíszített fenyőfán" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5255-640.webp 640w, images/studio/karacsony/web/IMG_5255.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5255.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5255.jpg" alt="Piros bőrönd rénszarvasfigurával, karácsonyi zokni a háttérben" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5258-640.webp 640w, images/studio/karacsony/web/IMG_5258.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5258.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5258.jpg" alt="Barna papírba csomagolt ajándékok piros-fehér zsinórral a fa alatt" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5260-640.webp 640w, images/studio/karacsony/web/IMG_5260.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5260.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5260.jpg" alt="Fénylő díszfa és norvégmintás takaró a kanapén" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_4812-640.webp 640w, images/studio/karacsony/web/IMG_4812.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_4812.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_4812.jpg" alt="Christmas Express zsák, cukorka alakú párna és zöld párnák" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_4814-640.webp 640w, images/studio/karacsony/web/IMG_4814.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_4814.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_4814.jpg" alt="Plüssmaci a fenyőfüzérrel díszített létra előtt" loading="lazy" /></picture></figure>
-            </div>
-          </div>
-        </article>
-        <article class="room">
-          <div class="room-info">
-            <div class="room-title">
-              <h3 class="room-name">Mani terem</h3>
-              <p class="room-myth">A Hold istene, Sol testvére</p>
-            </div>
-          </div>
-          <div class="room-gallery">
-            <div class="room-strip">
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5276-640.webp 640w, images/studio/karacsony/web/IMG_5276.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5276.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5276.jpg" alt="Karácsonyi dekoráció a Mani teremben: fényekkel díszített fenyőfa, fa hintaló és bézs fotel a lamellás fal előtt" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5239-640.webp 640w, images/studio/karacsony/web/IMG_5239.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5239.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5239.jpg" alt="Fa rénszarvas- és fenyőfigurák az ablakpárkányon" loading="lazy" /></picture></figure>
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5243-640.webp 640w, images/studio/karacsony/web/IMG_5243.webp 1080w" sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 380px" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5243.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5243.jpg" alt="Arany díszgömbök a falon, bézs és barna párnák" loading="lazy" /></picture></figure>
-            </div>
-          </div>
-        </article>
-        <article class="room">
-          <div class="room-info">
-            <div class="room-title">
-              <h3 class="room-name">Saga terem</h3>
-              <p class="room-myth">A történetek és az emlékezés istennője</p>
-            </div>
-          </div>
-          <div class="room-gallery">
-            <div class="room-strip">
-              <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/web/IMG_1964-1200.webp 1200w, images/studio/web/IMG_1964.webp 1800w" sizes="(max-width: 900px) 100vw, 560px" /><img width="1800" height="1200" src="images/studio/web/IMG_1964.jpg" data-nagy="images/studio/web/nagy/IMG_1964.jpg" alt="Godox stúdiólámpák softboxszal, cappuccino színű papírháttér előtt" loading="lazy" /></picture></figure>
-            </div>
-          </div>
-          <!-- a Saga terem papírhátterei, a kép mellett -->
-          <div class="room-papers">
-            <h4 class="gear-subtitle">Papírhátterek</h4>
-            <svg width="0" height="0" class="paper-defs" aria-hidden="true"><defs><linearGradient id="paper-arnyek" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#1a1916" stop-opacity="0"/><stop offset=".8" stop-color="#1a1916" stop-opacity=".12"/><stop offset="1" stop-color="#1a1916" stop-opacity=".02"/></linearGradient><linearGradient id="tekercs-arnyek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a1916" stop-opacity=".22"/></linearGradient></defs><symbol id="tekercs-keskeny" viewBox="0 0 66 100"><ellipse cx="33" cy="94" rx="36" ry="3" fill="#1a1916" opacity=".07"/><path d="M8 16H58V62Q58 82 64 92H2Q8 82 8 62Z" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><path d="M8 16H58V62Q58 82 64 92H2Q8 82 8 62Z" fill="url(#paper-arnyek)"/><rect x="4" y="6" width="58" height="12" rx="2" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><rect x="4" y="6" width="58" height="12" rx="2" fill="url(#tekercs-arnyek)"/><ellipse cx="62" cy="12" rx="2.4" ry="6" fill="var(--paper)" stroke="rgba(26,25,22,.2)" stroke-width=".6"/><ellipse cx="62" cy="12" rx="1.1" ry="2.6" fill="#8a6d4f"/></symbol><symbol id="tekercs-szeles" viewBox="0 0 116 100"><ellipse cx="58" cy="94" rx="61" ry="3" fill="#1a1916" opacity=".07"/><path d="M8 16H108V62Q108 82 114 92H2Q8 82 8 62Z" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><path d="M8 16H108V62Q108 82 114 92H2Q8 82 8 62Z" fill="url(#paper-arnyek)"/><rect x="4" y="6" width="108" height="12" rx="2" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><rect x="4" y="6" width="108" height="12" rx="2" fill="url(#tekercs-arnyek)"/><ellipse cx="112" cy="12" rx="2.4" ry="6" fill="var(--paper)" stroke="rgba(26,25,22,.2)" stroke-width=".6"/><ellipse cx="112" cy="12" rx="1.1" ry="2.6" fill="#8a6d4f"/></symbol></svg>
-            <div class="paper-row">
-              <p class="paper-row-size">2,72 m széles</p>
-              <ul class="paper-list">
-                <li class="paper" style="--paper:#c4a892"><svg class="paper-roll" viewBox="0 0 116 100" aria-hidden="true"><use href="#tekercs-szeles"/></svg><span class="paper-name">Cappuccino</span></li>
-              </ul>
-            </div>
-            <div class="paper-row">
-              <p class="paper-row-size">1,35 m széles</p>
-              <ul class="paper-list">
-                <li class="paper" style="--paper:#c4a892"><svg class="paper-roll" viewBox="0 0 66 100" aria-hidden="true"><use href="#tekercs-keskeny"/></svg><span class="paper-name">Cappuccino</span></li>
-                <li class="paper" style="--paper:#f8f6f7"><svg class="paper-roll" viewBox="0 0 66 100" aria-hidden="true"><use href="#tekercs-keskeny"/></svg><span class="paper-name">Super White</span></li>
-                <li class="paper" style="--paper:#ffec93"><svg class="paper-roll" viewBox="0 0 66 100" aria-hidden="true"><use href="#tekercs-keskeny"/></svg><span class="paper-name">Lemon</span></li>
-              </ul>
-            </div>
-          </div>
-        </article>
+      <div class="termek" id="termek">
+        <div class="termek-nevek">
+          <header class="termek-fej">
+            <h2 class="section-title section-title--caps">A stúdió</h2>
+            <p class="termek-lead">Három berendezett terem Veszprém belvárosában, 85&nbsp;m²-en. Egy foglalással mind a tiéd.</p>
+            <p class="termek-szoveg"><a href="#foglalas">Bérelheted a saját fotósoddal</a> vagy fotózhatsz egyedül is. Ha fotóst is szeretnél, foglalj <a href="#fotos">stúdiófotózást Zakariás Fannival</a>.</p>
+          </header>
+          <ul class="termek-lista" aria-label="A stúdió termei">
+            <li><button type="button" class="termek-nev is-active" data-terem="sol" aria-haspopup="dialog"><span>Sol</span><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><polyline points="14 5 21 12 14 19"/></svg></button></li>
+            <li><button type="button" class="termek-nev" data-terem="mani" aria-haspopup="dialog"><span>Mani</span><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><polyline points="14 5 21 12 14 19"/></svg></button></li>
+            <li><button type="button" class="termek-nev" data-terem="saga" aria-haspopup="dialog"><span>Saga</span><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><polyline points="14 5 21 12 14 19"/></svg></button></li>
+          </ul>
+        </div>
+        <div class="termek-hatterek" aria-hidden="true">
+          <div class="termek-hatter is-active" data-terem="sol"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5266-640.webp 640w, images/studio/karacsony/web/IMG_5266.webp 1080w, images/studio/karacsony/web/IMG_5266-1800.webp 1800w, images/studio/karacsony/web/IMG_5266-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 62vw" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5266.jpg" alt="" loading="lazy" /></picture></div>
+          <div class="termek-hatter" data-terem="mani"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5276-640.webp 640w, images/studio/karacsony/web/IMG_5276.webp 1080w, images/studio/karacsony/web/IMG_5276-1800.webp 1800w, images/studio/karacsony/web/IMG_5276-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 62vw" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5276.jpg" alt="" loading="lazy" /></picture></div>
+          <div class="termek-hatter" data-terem="saga"><picture><source type="image/webp" srcset="images/studio/web/IMG_1964-1200.webp 1200w, images/studio/web/IMG_1964.webp 1800w, images/studio/web/IMG_1964-3000.webp 3000w" sizes="(max-width: 900px) 170vw, 95vw" /><img width="1800" height="1200" src="images/studio/web/IMG_1964.jpg" alt="" loading="lazy" /></picture></div>
+        </div>
+      </div>
+
+      <div class="room-papers">
+        <h4 class="gear-subtitle">Papírhátterek</h4>
+        <svg width="0" height="0" class="paper-defs" aria-hidden="true"><defs><linearGradient id="paper-arnyek" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#1a1916" stop-opacity="0"/><stop offset=".8" stop-color="#1a1916" stop-opacity=".12"/><stop offset="1" stop-color="#1a1916" stop-opacity=".02"/></linearGradient><linearGradient id="tekercs-arnyek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a1916" stop-opacity=".22"/></linearGradient></defs><symbol id="tekercs-keskeny" viewBox="0 0 66 100"><ellipse cx="33" cy="94" rx="36" ry="3" fill="#1a1916" opacity=".07"/><path d="M8 16H58V62Q58 82 64 92H2Q8 82 8 62Z" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><path d="M8 16H58V62Q58 82 64 92H2Q8 82 8 62Z" fill="url(#paper-arnyek)"/><rect x="4" y="6" width="58" height="12" rx="2" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><rect x="4" y="6" width="58" height="12" rx="2" fill="url(#tekercs-arnyek)"/><ellipse cx="62" cy="12" rx="2.4" ry="6" fill="var(--paper)" stroke="rgba(26,25,22,.2)" stroke-width=".6"/><ellipse cx="62" cy="12" rx="1.1" ry="2.6" fill="#8a6d4f"/></symbol><symbol id="tekercs-szeles" viewBox="0 0 116 100"><ellipse cx="58" cy="94" rx="61" ry="3" fill="#1a1916" opacity=".07"/><path d="M8 16H108V62Q108 82 114 92H2Q8 82 8 62Z" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><path d="M8 16H108V62Q108 82 114 92H2Q8 82 8 62Z" fill="url(#paper-arnyek)"/><rect x="4" y="6" width="108" height="12" rx="2" fill="var(--paper)" stroke="rgba(26,25,22,.14)" stroke-width=".6"/><rect x="4" y="6" width="108" height="12" rx="2" fill="url(#tekercs-arnyek)"/><ellipse cx="112" cy="12" rx="2.4" ry="6" fill="var(--paper)" stroke="rgba(26,25,22,.2)" stroke-width=".6"/><ellipse cx="112" cy="12" rx="1.1" ry="2.6" fill="#8a6d4f"/></symbol></svg>
+        <div class="paper-row">
+          <p class="paper-row-size">2,72 m széles</p>
+          <ul class="paper-list">
+            <li class="paper" style="--paper:#c4a892"><svg class="paper-roll" viewBox="0 0 116 100" aria-hidden="true"><use href="#tekercs-szeles"/></svg><span class="paper-name">Cappuccino</span></li>
+          </ul>
+        </div>
+        <div class="paper-row">
+          <p class="paper-row-size">1,35 m széles</p>
+          <ul class="paper-list">
+            <li class="paper" style="--paper:#c4a892"><svg class="paper-roll" viewBox="0 0 66 100" aria-hidden="true"><use href="#tekercs-keskeny"/></svg><span class="paper-name">Cappuccino</span></li>
+            <li class="paper" style="--paper:#f8f6f7"><svg class="paper-roll" viewBox="0 0 66 100" aria-hidden="true"><use href="#tekercs-keskeny"/></svg><span class="paper-name">Super White</span></li>
+            <li class="paper" style="--paper:#ffec93"><svg class="paper-roll" viewBox="0 0 66 100" aria-hidden="true"><use href="#tekercs-keskeny"/></svg><span class="paper-name">Lemon</span></li>
+          </ul>
+        </div>
       </div>
 
       <!-- Stúdiófelszerelés: a bérléshez is használható eszközök (termékképek: fotoplus.hu) -->
@@ -538,17 +534,50 @@
 
       <!-- Stúdióbérlés árai – a js/main.js calcStudioPrice() képletével egyezik -->
       <div class="rent-box">
+        <div class="rent-szoveg">
         <h3 class="rent-title">Stúdióbérlés</h3>
         <div class="studio-bar">
-          <div><span class="studio-bar-label">Első óra</span><strong>10 000 Ft</strong></div>
-          <div><span class="studio-bar-label">Minden további óra</span><strong>8 000 Ft</strong></div>
+          <div><span class="studio-bar-label">Első óra</span><strong><span data-eddig="2026-12-31">10 000 Ft <s class="ar-jov">13 000 Ft</s></span><span data-mettol="2027-01-01" hidden>13 000 Ft</span></strong></div>
+          <div><span class="studio-bar-label">Minden további óra</span><strong><span data-eddig="2026-12-31">8 000 Ft <s class="ar-jov">11 000 Ft</s></span><span data-mettol="2027-01-01" hidden>11 000 Ft</span></strong></div>
           <div><span class="studio-bar-label">Nyitva</span><strong>Szerda–vasárnap, 8–18</strong></div>
           <a href="#foglalas" class="btn-cta">
             <span>Foglalok</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
           </a>
         </div>
-        <p class="studio-bar-note">Minden foglalás utolsó 10 perce a stúdió rendbetételére szolgál.<br>8200 Veszprém, Rákóczi Ferenc utca 4.</p>
+        <p class="ar-hir" data-eddig="2026-12-31"><strong>Most még olcsóbb:</strong> ha december 31-ig foglalsz, 2027-es időpontra is a mostani árat fizeted. Az új ár január 1-jétől érvényes.</p>
+        <p class="studio-bar-note">Minden foglalás utolsó 10 perce a stúdió rendbetételére szolgál.</p>
+      </div>
+        <div class="rent-kep"><picture><source type="image/webp" srcset="images/studio/hero/fotel-1280.webp 1280w, images/studio/hero/fotel.webp 2560w" sizes="(max-width: 900px) 100vw, 80vw" /><img src="images/studio/hero/fotel.jpg" width="2560" height="1600" alt="Bézs fotel és fehér váza eukaliptusszal a Studio Freyában" loading="lazy" /></picture></div>
+      </div>
+
+      <!-- Stúdióbérlet: 5 óra egy kódra, egy naptári évre. A szabályokat a worker/src/index.js tartatja be. -->
+      <div class="rent-box pass-box" id="berlet">
+        <div class="pass-bal">
+          <h3 class="rent-title">Stúdióbérlet <span class="pass-ev">2027</span></h3>
+          <p class="pass-lead">Rendszeresen fotózol? Vedd meg előre az óráidat, és foglalj egyetlen kóddal, amikor jön a következő munkád.</p>
+          <p class="pass-price"><strong>55 000 Ft</strong><span>5 óra stúdióbérlés 2027-re</span></p>
+          <a href="#foglalas" class="btn-cta" id="btn-berlet">
+            <span>Bérletet veszek</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+          </a>
+        </div>
+        <div class="pass-jobb">
+          <h4 class="pass-alcim">Így működik</h4>
+          <ol class="pass-lepesek">
+            <li><span><strong>Rendeld meg a honlapon.</strong> E-mailben elküldjük a számlaszámot, és átutalod az 55&nbsp;000&nbsp;Ft-ot.</span></li>
+            <li><span><strong>Megkapod a bérletkódodat.</strong> Az összeg beérkezése után 1 munkanapon belül e-mailben küldjük.</span></li>
+            <li><span><strong>Foglalj a kóddal.</strong> Foglaláskor add meg a kódot, és a lefoglalt órákat levonjuk a bérletedből. Az adataidat nem kell újra kitöltened.</span></li>
+          </ol>
+          <h4 class="pass-alcim">Kinek éri meg?</h4>
+          <ul class="pass-elonyok">
+            <li>Ha egy évben legalább ötször bérelnéd a stúdiót egy-egy órára: külön foglalva ez 2027-ben 65&nbsp;000&nbsp;Ft, a bérlettel 55&nbsp;000&nbsp;Ft.</li>
+            <li>Úgy osztod be, ahogy a munkáid kívánják: foglalhatsz egyetlen órát, vagy akár mind az ötöt egyszerre.</li>
+            <li>A 2027-es karácsonyi időpontokat (november–december) már augusztus 1-jétől foglalhatod, egy hónappal mások előtt.</li>
+            <li>Ha elfogyott, ugyanarra a kódra tölthetsz újabb 5 órát.</li>
+          </ul>
+          <p class="pass-ervenyes">A bérlet 2027. január 1. és december 31. közötti időpontokra használható. A megmaradt órák nem vihetők át 2028-ra.</p>
+        </div>
       </div>
 
       <!-- A stúdió legutóbbi Instagram-posztjai — a js/main.js tölti be a
@@ -563,13 +592,6 @@
   </section>
 
   <!-- Átmeneti sáv: a stúdióból a fotóshoz -->
-  <section class="section-bridge">
-    <h2 class="section-bridge-q">Stúdiófotózás</h2>
-    <a href="#fotos" class="section-bridge-down" aria-label="Tovább a fotóshoz">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 9 12 16 19 9"/></svg>
-    </a>
-  </section>
-
   <!-- Zakariás Fanni – Fotós -->
   <section class="section section--photographer" id="fotos">
     <div class="container">
@@ -577,10 +599,10 @@
       <div class="photographer-body">
           <div class="photographer-intro">
             <div class="photographer-portrait">
-              <picture><source type="image/webp" srcset="images/portfolio/web/IMG_0237-640.webp 640w, images/portfolio/web/IMG_0237.webp 1280w" sizes="(max-width: 900px) 90vw, 480px" /><img width="1280" height="1600" src="images/portfolio/web/IMG_0237.jpg" alt="Zakariás Fanni fotós portréja" loading="lazy" /></picture>
+              <picture><source type="image/webp" srcset="images/portfolio/web/IMG_0237-640.webp 640w, images/portfolio/web/IMG_0237.webp 1280w" sizes="(max-width: 900px) 70vw, 420px" /><img width="1280" height="1600" src="images/portfolio/web/IMG_0237.jpg" alt="Zakariás Fanni fotós portréja" loading="lazy" /></picture>
             </div>
             <div class="photographer-text">
-              <h2 class="section-title section-title--caps">A fotós</h2>
+              <h2 class="section-title section-title--caps">Stúdiófotózás</h2>
               <p class="photographer-name">Zakariás Fanni</p>
               <blockquote class="photographer-quote">„A legtöbben csak egy jó képet szeretnének. Én ebben segítek."</blockquote>
               <p class="photographer-bio">Veszprémi fotós vagyok, portré- és brand fotózással foglalkozom. Ha még sosem fotózkodtál stúdióban, ne izgulj – együtt kitaláljuk, mi illik hozzád. A végén olyan képeid lesznek, amiket tényleg szívesen megmutatsz.</p>
@@ -588,20 +610,20 @@
           </div>
 
           <!-- Portfólió grid -->
-          <p class="fanni-portfolio-label">Portfólió</p>
+          <p class="rejtett">Portfólió</p>
           <div class="fanni-portfolio-columns">
 
                 <div class="fanni-portfolio-col">
                   <div class="fanni-portfolio-carousel">
                     <div class="fanni-portfolio-viewport">
-                      <figure class="fanni-portfolio-item is-active"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0066_4-2-640.webp 640w, images/portfolio/portre/web/IMG_0066_4-2.webp 1066w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1066" height="1600" src="images/portfolio/portre/web/IMG_0066_4-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0081-Edit-2-2-640.webp 640w, images/portfolio/portre/web/IMG_0081-Edit-2-2.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1600" src="images/portfolio/portre/web/IMG_0081-Edit-2-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0182_1-640.webp 640w, images/portfolio/portre/web/IMG_0182_1.webp 1066w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1066" height="1600" src="images/portfolio/portre/web/IMG_0182_1.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_2844-2-640.webp 640w, images/portfolio/portre/web/IMG_2844-2.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1600" src="images/portfolio/portre/web/IMG_2844-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4228-640.webp 640w, images/portfolio/portre/web/IMG_4228.webp 1600w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1600" height="2000" src="images/portfolio/portre/web/IMG_4228.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4277-640.webp 640w, images/portfolio/portre/web/IMG_4277.webp 1600w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1600" height="2000" src="images/portfolio/portre/web/IMG_4277.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4421-640.webp 640w, images/portfolio/portre/web/IMG_4421.webp 1600w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1600" height="2000" src="images/portfolio/portre/web/IMG_4421.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4446-640.webp 640w, images/portfolio/portre/web/IMG_4446.webp 1333w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1333" height="2000" src="images/portfolio/portre/web/IMG_4446.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item is-active"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0066_4-2-640.webp 640w, images/portfolio/portre/web/IMG_0066_4-2.webp 1066w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1066" height="1600" src="images/portfolio/portre/web/IMG_0066_4-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0081-Edit-2-2-640.webp 640w, images/portfolio/portre/web/IMG_0081-Edit-2-2.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1600" src="images/portfolio/portre/web/IMG_0081-Edit-2-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_0182_1-640.webp 640w, images/portfolio/portre/web/IMG_0182_1.webp 1066w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1066" height="1600" src="images/portfolio/portre/web/IMG_0182_1.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_2844-2-640.webp 640w, images/portfolio/portre/web/IMG_2844-2.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1600" src="images/portfolio/portre/web/IMG_2844-2.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4228-640.webp 640w, images/portfolio/portre/web/IMG_4228.webp 1600w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1600" height="2000" src="images/portfolio/portre/web/IMG_4228.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4277-640.webp 640w, images/portfolio/portre/web/IMG_4277.webp 1600w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1600" height="2000" src="images/portfolio/portre/web/IMG_4277.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4421-640.webp 640w, images/portfolio/portre/web/IMG_4421.webp 1600w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1600" height="2000" src="images/portfolio/portre/web/IMG_4421.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/portre/web/IMG_4446-640.webp 640w, images/portfolio/portre/web/IMG_4446.webp 1333w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1333" height="2000" src="images/portfolio/portre/web/IMG_4446.jpg" alt="Portré portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
                     </div>
                   </div>
                   <h4 class="fanni-portfolio-category-title">Portré</h4>
@@ -610,12 +632,12 @@
                 <div class="fanni-portfolio-col">
                   <div class="fanni-portfolio-carousel">
                     <div class="fanni-portfolio-viewport">
-                      <figure class="fanni-portfolio-item is-active"><picture><source type="image/webp" srcset="images/portfolio/brand/web/IMG_0196_1-640.webp 640w, images/portfolio/brand/web/IMG_0196_1.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1600" src="images/portfolio/brand/web/IMG_0196_1.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/IMG_0233_1-640.webp 640w, images/portfolio/brand/web/IMG_0233_1.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1600" src="images/portfolio/brand/web/IMG_0233_1.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/IMG_0286-640.webp 640w, images/portfolio/brand/web/IMG_0286.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1600" src="images/portfolio/brand/web/IMG_0286.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/brand-04-640.webp 640w, images/portfolio/brand/web/brand-04.webp 1080w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1080" height="1350" src="images/portfolio/brand/web/brand-04.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/brand-05-640.webp 640w, images/portfolio/brand/web/brand-05.webp 1080w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1080" height="1350" src="images/portfolio/brand/web/brand-05.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/brand-06-640.webp 640w, images/portfolio/brand/web/brand-06.webp 1080w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1080" height="1350" src="images/portfolio/brand/web/brand-06.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item is-active"><picture><source type="image/webp" srcset="images/portfolio/brand/web/IMG_0196_1-640.webp 640w, images/portfolio/brand/web/IMG_0196_1.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1600" src="images/portfolio/brand/web/IMG_0196_1.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/IMG_0233_1-640.webp 640w, images/portfolio/brand/web/IMG_0233_1.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1600" src="images/portfolio/brand/web/IMG_0233_1.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/IMG_0286-640.webp 640w, images/portfolio/brand/web/IMG_0286.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1600" src="images/portfolio/brand/web/IMG_0286.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/brand-04-640.webp 640w, images/portfolio/brand/web/brand-04.webp 1080w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1080" height="1350" src="images/portfolio/brand/web/brand-04.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/brand-05-640.webp 640w, images/portfolio/brand/web/brand-05.webp 1080w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1080" height="1350" src="images/portfolio/brand/web/brand-05.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/brand/web/brand-06-640.webp 640w, images/portfolio/brand/web/brand-06.webp 1080w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1080" height="1350" src="images/portfolio/brand/web/brand-06.jpg" alt="Brand portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
                     </div>
                   </div>
                   <h4 class="fanni-portfolio-category-title">Brand</h4>
@@ -624,13 +646,13 @@
                 <div class="fanni-portfolio-col">
                   <div class="fanni-portfolio-carousel">
                     <div class="fanni-portfolio-viewport">
-                      <figure class="fanni-portfolio-item is-active"><picture><source type="image/webp" srcset="images/portfolio/kismama/IMG_2084-1200.webp 1200w, images/portfolio/kismama/IMG_2084.webp 1920w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1920" height="1280" src="images/portfolio/kismama/IMG_2084.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/IMG_2110-640.webp 640w, images/portfolio/kismama/IMG_2110.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1920" src="images/portfolio/kismama/IMG_2110.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/IMG_2295-640.webp 640w, images/portfolio/kismama/IMG_2295.webp 1280w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1280" height="1920" src="images/portfolio/kismama/IMG_2295.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2563-640.webp 640w, images/portfolio/kismama/web/IMG_2563.webp 1066w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2563.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2574-640.webp 640w, images/portfolio/kismama/web/IMG_2574.webp 1066w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2574.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2621-640.webp 640w, images/portfolio/kismama/web/IMG_2621.webp 1066w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2621.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
-                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2760-640.webp 640w, images/portfolio/kismama/web/IMG_2760.webp 1066w" sizes="(max-width: 640px) 90vw, 360px" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2760.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item is-active"><picture><source type="image/webp" srcset="images/portfolio/kismama/IMG_2084-1200.webp 1200w, images/portfolio/kismama/IMG_2084.webp 1920w" sizes="(max-width: 900px) 190vw, 64vw" /><img width="1920" height="1280" src="images/portfolio/kismama/IMG_2084.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/IMG_2110-640.webp 640w, images/portfolio/kismama/IMG_2110.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1920" src="images/portfolio/kismama/IMG_2110.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/IMG_2295-640.webp 640w, images/portfolio/kismama/IMG_2295.webp 1280w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1280" height="1920" src="images/portfolio/kismama/IMG_2295.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2563-640.webp 640w, images/portfolio/kismama/web/IMG_2563.webp 1066w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2563.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2574-640.webp 640w, images/portfolio/kismama/web/IMG_2574.webp 1066w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2574.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2621-640.webp 640w, images/portfolio/kismama/web/IMG_2621.webp 1066w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2621.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
+                      <figure class="fanni-portfolio-item"><picture><source type="image/webp" srcset="images/portfolio/kismama/web/IMG_2760-640.webp 640w, images/portfolio/kismama/web/IMG_2760.webp 1066w" sizes="(max-width: 900px) 100vw, 34vw" /><img width="1066" height="1600" src="images/portfolio/kismama/web/IMG_2760.jpg" alt="Kismama portfólió – Zakariás Fanni" loading="lazy" decoding="async" fetchpriority="low" /></picture></figure>
                     </div>
                   </div>
                   <h4 class="fanni-portfolio-category-title">Kismama</h4>
@@ -646,27 +668,27 @@
           <div class="fanni-pkg-card">
             <div class="fanni-pkg-body">
               <h4>Kis csomag</h4>
-              <p>30 perces fotózás · 10 retusált kép</p>
+              <p>30 perces fotózás<br>10 retusált kép</p>
             </div>
-            <span class="fanni-pkg-price">25 000 Ft</span>
+            <span class="fanni-pkg-price"><span data-eddig="2026-12-31">25 000 Ft <s class="ar-jov">30 000 Ft</s></span><span data-mettol="2027-01-01" hidden>30 000 Ft</span></span>
           </div>
           <div class="fanni-pkg-card fanni-pkg-card--featured">
             <div class="fanni-pkg-body">
-              <span class="fanni-pkg-badge">Ajánlott</span>
               <h4>Közepes csomag</h4>
-              <p>60 perces fotózás · 20 retusált kép</p>
+              <p>60 perces fotózás<br>20 retusált kép</p>
             </div>
-            <span class="fanni-pkg-price">45 000 Ft</span>
+            <span class="fanni-pkg-price"><span data-eddig="2026-12-31">45 000 Ft <s class="ar-jov">50 000 Ft</s></span><span data-mettol="2027-01-01" hidden>50 000 Ft</span></span>
           </div>
           <div class="fanni-pkg-card">
             <div class="fanni-pkg-body">
               <h4>Nagy csomag</h4>
-              <p>90 perces fotózás · 30 retusált kép</p>
+              <p>90 perces fotózás<br>30 retusált kép</p>
             </div>
-            <span class="fanni-pkg-price">65 000 Ft</span>
+            <span class="fanni-pkg-price"><span data-eddig="2026-12-31">65 000 Ft <s class="ar-jov">70 000 Ft</s></span><span data-mettol="2027-01-01" hidden>70 000 Ft</span></span>
           </div>
         </div>
-        <p class="fanni-packages-sub">Minden csomag tartalmazza a stúdió használatát, nincs külön stúdióbérlési díj. Extra retusált képek <strong>1 000 Ft/db</strong> áron rendelhetők.</p>
+        <p class="fanni-packages-sub">Minden csomag tartalmazza a stúdió használatát, nincs külön stúdióbérlési díj. Extra retusált képek <strong><span data-eddig="2026-12-31">1&nbsp;000&nbsp;Ft/db</span><span data-mettol="2027-01-01" hidden>1&nbsp;500&nbsp;Ft/db</span></strong> áron rendelhetők<span data-eddig="2026-12-31"> (januártól 1&nbsp;500&nbsp;Ft/db)</span>.</p>
+        <p class="ar-hir" data-eddig="2026-12-31"><strong>Most még olcsóbb:</strong> ha december 31-ig foglalsz, 2027-es időpontra is a mostani árat fizeted. Az új ár január 1-jétől érvényes.</p>
         <div class="fanni-packages-foot">
           <p class="fanni-packages-note">Amennyiben kültéri fotózást szeretnél Fannival, vedd fel vele a kapcsolatot a <a href="mailto:fanni.zakarias@gmail.com">fanni.zakarias@gmail.com</a> email címen.</p>
           <a href="#foglalas" class="btn-cta" id="btn-with-fotos-pkg">
@@ -683,20 +705,20 @@
   <!-- ═══ AJÁNDÉKUTALVÁNY ═══ -->
   <section class="section section--gift" id="ajandekutalvany">
     <div class="container gift-layout">
-      <div class="gift-cards" aria-hidden="true">
-        <picture><source type="image/webp" srcset="images/ajandekutalvany/web/utalvany-3.webp" /><img width="720" height="510" class="gift-card gift-card--back" src="images/ajandekutalvany/web/utalvany-3.jpg" alt="" loading="lazy" /></picture>
-        <picture><source type="image/webp" srcset="images/ajandekutalvany/web/utalvany-2.webp" /><img width="720" height="510" class="gift-card gift-card--front" src="images/ajandekutalvany/web/utalvany-2.jpg" alt="" loading="lazy" /></picture>
-      </div>
+      <div class="gift-mezo"><div class="gift-cards" aria-hidden="true">
+        <picture><source type="image/webp" srcset="images/ajandekutalvany/web/utalvany-3.webp 720w, images/ajandekutalvany/web/utalvany-3-1200.webp 1200w" sizes="(max-width: 900px) 82vw, 520px" /><img width="720" height="510" class="gift-card gift-card--back" src="images/ajandekutalvany/web/utalvany-3.jpg" alt="" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="images/ajandekutalvany/web/utalvany-2.webp 720w, images/ajandekutalvany/web/utalvany-2-1200.webp 1200w" sizes="(max-width: 900px) 82vw, 520px" /><img width="720" height="510" class="gift-card gift-card--front" src="images/ajandekutalvany/web/utalvany-2.jpg" alt="" loading="lazy" /></picture>
+      </div></div>
       <div class="gift-copy">
         <h2 class="section-title section-title--caps">Ajándékutalvány</h2>
-        <p class="gift-lead">Ajándékozz egy különleges pillanatot</p>
-        <p class="gift-text">Lepd meg szeretteidet egy stúdiófotózással, a fotós Zakariás Fanni lesz.</p>
-        <ul class="gift-facts">
-          <li>Fanni bármelyik csomagjára: <strong>Kis csomag</strong> (25&nbsp;000&nbsp;Ft), <strong>Közepes csomag</strong> (45&nbsp;000&nbsp;Ft) vagy <strong>Nagy csomag</strong> (65&nbsp;000&nbsp;Ft)</li>
-          <li>A vásárlástól számított <strong>6 hónapig</strong> használható fel</li>
-          <li>PDF-ben, e-mailben küldjük</li>
-          <li>Fizetés előre, átutalással; az utalványt az összeg beérkezése után 1 munkanapon belül küldjük</li>
-        </ul>
+        <p class="gift-text">Lepd meg szeretteidet egy stúdiófotózással.</p>
+        <h3 class="gift-alcim">Hogyan működik?</h3>
+        <ol class="gift-lepesek">
+          <li><span><strong>Válassz csomagot.</strong> Az utalvány Zakariás Fanni bármelyik fotózási csomagjára szólhat: Kis csomag (<span data-eddig="2026-12-31">25&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>30&nbsp;000&nbsp;Ft</span>), Közepes csomag (<span data-eddig="2026-12-31">45&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>50&nbsp;000&nbsp;Ft</span>) vagy Nagy csomag (<span data-eddig="2026-12-31">65&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>70&nbsp;000&nbsp;Ft</span>).<span data-eddig="2026-12-31"> 2027. január 1-jétől az árak változnak.</span></span></li>
+          <li><span><strong>Rendeld meg a honlapon.</strong> Ráírathatod a megajándékozott nevét, vagy kérheted üresen is. Az árát előre, átutalással fizeted: a számlaszámot e-mailben küldjük.</span></li>
+          <li><span><strong>Megkapod az utalványt.</strong> Az átutalás után egy munkanapon belül PDF-ben, e-mailben küldjük.</span></li>
+          <li><span><strong>A megajándékozott időpontot foglal.</strong> Az utalvány kódjával foglal stúdiófotózást a honlapon. 6 hónapig használható fel, a pontos lejárati dátum rajta van az utalványon.</span></li>
+        </ol>
         <a href="#foglalas" class="btn-cta" id="btn-utalvany">
           <span>Utalványt rendelek</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
@@ -711,7 +733,7 @@
     <div class="container">
       <header class="section-header">
         <h2 class="section-title section-title--caps">Foglalás</h2>
-        <p class="section-custom">Céges vagy egyedi projekthez egyedi ajánlatot adunk – kérlek, ilyenkor keress meg minket külön: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> · <a href="tel:+36303066297">+36 30 306 6297</a></p>
+        <p class="section-custom">Céges vagy egyedi projekthez egyedi ajánlatot adunk – kérlek, ilyenkor keress meg minket külön:<span class="section-custom-kapcs"><a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> · <a href="tel:+36303066297">+36&nbsp;30&nbsp;306&nbsp;6297</a></span></p>
       </header>
 
       <div class="bk-widget" id="bk-widget" data-step="pick">
@@ -734,32 +756,72 @@
             <span class="bk-mode-title">Ajándékutalvány</span>
             <span class="bk-mode-sub">Fanni csomagjaira</span>
           </button>
+          <button class="bk-mode-btn" data-mode="berlet">
+            <span class="bk-mode-title">Stúdióbérlet</span>
+            <span class="bk-mode-sub">2027-re · 5 óra · 55 000 Ft</span>
+          </button>
         </div>
 
         <!-- Árazási infó (csak stúdió) -->
         <div class="bk-duration-bar" id="bk-duration-bar">
-          <p class="bk-dur-rule">Az első óra <strong>10 000 Ft</strong>, minden további óra <strong>8 000 Ft</strong>. <span class="bk-dur-hint">A foglalás utolsó 10 perce a rendbetételé. Több időpontot is kijelölhetsz egymás után – az ár automatikusan frissül.</span></p>
+          <p class="bk-dur-rule">Az első óra <strong><span data-eddig="2026-12-31">10&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>13&nbsp;000&nbsp;Ft</span></strong>, minden további óra <strong><span data-eddig="2026-12-31">8&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>11&nbsp;000&nbsp;Ft</span></strong>.<span data-eddig="2026-12-31"> December 31-ig 2027-es időpontot is ezen az áron foglalhatsz, januártól 13&nbsp;000 és 11&nbsp;000&nbsp;Ft.</span> <span class="bk-dur-hint">A foglalás utolsó 10 perce a rendbetételé. Több időpontot is kijelölhetsz egymás után – az ár automatikusan frissül.</span></p>
+          <!-- Bérletkód: a js/main.js a Workertől kérdezi le az egyenleget -->
+          <div class="bk-pass">
+            <div class="bk-pass-fej">
+              <div>
+                <p class="bk-pass-cim">Van stúdióbérleted?</p>
+                <p class="bk-pass-leiras">Add meg a kódját, és az óráidból foglalhatsz.</p>
+              </div>
+              <div class="bk-pass-gombok">
+                <button type="button" class="btn" id="bk-pass-open" aria-expanded="false" aria-controls="bk-pass-form">Megadom a kódom</button>
+                <button type="button" class="btn btn--outline" id="bk-pass-veszek">Bérletet veszek</button>
+              </div>
+            </div>
+            <div class="bk-pass-form" id="bk-pass-form" hidden>
+              <label for="bk-pass-kod">Bérletkód</label>
+              <input type="text" id="bk-pass-kod" placeholder="SB-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" />
+              <button type="button" class="btn" id="bk-pass-ok">Megadom</button>
+            </div>
+            <p class="bk-pass-hiba" id="bk-pass-hiba" role="alert" hidden></p>
+            <p class="bk-pass-aktiv" id="bk-pass-aktiv" aria-live="polite" hidden><span id="bk-pass-szoveg"></span>
+              <button type="button" class="bk-pass-link" id="bk-pass-le">Bérlet nélkül foglalok</button></p>
+          </div>
         </div>
 
         <!-- Csomagok (Fanni + stúdió) -->
-        <p class="bk-pkg-note" id="bk-pkg-note" hidden>A csomag ára tartalmazza a stúdió használatát – nincs külön stúdióbérlési díj.</p>
-        <p class="bk-pkg-note bk-gift-note" id="bk-gift-note" hidden>Válaszd ki, melyik csomagot ajándékozod. Az utalvány a vásárlástól számított <strong>6 hónapig</strong> váltható be. Fizetés előre, átutalással; az utalványt az összeg beérkezése után 1 munkanapon belül, PDF-ben küldjük e-mailben.</p>
+        <p class="bk-pkg-note" id="bk-pkg-note" hidden>A csomag ára tartalmazza a stúdió használatát – nincs külön stúdióbérlési díj.<span data-eddig="2026-12-31"> Az új ár január 1-jétől érvényes; december 31-ig 2027-es időpontot is a mostanin foglalhatsz.</span></p>
+        <p class="bk-pkg-note bk-gift-note" id="bk-gift-note" hidden>Válaszd ki, melyik csomagot ajándékozod. Az utalvány a vásárlástól számított <strong>6 hónapig</strong> váltható be. Fizetés előre, átutalással; az utalványt az összeg beérkezése után 1 munkanapon belül, PDF-ben küldjük e-mailben.<span data-eddig="2026-12-31"> Az új ár január 1-jétől érvényes.</span></p>
         <div class="bk-packages" id="bk-packages" hidden>
           <button class="bk-pkg-btn" data-hours="1" data-price="25000" data-label="Kis csomag" data-desc="30 perces fotózás · 10 retusált kép">
             <span class="bk-pkg-name">Kis csomag</span>
             <span class="bk-pkg-desc">30 perces fotózás<br>10 retusált kép</span>
-            <span class="bk-pkg-price">25 000 Ft</span>
+            <span class="bk-pkg-price"><span class="bk-pkg-ft">25 000 Ft</span> <s class="ar-jov" data-eddig="2026-12-31">30 000 Ft</s></span>
           </button>
           <button class="bk-pkg-btn bk-pkg-btn--featured" data-hours="1" data-price="45000" data-label="Közepes csomag" data-desc="60 perces fotózás · 20 retusált kép">
             <span class="bk-pkg-flag">Ajánlott</span>
             <span class="bk-pkg-name">Közepes csomag</span>
             <span class="bk-pkg-desc">60 perces fotózás<br>20 retusált kép</span>
-            <span class="bk-pkg-price">45 000 Ft</span>
+            <span class="bk-pkg-price"><span class="bk-pkg-ft">45 000 Ft</span> <s class="ar-jov" data-eddig="2026-12-31">50 000 Ft</s></span>
           </button>
           <button class="bk-pkg-btn" data-hours="2" data-price="65000" data-label="Nagy csomag" data-desc="90 perces fotózás · 30 retusált kép">
             <span class="bk-pkg-name">Nagy csomag</span>
             <span class="bk-pkg-desc">90 perces fotózás<br>30 retusált kép</span>
-            <span class="bk-pkg-price">65 000 Ft</span>
+            <span class="bk-pkg-price"><span class="bk-pkg-ft">65 000 Ft</span> <s class="ar-jov" data-eddig="2026-12-31">70 000 Ft</s></span>
+          </button>
+        </div>
+
+        <!-- Stúdióbérlet: új vagy feltöltés (időpont nincs, rögtön az adatlap jön) -->
+        <p class="bk-pkg-note" id="bk-berlet-note" hidden>5 óra stúdióbérlés, <strong>2027-es időpontokra</strong>. Fizetés előre, átutalással; a kódodat az összeg beérkezése után 1 munkanapon belül küldjük e-mailben.</p>
+        <div class="bk-packages bk-packages--2" id="bk-berlet-valaszto" hidden>
+          <button type="button" class="bk-pkg-btn" data-berlet="uj">
+            <span class="bk-pkg-name">Új bérlet 2027-re</span>
+            <span class="bk-pkg-desc">Még nincs bérletem,<br>most veszem az elsőt</span>
+            <span class="bk-pkg-price">55 000 Ft</span>
+          </button>
+          <button type="button" class="bk-pkg-btn" data-berlet="feltoltes">
+            <span class="bk-pkg-name">Feltöltés 2027-re</span>
+            <span class="bk-pkg-desc">Van már kódom,<br>újabb 5 órát kérek rá</span>
+            <span class="bk-pkg-price">55 000 Ft</span>
           </button>
         </div>
 
@@ -782,6 +844,7 @@
               <span><span class="bk-cal-dot bk-cal-dot--mixed"></span>Részben foglalt</span>
               <span><span class="bk-cal-dot bk-cal-dot--taken"></span>Foglalt</span>
             </div>
+            <p class="bk-cal-note" id="bk-cal-note" hidden></p>
           </div>
 
           <!-- Időpontok -->
@@ -823,6 +886,7 @@
             <input type="hidden" name="ar" id="hidden-price" />
             <input type="hidden" name="datum" id="hidden-date" />
             <input type="hidden" name="idopont" id="hidden-time" />
+            <p class="bk-mentett" id="bk-mentett" hidden>A bérletednél megadott adataidat használjuk, nem kell újra beírnod őket. Ha megváltoztak, írj nekünk: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> <button type="button" class="bk-pass-link" id="bk-mentett-le">Bérlet nélkül foglalok</button></p>
             <div class="bk-form-grid">
               <div class="bk-field">
                 <label for="b-nev">Teljes név *</label>
@@ -838,9 +902,30 @@
                 <input type="tel" id="b-telefon" name="telefon" placeholder="+36 70 1234 567" inputmode="tel" autocomplete="tel" />
                 <span class="bk-field-error" id="b-telefon-err">Érvényes telefonszámot adj meg (pl. +36 70 123 4567).</span>
               </div>
-              <div class="bk-field" id="bk-field-szemelyek">
-                <label for="b-szemelyek">Résztvevők száma <span class="bk-field-hint">(max. 7 fő)</span></label>
-                <input type="number" id="b-szemelyek" name="szemelyek" min="1" max="7" placeholder="1" inputmode="numeric" required />
+              <!-- Létszám: csak az számít, belefértek-e a 7 főbe (a feltételek szerint efölött előre egyeztetni kell) -->
+              <fieldset class="bk-field bk-field--full bk-gift-nevvalaszto" id="bk-field-szemelyek">
+                <legend>Hányan lesztek?</legend>
+                <div class="bk-radio-group">
+                  <label class="bk-radio-wrap" for="b-szem-max">
+                    <input type="radio" class="bk-radio-input" id="b-szem-max" name="szemelyek" value="max. 7 fő" checked />
+                    <span class="bk-radio-box"></span>
+                    <span class="bk-radio-text">Legfeljebb 7 fő</span>
+                  </label>
+                  <label class="bk-radio-wrap" for="b-szem-tobb">
+                    <input type="radio" class="bk-radio-input" id="b-szem-tobb" name="szemelyek" value="7-nél több" />
+                    <span class="bk-radio-box"></span>
+                    <span class="bk-radio-text">7 főnél több</span>
+                  </label>
+                </div>
+                <p class="bk-szem-figy" id="bk-szem-figy" hidden>7 fő felett kérjük, egyeztess velünk a foglalás előtt: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> · <a href="tel:+36303066297">+36 30 306 6297</a></p>
+              </fieldset>
+              <fieldset class="bk-field bk-field--full bk-gift-nevvalaszto" id="bk-field-berlet-ev" hidden>
+                <legend>Melyik évre kéred? *</legend>
+                <div class="bk-radio-group" id="bk-berlet-evek"></div>
+              </fieldset>
+              <div class="bk-field bk-field--full" id="bk-field-berlet-kod" hidden>
+                <label for="b-berlet-kod">A bérleted kódja * <span class="bk-field-hint">(erre kerül az 5 óra)</span></label>
+                <input type="text" id="b-berlet-kod" placeholder="SB-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" />
               </div>
               <fieldset class="bk-field bk-field--full bk-gift-nevvalaszto" id="bk-field-kitoltve" hidden>
                 <legend>Kitöltve kéred az utalványt? *</legend>
@@ -877,6 +962,7 @@
 
             <p class="bk-form-section-title" id="bk-payment-title">Fizetési mód</p>
             <p class="bk-gift-pay" id="bk-gift-pay" hidden>Az utalvány árát előre, <strong>átutalással</strong> kell kifizetni. A számlaszámot a megrendelés után e-mailben küldjük.</p>
+            <p class="bk-gift-pay" id="bk-berlet-pay" hidden>A bérlet árát előre, <strong>átutalással</strong> kell kifizetni. A számlaszámot a megrendelés után e-mailben küldjük.</p>
             <div class="bk-radio-group" id="bk-payment-group">
               <label class="bk-radio-wrap" for="b-fizetes-keszpenz">
                 <input type="radio" class="bk-radio-input" id="b-fizetes-keszpenz" name="fizetesi_mod" value="Készpénz" required />
@@ -893,6 +979,19 @@
                 <span class="bk-radio-box"></span>
                 <span class="bk-radio-text">Ajándékutalvány</span>
               </label>
+              <label class="bk-radio-wrap" for="b-fizetes-berlet" id="bk-pay-berlet" hidden>
+                <input type="radio" class="bk-radio-input" id="b-fizetes-berlet" name="fizetesi_mod" value="Stúdióbérlet" required />
+                <span class="bk-radio-box"></span>
+                <span class="bk-radio-text">Stúdióbérlet</span>
+              </label>
+            </div>
+            <div class="bk-field bk-field--full bk-kod-field" id="bk-field-fiz-berlet" hidden>
+              <label for="b-fiz-berlet-kod">Bérletkód *</label>
+              <div class="bk-kod-sor">
+                <input type="text" id="b-fiz-berlet-kod" placeholder="SB-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="bk-fiz-berlet-hiba" />
+                <button type="button" class="btn" id="bk-fiz-berlet-ok">Megadom</button>
+              </div>
+              <p class="bk-pass-hiba" id="bk-fiz-berlet-hiba" role="alert" hidden></p>
             </div>
             <div class="bk-field bk-field--full bk-kod-field" id="bk-field-kod" hidden>
               <label for="b-utalvany-kod">Ajándékutalvány kódja * <span class="bk-field-hint">(az utalványon találod)</span></label>
@@ -973,11 +1072,55 @@
   </section>
 
   <!-- Gyakori kérdések -->
+  <section class="section section--parking">
+    <div class="container">
+      <div class="faq-parking" id="parkolas">
+        <div class="parking-szoveg">
+        <p class="fanni-portfolio-label fanni-portfolio-label--flush">Parkolás</p>
+        <h3>Hol tudok parkolni a stúdió közelében?</h3>
+        <p class="parking-intro">A stúdiónak nincs saját parkolója, de a környező utcákban és a Bagolyvári parkolóházban is találsz helyet pár perc sétára. A stúdió utcája és környéke a belváros piros zónájába tartozik, ahol hétköznap 7:00–17:00 között kell fizetni – hétvégén és ünnepnapokon a közterületi parkolás ingyenes.</p>
+
+        <div class="parking-grid">
+          <div class="parking-item">
+            <span class="parking-item-tag">Utca · 480 Ft/óra</span>
+            <h4>Parkolás a környező utcákban</h4>
+            <ol class="parking-spots">
+              <li><span class="parking-spot-num">1</span> <strong>Óváros tér</strong> – kb. 1 perc séta</li>
+              <li><span class="parking-spot-num">2</span> <strong>Fortuna udvar</strong> – kb. 2 perc séta</li>
+            </ol>
+            <p><strong>Díj:</strong> 480&nbsp;Ft/óra (piros zóna).<br><strong>Fizetős:</strong> hétköznap 7:00–17:00, hétvégén és ünnepnap ingyenes.<br>A helyek száma korlátozott.</p>
+          </div>
+
+          <div class="parking-item">
+            <span class="parking-item-tag">Parkolóház · 400 Ft/óra</span>
+            <h4><span class="parking-spot-num">3</span> Bagolyvári parkolóház</h4>
+            <ol class="parking-spots">
+              <li>190 férőhely – kb. 3 perc séta</li>
+            </ol>
+            <p><strong>Díj:</strong> 200&nbsp;Ft/megkezdett fél óra, az első 10 perc ingyenes.<br><strong>Fizetős:</strong> éjjel-nappal, hétvégén és ünnepnap is.<br>Sorompós, 0–24 órában nyitva.</p>
+          </div>
+        </div>
+
+        <p class="parking-note">A parkolóház hétvégén is díjköteles, a közterületi parkolás viszont szombaton, vasárnap és ünnepnapokon ingyenes. Az aktuális díjakat és zónahatárokat a <a href="https://vkszzrt.hu/tevekenysegek/parkolas" target="_blank" rel="noopener">VKSZ Zrt. oldalán</a> ellenőrizheted.</p>
+        </div>
+        <div class="parking-terkep">
+          <figure class="parking-map">
+          <picture>
+            <source srcset="images/parkolas-terkep-mobil.svg" media="(max-width: 640px)" width="700" height="619" />
+            <img src="images/parkolas-terkep.svg" alt="Térkép a Studio Freya környéki parkolási lehetőségekről: Óváros tér, Fortuna udvar és Bagolyvári parkolóház" width="1000" height="734" loading="lazy" />
+          </picture>
+        </figure>
+        <p class="parking-forras">Térkép: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="gyik">
     <div class="container">
       <header class="section-header">
         <h2 class="section-title section-title--caps">Gyakori kérdések</h2>
-        <!-- csak mobilon látszik: az egész GYIK egy koppintással nyílik / záródik -->
+        <!-- az egész GYIK egy kattintással nyílik / záródik -->
         <button type="button" class="faq-all-toggle" id="faq-all-toggle" aria-expanded="false" aria-controls="faq-list" aria-label="Gyakori kérdések"></button>
       </header>
       <div class="faq-list" id="faq-list">
@@ -996,7 +1139,11 @@
         </details>
         <details class="faq-item">
           <summary><h3>Mennyibe kerül a stúdióbérlés?</h3></summary>
-          <p>Az első óra 10&nbsp;000&nbsp;Ft, minden további megkezdett óra 8&nbsp;000&nbsp;Ft. Az ár a teljes felszerelés használatát is tartalmazza: világítás, hátterek, berendezett enteriőr. Fizetni a foglalás napján lehet, készpénzben a helyszínen vagy banki átutalással.</p>
+          <p>Az első óra <span data-eddig="2026-12-31">10&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>13&nbsp;000&nbsp;Ft</span>, minden további megkezdett óra <span data-eddig="2026-12-31">8&nbsp;000&nbsp;Ft</span><span data-mettol="2027-01-01" hidden>11&nbsp;000&nbsp;Ft</span>.<span data-eddig="2026-12-31"> Ez az ár a december 31-ig leadott foglalásokra érvényes, 2027-es időpontra is; január 1-jétől az első óra 13&nbsp;000&nbsp;Ft, minden további óra 11&nbsp;000&nbsp;Ft.</span> Az ár a teljes felszerelés használatát is tartalmazza: világítás, hátterek, berendezett enteriőr. Fizetni a foglalás napján lehet, készpénzben a helyszínen vagy banki átutalással.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Hogyan működik a stúdióbérlet?</h3></summary>
+          <p>A stúdióbérlet 55&nbsp;000&nbsp;Ft, és 5 óra stúdióbérlést tartalmaz, amelyet egyben vagy több foglalásra elosztva is felhasználhatsz. A <a href="#foglalas">foglalási felületen</a> a Stúdióbérlet gombbal rendelheted meg, és előre, átutalással kell kifizetned. A befizetés után 1 munkanapon belül e-mailben küldjük a saját kódodat, amelyet foglaláskor kell megadnod. Ha elfogynak az órák, ugyanazt a kódot újra feltöltheted. Egy bérlet egy naptári évre szól: a 2027. évi bérlettel 2027-es időpontokat foglalhatsz, a fel nem használt órák az év végén elvesznek. A november–decemberi, karácsonyi időpontokat bérlettel már augusztus 1-jétől lefoglalhatod, bérlet nélkül szeptember 1-jétől.</p>
         </details>
         <details class="faq-item">
           <summary><h3>Mi a különbség a stúdióbérlés és a stúdiófotózás között?</h3></summary>
@@ -1008,7 +1155,7 @@
         </details>
         <details class="faq-item">
           <summary><h3>Mikor kapom meg a retusált képeket?</h3></summary>
-          <p>A fotózás után Fanni előválogatja a képeket, és a nyers felvételeket online galériában (Pixieset) megosztja veled. Ebből a megosztástól számított 7 napon belül kiválasztod a csomagodnak megfelelő számú képet. A retusált képeket a választásodat követő 14 munkanapon belül kapod meg, szintén online galériában. Extra retusált képet 1000&nbsp;Ft/db áron rendelhetsz.</p>
+          <p>A fotózás után Fanni előválogatja a képeket, és a nyers felvételeket online galériában (Pixieset) megosztja veled. Ebből a megosztástól számított 7 napon belül kiválasztod a csomagodnak megfelelő számú képet. A retusált képeket a választásodat követő 14 munkanapon belül kapod meg, szintén online galériában. Extra retusált képet <span data-eddig="2026-12-31">1&nbsp;000&nbsp;Ft/db</span><span data-mettol="2027-01-01" hidden>1&nbsp;500&nbsp;Ft/db</span> áron rendelhetsz.</p>
         </details>
         <details class="faq-item">
           <summary><h3>Hoznom kell saját ruhát vagy kelléket?</h3></summary>
@@ -1034,52 +1181,6 @@
           <summary><h3>Hol található a stúdió?</h3></summary>
           <p>A Studio Freya Veszprém belvárosában, a Rákóczi Ferenc utca 4. szám alatt, a 2. emeleten van, egy percre az Óváros tértől. Szerdától vasárnapig 8:00 és 18:00 között vagyunk nyitva. Elérhetőségeinket a <a href="#kapcsolat">Kapcsolat</a> részben találod.</p>
         </details>
-      </div>
-
-      <!-- Parkolás -->
-      <div class="faq-parking" id="parkolas">
-        <p class="fanni-portfolio-label fanni-portfolio-label--flush">Parkolás</p>
-        <h3>Hol tudok parkolni a stúdió közelében?</h3>
-        <p class="parking-intro">A stúdiónak nincs saját parkolója, de a környező utcákban és két parkolóházban is találsz helyet pár perc sétára. A stúdió utcája és környéke a belváros piros zónájába tartozik, ahol hétköznap 7:00–17:00 között kell fizetni – hétvégén és ünnepnapokon a közterületi parkolás ingyenes.</p>
-
-        <figure class="parking-map">
-          <picture>
-            <source srcset="images/parkolas-terkep-mobil.svg" media="(max-width: 640px)" width="700" height="619" />
-            <img src="images/parkolas-terkep.svg" alt="Térkép a Studio Freya környéki parkolási lehetőségekről: Óváros tér, Fortuna udvar, Bagolyvári parkolóház és a Szeglethy utcai mélygarázs" width="1000" height="734" loading="lazy" />
-          </picture>
-        </figure>
-
-        <div class="parking-grid">
-          <div class="parking-item">
-            <span class="parking-item-tag">Utca · 480 Ft/óra</span>
-            <h4>Parkolás a környező utcákban</h4>
-            <ol class="parking-spots">
-              <li><span class="parking-spot-num">1</span> <strong>Óváros tér</strong> – kb. 1 perc séta</li>
-              <li><span class="parking-spot-num">2</span> <strong>Fortuna udvar</strong> – kb. 2 perc séta</li>
-            </ol>
-            <p><strong>Díj:</strong> 480&nbsp;Ft/óra (piros zóna).<br><strong>Fizetős:</strong> hétköznap 7:00–17:00, hétvégén és ünnepnap ingyenes.<br>A helyek száma korlátozott.</p>
-          </div>
-
-          <div class="parking-item">
-            <span class="parking-item-tag">Parkolóház · 400 Ft/óra</span>
-            <h4><span class="parking-spot-num">3</span> Bagolyvári parkolóház</h4>
-            <ol class="parking-spots">
-              <li>190 férőhely – kb. 3 perc séta</li>
-            </ol>
-            <p><strong>Díj:</strong> 200&nbsp;Ft/megkezdett fél óra, az első 10 perc ingyenes.<br><strong>Fizetős:</strong> éjjel-nappal, hétvégén és ünnepnap is.<br>Sorompós, 0–24 órában nyitva.</p>
-          </div>
-
-          <div class="parking-item">
-            <span class="parking-item-tag">Mélygarázs · 400 Ft/óra</span>
-            <h4><span class="parking-spot-num">4</span> Szeglethy utcai mélygarázs</h4>
-            <ol class="parking-spots">
-              <li>117 férőhely – kb. 2 perc séta</li>
-            </ol>
-            <p><strong>Díj:</strong> 200&nbsp;Ft/megkezdett fél óra.<br><strong>Fizetős:</strong> éjjel-nappal, hétvégén és ünnepnap is.<br>0–24 órában nyitva.</p>
-          </div>
-        </div>
-
-        <p class="parking-note">A parkolóházak hétvégén is díjkötelesek, a közterületi parkolás viszont szombaton, vasárnap és ünnepnapokon ingyenes. Az aktuális díjakat és zónahatárokat a <a href="https://vkszzrt.hu/tevekenysegek/parkolas" target="_blank" rel="noopener">VKSZ Zrt. oldalán</a> ellenőrizheted.</p>
       </div>
     </div>
   </section>
@@ -1134,7 +1235,7 @@
       </div>
       <nav class="footer-nav" aria-label="Lábléc navigáció">
         <a href="#studio">A stúdió</a>
-        <a href="#fotos">A fotós</a>
+        <a href="#fotos">Stúdiófotózás</a>
         <a href="#ajandekutalvany">Ajándékutalvány</a>
         <a href="#foglalas">Foglalás</a>
         <a href="#gyik">GYIK</a>
@@ -1145,6 +1246,7 @@
         <button class="footer-legal-link" id="open-aszf">Bérlési feltételek</button>
         <button class="footer-legal-link" id="open-fotozas">Fotózási feltételek</button>
         <button class="footer-legal-link" id="open-utalvany-feltetelek">Ajándékutalvány</button>
+        <button class="footer-legal-link" id="open-berlet-feltetelek">Stúdióbérlet</button>
         <button class="footer-legal-link" id="open-impresszum">Impresszum</button>
         <button class="footer-legal-link" id="open-privacy-footer">Adatkezelés</button>
       </div>
@@ -1161,7 +1263,8 @@
       <button class="modal-close" id="close-privacy" aria-label="Bezárás">&times;</button>
       <div class="modal-content">
         <h2 id="privacy-modal-title">Adatkezelési tájékoztató</h2>
-        <p class="modal-date">Hatályos: 2026. november 1-jétől</p>
+        <p data-eddig="2026-12-31" class="modal-date">Hatályos: 2026. november 1-jétől</p>
+        <p data-mettol="2027-01-01" hidden class="modal-date">Hatályos: 2027. január 1-jétől</p>
         <p class="modal-archive">Korábbi változatok és hatályuk: <a href="feltetelek/">studiofreya.hu/feltetelek</a></p>
 
         <h3>1. Az adatkezelő</h3>
@@ -1196,28 +1299,37 @@
         </ul>
         <p>A megajándékozott nevét a megrendelő adja meg; ezt kizárólag az utalványra írjuk rá, más célra nem használjuk. Ha az utalvánnyal foglalnak időpontot, a foglalás adatai (lásd fent) mellett az utalvány kódját is kezeljük, hogy a beváltást nyilvántartsuk.</p>
 
+        <p data-mettol="2027-01-01" hidden>Stúdióbérlet rendelésekor és feltöltésekor a megrendelő teljes nevét, e-mail-címét, telefonszámát (opcionális), megjegyzését (opcionális) és számlázási adatait kezeljük, továbbá a bérlet egyedi kódját, a feltöltések adatait, valamint a bérlettel foglalt időpontokat és a megmaradt órák számát.</p>
+
         <h3>3. Az adatkezelés célja</h3>
-        <p>A foglalási kérelem feldolgozása, a foglalás visszaigazolása, az ajándékutalvány kiállítása, elküldése és beváltásának nyilvántartása, a szolgáltatásról szóló számla kiállítása, valamint kapcsolattartás a szolgáltatás teljesítésével összefüggésben.</p>
+        <p data-eddig="2026-12-31">A foglalási kérelem feldolgozása, a foglalás visszaigazolása, az ajándékutalvány kiállítása, elküldése és beváltásának nyilvántartása, a szolgáltatásról szóló számla kiállítása, valamint kapcsolattartás a szolgáltatás teljesítésével összefüggésben.</p>
+        <p data-mettol="2027-01-01" hidden>A foglalási kérelem feldolgozása, a foglalás visszaigazolása, az ajándékutalvány kiállítása, elküldése és beváltásának nyilvántartása, a stúdióbérlet kiállítása és egyenlegének nyilvántartása, a szolgáltatásról szóló számla kiállítása, valamint kapcsolattartás a szolgáltatás teljesítésével összefüggésben.</p>
 
         <h3>4. Az adatkezelés jogalapja</h3>
-        <p>A foglalási és kapcsolattartási adatok kezelésének jogalapja az Európai Parlament és a Tanács (EU) 2016/679 rendeletének (GDPR) 6. cikk (1) bekezdés b) pontja: az adatkezelés olyan szerződés teljesítéséhez szükséges, amelyben az érintett az egyik fél, illetve a szerződés megkötését megelőzően az érintett kérésére történő lépések megtételéhez szükséges. Ugyanez a jogalapja az ajándékutalvány megrendelője adatainak kezelésének.</p>
+        <p data-eddig="2026-12-31">A foglalási és kapcsolattartási adatok kezelésének jogalapja az Európai Parlament és a Tanács (EU) 2016/679 rendeletének (GDPR) 6. cikk (1) bekezdés b) pontja: az adatkezelés olyan szerződés teljesítéséhez szükséges, amelyben az érintett az egyik fél, illetve a szerződés megkötését megelőzően az érintett kérésére történő lépések megtételéhez szükséges. Ugyanez a jogalapja az ajándékutalvány megrendelője adatainak kezelésének.</p>
+        <p data-mettol="2027-01-01" hidden>A foglalási és kapcsolattartási adatok kezelésének jogalapja az Európai Parlament és a Tanács (EU) 2016/679 rendeletének (GDPR) 6. cikk (1) bekezdés b) pontja: az adatkezelés olyan szerződés teljesítéséhez szükséges, amelyben az érintett az egyik fél, illetve a szerződés megkötését megelőzően az érintett kérésére történő lépések megtételéhez szükséges. Ugyanez a jogalapja az ajándékutalvány és a stúdióbérlet megrendelője adatainak kezelésének.</p>
         <p>A megajándékozott nevének kezelése a GDPR 6. cikk (1) bekezdés f) pontja szerinti jogos érdeken alapul: a megrendelő kérésére a nevét az utalványra írjuk, hogy azt személyre szólóan átadhassa. Amikor a megajándékozott az utalvánnyal időpontot foglal, adatainak kezelése onnantól a b) pont szerinti szerződés teljesítéséhez szükséges.</p>
         <p>A számlázási adatok kezelésének jogalapja a GDPR 6. cikk (1) bekezdés c) pontja: az adatkezelés az adatkezelőre vonatkozó jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény és az általános forgalmi adóról szóló törvény bizonylatolási kötelezettsége) teljesítéséhez szükséges.</p>
 
         <h3>5. Az adatok tárolásának időtartama</h3>
         <p>A foglalással kapcsolatos adatokat a foglalás beküldésétől számított 2 évig őrizzük meg, ezt követően töröljük – a foglalási rendszerből, a foglalásokat nyilvántartó fájlokból, a postafiókunkból és stúdiófotózásnál az online galériából egyaránt.</p>
         <p>Az ajándékutalvány-rendelés adatait és a kiállított utalványt a megrendeléstől számított 2 évig őrizzük meg, ezt követően töröljük.</p>
+        <p data-mettol="2027-01-01" hidden>A stúdióbérlet adatait az utolsó feltöltéstől számított 2 évig őrizzük meg, ezt követően töröljük.</p>
         <p>A számlázási adatokat és a kiállított számlákat a számvitelről szóló 2000. évi C. törvény 169. §-a alapján a számla kiállításától számított <strong>8 évig</strong> kötelesek vagyunk megőrizni.</p>
 
         <h3>6. Adatfeldolgozók</h3>
         <p>A weboldal működtetéséhez és a foglalási folyamathoz az alábbi adatfeldolgozókat, illetve harmadik feleket vesszük igénybe:</p>
         <ul>
-          <li><strong>Web3Forms</strong> (web3forms.com) – a foglalási és az utalványrendelési űrlap adatainak e-mailes továbbítása a postafiókunkba.</li>
-          <li><strong>Zoho Corporation B.V.</strong> (Beneluxlaan 4B, 3527 HT Utrecht, Hollandia) – e-mail-szolgáltató (Zoho Mail). Ide érkeznek a foglalási és utalványrendelési értesítők és az ügyfelek levelei, és innen küldjük a visszaigazolásokat és az ajándékutalványokat. Bővebben: <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener">Zoho adatvédelmi irányelvek</a>.</li>
+          <li data-eddig="2026-12-31"><strong>Web3Forms</strong> (web3forms.com) – a foglalási és az utalványrendelési űrlap adatainak e-mailes továbbítása a postafiókunkba.</li>
+          <li data-eddig="2026-12-31"><strong>Zoho Corporation B.V.</strong> (Beneluxlaan 4B, 3527 HT Utrecht, Hollandia) – e-mail-szolgáltató (Zoho Mail). Ide érkeznek a foglalási és utalványrendelési értesítők és az ügyfelek levelei, és innen küldjük a visszaigazolásokat és az ajándékutalványokat. Bővebben: <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener">Zoho adatvédelmi irányelvek</a>.</li>
+          <li data-mettol="2027-01-01" hidden><strong>Web3Forms</strong> (web3forms.com) – a foglalási, az utalvány- és a bérletrendelési űrlap adatainak e-mailes továbbítása a postafiókunkba.</li>
+          <li data-mettol="2027-01-01" hidden><strong>Zoho Corporation B.V.</strong> (Beneluxlaan 4B, 3527 HT Utrecht, Hollandia) – e-mail-szolgáltató (Zoho Mail). Ide érkeznek a foglalási, utalvány- és bérletrendelési értesítők és az ügyfelek levelei, és innen küldjük a visszaigazolásokat, az ajándékutalványokat és a bérletkódokat. Bővebben: <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener">Zoho adatvédelmi irányelvek</a>.</li>
           <li><strong>Pixieset Media Inc.</strong> (55 E Cordova St Unit 604, Vancouver, BC V6A 0A5, Kanada) – online képgaléria. Stúdiófotózásnál itt osztjuk meg az ügyféllel a válogatásra szánt és a retusált képeket; a galéria az ügyfélről készült fényképeket és az ügyfél nevét, e-mail-címét tartalmazza. Kanada az Európai Bizottság megfelelőségi határozata alapján megfelelő adatvédelmi szintet biztosít. Bővebben: <a href="https://pixieset.com/privacy/" target="_blank" rel="noopener">Pixieset adatvédelmi irányelvek</a>.</li>
-          <li><strong>Dropbox International Unlimited Company</strong> (One Park Place, Floor 5, Upper Hatch Street, Dublin 2, Írország) – felhőtárhely. A foglalások és az ajándékutalványok nyilvántartását (név, elérhetőségek, a foglalás vagy rendelés adatai, fizetési és számlázási adatok, a foglalás módosításai, a megajándékozott neve, a kiállított utalványok) itt tároljuk, hogy a szolgáltatást több eszközről is kezelni tudjuk. Bővebben: <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox adatvédelmi irányelvek</a>.</li>
+          <li data-eddig="2026-12-31"><strong>Dropbox International Unlimited Company</strong> (One Park Place, Floor 5, Upper Hatch Street, Dublin 2, Írország) – felhőtárhely. A foglalások és az ajándékutalványok nyilvántartását (név, elérhetőségek, a foglalás vagy rendelés adatai, fizetési és számlázási adatok, a foglalás módosításai, a megajándékozott neve, a kiállított utalványok) itt tároljuk, hogy a szolgáltatást több eszközről is kezelni tudjuk. Bővebben: <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox adatvédelmi irányelvek</a>.</li>
+          <li data-mettol="2027-01-01" hidden><strong>Dropbox International Unlimited Company</strong> (One Park Place, Floor 5, Upper Hatch Street, Dublin 2, Írország) – felhőtárhely. A foglalások, az ajándékutalványok és a stúdióbérletek nyilvántartását (név, elérhetőségek, a foglalás vagy rendelés adatai, fizetési és számlázási adatok, a foglalás módosításai, a megajándékozott neve, a kiállított utalványok) itt tároljuk, hogy a szolgáltatást több eszközről is kezelni tudjuk. Bővebben: <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox adatvédelmi irányelvek</a>.</li>
           <li><strong>GitHub, Inc.</strong> (88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) – tárhely-szolgáltató (GitHub Pages). A kiszolgáló technikai naplóiban IP-cím és böngészőazonosító adatok rövid ideig tárolódhatnak biztonsági és üzemeltetési célból.</li>
-          <li><strong>Cloudflare, Inc.</strong> (101 Townsend St, San Francisco, CA 94107, USA) – a foglalási rendszer működtetése. A foglaláskor megadott adatokat (név, e-mail-cím, telefonszám, résztvevők száma, megjegyzés, a foglalás időpontja és díja, fizetési mód, számlázási adatok) a Cloudflare Workers KV szolgáltatásában tároljuk – ajándékutalvány rendelésekor a rendelés adatait és a megajándékozott nevét is –, hogy a szabad időpontok minden látogató számára naprakészen jelenjenek meg, és ugyanazt az időpontot ne lehessen kétszer lefoglalni. A szolgáltatás jellegéből adódóan az adatok az Európai Unión kívüli adatközpontokban is tárolódhatnak; a Cloudflare az EU–USA adatvédelmi keretrendszer alapján, illetve az Európai Bizottság által jóváhagyott általános szerződési feltételek szerint jár el. Bővebben: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare adatvédelmi irányelvek</a>.</li>
+          <li data-eddig="2026-12-31"><strong>Cloudflare, Inc.</strong> (101 Townsend St, San Francisco, CA 94107, USA) – a foglalási rendszer működtetése. A foglaláskor megadott adatokat (név, e-mail-cím, telefonszám, résztvevők száma, megjegyzés, a foglalás időpontja és díja, fizetési mód, számlázási adatok) a Cloudflare Workers KV szolgáltatásában tároljuk – ajándékutalvány rendelésekor a rendelés adatait és a megajándékozott nevét is –, hogy a szabad időpontok minden látogató számára naprakészen jelenjenek meg, és ugyanazt az időpontot ne lehessen kétszer lefoglalni. A szolgáltatás jellegéből adódóan az adatok az Európai Unión kívüli adatközpontokban is tárolódhatnak; a Cloudflare az EU–USA adatvédelmi keretrendszer alapján, illetve az Európai Bizottság által jóváhagyott általános szerződési feltételek szerint jár el. Bővebben: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare adatvédelmi irányelvek</a>.</li>
+          <li data-mettol="2027-01-01" hidden><strong>Cloudflare, Inc.</strong> (101 Townsend St, San Francisco, CA 94107, USA) – a foglalási rendszer működtetése. A foglaláskor megadott adatokat (név, e-mail-cím, telefonszám, résztvevők száma, megjegyzés, a foglalás időpontja és díja, fizetési mód, számlázási adatok) a Cloudflare Workers KV szolgáltatásában tároljuk – ajándékutalvány rendelésekor a rendelés adatait és a megajándékozott nevét, stúdióbérletnél a megrendelő adatait, a bérlet kódját és egyenlegét is –, hogy a szabad időpontok minden látogató számára naprakészen jelenjenek meg, és ugyanazt az időpontot ne lehessen kétszer lefoglalni. A szolgáltatás jellegéből adódóan az adatok az Európai Unión kívüli adatközpontokban is tárolódhatnak; a Cloudflare az EU–USA adatvédelmi keretrendszer alapján, illetve az Európai Bizottság által jóváhagyott általános szerződési feltételek szerint jár el. Bővebben: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare adatvédelmi irányelvek</a>.</li>
           <li><strong>Google LLC</strong> (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA) – a weboldalon használt Google Fonts betűtípusok, valamint a Kapcsolat oldalon megjelenő Google Maps térképbeágyazás miatt a weboldal betöltésekor a látogató IP-címe és böngészőadatai továbbításra kerülnek a Google szerverei felé. Bővebben: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Adatvédelmi irányelvek</a>.</li>
         </ul>
         <p>Az adatokat harmadik félnek nem adjuk el, és marketing célra nem használjuk fel.</p>
@@ -1261,7 +1373,7 @@
       <button class="modal-close" id="close-aszf" aria-label="Bezárás">&times;</button>
       <div class="modal-content">
         <h2 id="aszf-modal-title">Bérlési feltételek</h2>
-        <p class="modal-date">Hatályos: 2026. szeptember 26-tól</p>
+        <p class="modal-date">Hatályos: <span data-eddig="2026-12-31">2026. szeptember 26-tól</span><span data-mettol="2027-01-01" hidden>2027. január 1-jétől</span></p>
         <p class="modal-archive">Korábbi változatok és hatályuk: <a href="feltetelek/">studiofreya.hu/feltetelek</a></p>
 
         <h3>1. Általános rendelkezések</h3>
@@ -1277,7 +1389,8 @@
         <p>A foglalás kizárólag a szolgáltató által küldött e-mailes visszaigazolással válik érvényessé. A visszaigazolást a szolgáltató 1 munkanapon belül küldi el. Visszaigazolás hiányában a foglalás nem tekinthető elfogadottnak.</p>
 
         <h3>3. Árak és fizetési feltételek</h3>
-        <p>Az első óra díja <strong>10 000 Ft</strong>, minden további megkezdett óra <strong>8 000 Ft</strong>. Az árak forintban értendők, ÁFA-mentesek (alanyi adómentes szolgáltató). A bérlési díj a helyszínen, a bérlés napján fizetendő készpénzben vagy banki átutalással.</p>
+        <p>Az első óra díja <strong><span data-eddig="2026-12-31">10 000 Ft</span><span data-mettol="2027-01-01" hidden>13 000 Ft</span></strong>, minden további megkezdett óra <strong><span data-eddig="2026-12-31">8 000 Ft</span><span data-mettol="2027-01-01" hidden>11 000 Ft</span></strong>. Az árak forintban értendők, ÁFA-mentesek (alanyi adómentes szolgáltató). A bérlési díj a helyszínen, a bérlés napján fizetendő készpénzben vagy banki átutalással.</p>
+        <p data-mettol="2027-01-01" hidden>A díjat a foglalás leadásának napján érvényes árlista határozza meg, akkor is, ha az időpont későbbi évre esik. A bérlés stúdióbérlettel is fizethető; erre a <a href="#studioberlet-feltetelek">stúdióbérlet feltételei</a> is vonatkoznak.</p>
 
         <h3>4. Lemondás és módosítás</h3>
         <p>A foglalás az időpont előtt legalább <strong>48 órával</strong> díjmentesen lemondható vagy módosítható. A lemondást e-mailben kell jelezni az <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> e-mail-címen.</p>
@@ -1360,7 +1473,7 @@
       <button class="modal-close" id="close-fotozas" aria-label="Bezárás">&times;</button>
       <div class="modal-content">
         <h2 id="fotozas-modal-title">Fotózási feltételek</h2>
-        <p class="modal-date">Hatályos: 2026. szeptember 26-tól</p>
+        <p class="modal-date">Hatályos: <span data-eddig="2026-12-31">2026. szeptember 26-tól</span><span data-mettol="2027-01-01" hidden>2027. január 1-jétől</span></p>
         <p class="modal-archive">Korábbi változatok és hatályuk: <a href="feltetelek/">studiofreya.hu/feltetelek</a></p>
 
         <h3>1. Általános rendelkezések</h3>
@@ -1373,11 +1486,12 @@
 
         <h3>2. Csomagok és árak</h3>
         <ul>
-          <li><strong>Kis csomag:</strong> 30 perces fotózás, 10 retusált kép – 25 000 Ft</li>
-          <li><strong>Közepes csomag:</strong> 60 perces fotózás, 20 retusált kép – 45 000 Ft</li>
-          <li><strong>Nagy csomag:</strong> 90 perces fotózás, 30 retusált kép – 65 000 Ft</li>
+          <li><strong>Kis csomag:</strong> 30 perces fotózás, 10 retusált kép – <span data-eddig="2026-12-31">25 000 Ft</span><span data-mettol="2027-01-01" hidden>30 000 Ft</span></li>
+          <li><strong>Közepes csomag:</strong> 60 perces fotózás, 20 retusált kép – <span data-eddig="2026-12-31">45 000 Ft</span><span data-mettol="2027-01-01" hidden>50 000 Ft</span></li>
+          <li><strong>Nagy csomag:</strong> 90 perces fotózás, 30 retusált kép – <span data-eddig="2026-12-31">65 000 Ft</span><span data-mettol="2027-01-01" hidden>70 000 Ft</span></li>
         </ul>
         <p>Minden csomag tartalmazza a stúdió használatát – külön stúdióbérlési díj nem kerül felszámításra. Az árak forintban értendők, ÁFA-mentesek (alanyi adómentes szolgáltató). A díj a helyszínen, a fotózás napján fizetendő készpénzben vagy banki átutalással.</p>
+        <p data-mettol="2027-01-01" hidden>A díjat a foglalás leadásának napján érvényes árlista határozza meg, akkor is, ha az időpont későbbi évre esik.</p>
 
         <h3>3. A foglalás menete és visszaigazolás</h3>
         <p>A foglalási igény a weboldalon keresztül adható le. A foglalás kizárólag a szolgáltató által küldött e-mailes visszaigazolással válik érvényessé, amelyet 1 munkanapon belül küldünk el.</p>
@@ -1388,7 +1502,7 @@
 
         <h3>5. Képek átadása</h3>
         <p>A fotózás után a szolgáltató előválogatja a képeket (kiszűri a technikailag hibás, rosszul sikerült felvételeket), majd a megmaradt, nem retusált képeket online galériában (Pixieset) megosztja az ügyféllel. Az ügyfél ebből a galériából a megosztástól számított <strong>7 napon belül</strong> választja ki a csomagjának megfelelő számú képet retusálásra.</p>
-        <p>A retusált képek átadása a kiválogatást követő <strong>14 munkanapon belül</strong> történik, online galéria formájában. Extra retusált képek a csomagon felül <strong>1 000 Ft/db</strong> áron rendelhetők.</p>
+        <p>A retusált képek átadása a kiválogatást követő <strong>14 munkanapon belül</strong> történik, online galéria formájában. Extra retusált képek a csomagon felül <strong><span data-eddig="2026-12-31">1&nbsp;000&nbsp;Ft/db</span><span data-mettol="2027-01-01" hidden>1&nbsp;500&nbsp;Ft/db</span></strong> áron rendelhetők.</p>
         <p>A válogatáshoz megosztott, nem retusált képek kizárólag a kiválasztást szolgálják; letöltésükre és felhasználásukra nem jogosít fel.</p>
 
         <h3>6. Szerzői jogok és felhasználás</h3>
@@ -1435,7 +1549,7 @@
       <button class="modal-close" id="close-utalvany" aria-label="Bezárás">&times;</button>
       <div class="modal-content">
         <h2 id="utalvany-modal-title">Ajándékutalvány feltételei</h2>
-        <p class="modal-date">Hatályos: 2026. október 17-től</p>
+        <p class="modal-date">Hatályos: <span data-eddig="2026-12-31">2026. október 17-től</span><span data-mettol="2027-01-01" hidden>2027. január 1-jétől</span></p>
         <p class="modal-archive">Korábbi változatok és hatályuk: <a href="feltetelek/">studiofreya.hu/feltetelek</a></p>
 
         <h3>1. Általános rendelkezések</h3>
@@ -1449,9 +1563,9 @@
         <h3>2. Az utalvány tárgya és ára</h3>
         <p>Az ajándékutalvány Zakariás Fanni egy stúdiófotózási csomagjára szól:</p>
         <ul>
-          <li><strong>Kis csomag:</strong> 30 perces fotózás, 10 retusált kép – 25 000 Ft</li>
-          <li><strong>Közepes csomag:</strong> 60 perces fotózás, 20 retusált kép – 45 000 Ft</li>
-          <li><strong>Nagy csomag:</strong> 90 perces fotózás, 30 retusált kép – 65 000 Ft</li>
+          <li><strong>Kis csomag:</strong> 30 perces fotózás, 10 retusált kép – <span data-eddig="2026-12-31">25 000 Ft</span><span data-mettol="2027-01-01" hidden>30 000 Ft</span></li>
+          <li><strong>Közepes csomag:</strong> 60 perces fotózás, 20 retusált kép – <span data-eddig="2026-12-31">45 000 Ft</span><span data-mettol="2027-01-01" hidden>50 000 Ft</span></li>
+          <li><strong>Nagy csomag:</strong> 90 perces fotózás, 30 retusált kép – <span data-eddig="2026-12-31">65 000 Ft</span><span data-mettol="2027-01-01" hidden>70 000 Ft</span></li>
         </ul>
         <p>Az árak forintban értendők, ÁFA-mentesek (alanyi adómentes szolgáltató). Az utalvány egy alkalommal, a rajta szereplő csomagra váltható be, és a stúdió használatát is tartalmazza.</p>
 
@@ -1460,11 +1574,12 @@
         <p>A befizetés beérkezését követő 1 munkanapon belül elküldjük az egyedi kóddal ellátott – kérésre kitöltött – utalványt PDF-formátumban a megrendeléskor megadott e-mail-címre, és kiállítjuk a számlát a megadott számlázási adatokra.</p>
 
         <h3>4. Érvényesség</h3>
-        <p>Az utalvány a vásárlástól – az ára beérkezésének napjától – számított <strong>6 hónapig</strong> használható fel; a pontos lejárati dátum az utalványon szerepel. A fotózás időpontja legkésőbb ez a nap lehet. A lejárt utalvány nem váltható be, és az ára nem jár vissza.</p>
+        <p>Az utalvány <span data-eddig="2026-12-31">a vásárlástól – az ára beérkezésének napjától – számított</span><span data-mettol="2027-01-01" hidden>az ára beérkezését követő naptól számított</span> <strong>6 hónapig</strong> használható fel; a pontos lejárati dátum az utalványon szerepel. A fotózás időpontja legkésőbb ez a nap lehet. A lejárt utalvány nem váltható be, és az ára nem jár vissza.</p>
 
         <h3>5. Beváltás</h3>
         <p>Az utalvány átruházható: bárki beválthatja, aki a kódját megadja. Beváltáshoz a weboldalon foglalj stúdiófotózást a kívánt csomagra, fizetési módnak válaszd az Ajándékutalványt, és add meg a kódját. Az időpont a foglalás visszaigazolásával válik érvényessé.</p>
         <p>Ha az utalványon szereplőnél nagyobb csomagot választasz, a különbözetet a fotózás napján kell megfizetni. Ha kisebbet, a különbözet nem jár vissza. Az utalvány készpénzre nem váltható. Az extra retusált képek díja nem része az utalványnak.</p>
+        <p data-mettol="2027-01-01" hidden>Ha a csomag ára az utalvány megvásárlása után változik, az utalványon szereplő csomagért nem kell különbözetet fizetni. Nagyobb csomagnál a különbözet a két csomag árának különbsége a foglalás leadásának napján.</p>
 
         <h3>6. Lemondás, módosítás</h3>
         <p>Az utalvánnyal foglalt időpont legalább 48 órával előtte díjmentesen lemondható vagy módosítható az <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> címre írva; ilyenkor az utalvány érvényes marad, és új időpontra beváltható. 48 órán belüli lemondás vagy meg nem jelenés esetén az utalvány felhasználtnak minősül.</p>
@@ -1489,6 +1604,71 @@
         Telefon: +36 88 550 510<br>
         E-mail: <a href="mailto:fogyasztovedelem@veszprem.gov.hu">fogyasztovedelem@veszprem.gov.hu</a></p>
         <p><strong>Bíróság</strong> – a fogyasztó jogosult igényét bírósági úton is érvényesíteni.</p>
+
+        <h3>10. Irányadó jog</h3>
+        <p>Jelen feltételekre a magyar jog az irányadó. Vitás kérdésekben a felek tárgyalásos megoldást keresnek; ennek hiányában a Veszprémi Járásbíróság illetékességét kötik ki.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stúdióbérlet feltételei modál -->
+  <div class="modal-overlay" id="berlet-modal" role="dialog" aria-modal="true" aria-labelledby="berlet-modal-title" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="close-berlet" aria-label="Bezárás">&times;</button>
+      <div class="modal-content">
+        <h2 id="berlet-modal-title">Stúdióbérlet feltételei</h2>
+        <p class="modal-date">Hatályos: 2026. december 20-tól</p>
+        <p class="modal-archive">Korábbi változatok és hatályuk: <a href="feltetelek/">studiofreya.hu/feltetelek</a></p>
+
+        <h3>1. Általános rendelkezések</h3>
+        <p><strong>Szolgáltató:</strong> Zakariás Fanni egyéni vállalkozó<br>
+        Adószám: 91538181-1-39<br>
+        Székhely: 8200 Veszprém, Rákóczi Ferenc utca 4.<br>
+        E-mail: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a><br>
+        Telefon: <a href="tel:+36303066297">+36 30 306 6297</a></p>
+        <p>Jelen feltételek a Studio Freya weboldalán rendelhető stúdióbérletek megvásárlására, feltöltésére és felhasználására vonatkoznak. A megrendelés elküldésével a vásárló elfogadja ezeket a feltételeket. A bérlettel foglalt időpontokra emellett a foglalás leadásának napján hatályos <a href="#berlesi-feltetelek">bérlési feltételek</a> is vonatkoznak.</p>
+
+        <h3>2. A bérlet tárgya és ára</h3>
+        <p>A stúdióbérlet ára <strong>55 000 Ft</strong>, és <strong>5 óra stúdióbérlést</strong> tartalmaz. Az órák egyben vagy több foglalásra elosztva is felhasználhatók, egy foglalás legalább 1 óra; egy 3 órás bérlés 3 órát von le. Az ár forintban értendő, ÁFA-mentes (alanyi adómentes szolgáltató).</p>
+        <p>A bérlet kizárólag stúdióbérlésre használható. Stúdiófotózásra, ajándékutalványra és a bérlési feltételek 7. pontja szerinti, egyedi árazású bérlésre nem váltható be.</p>
+
+        <h3>3. Megrendelés, fizetés és a bérletkód</h3>
+        <p>A bérletet a weboldal foglalási felületén lehet megrendelni. A megrendelés után e-mailben elküldjük az átutalási adatokat; a bérlet árát előre, banki átutalással kell kifizetni.</p>
+        <p>A befizetés beérkezését követő 1 munkanapon belül aktiváljuk a bérletet, a megrendeléskor megadott e-mail-címre elküldjük az egyedi bérletkódot, és kiállítjuk a számlát. A bérletet a kódja azonosítja, ezért kérjük, kezeld bizalmasan. Ha elveszett, írj nekünk: a név és az e-mail-cím ellenőrzése után újra elküldjük.</p>
+
+        <h3>4. Érvényesség és feltöltés</h3>
+        <p>A bérlet a megrendeléskor kiválasztott <strong>naptári évre</strong> szól, és csak az abban az évben, december 31-ig sorra kerülő időpontokra használható. Az év végéig fel nem használt órák elvesznek, a következő évre nem vihetők át, és az áruk nem jár vissza.</p>
+        <p>A bérletkód az órák felhasználása után is érvényes marad: ugyanarra a kódra bármikor új, 5 órás feltöltés rendelhető 55 000 Ft-ért, az adott évre vagy – december 1-jétől – a következő évre. Feltöltéskor és bérlettel történő foglaláskor a megrendeléskor megadott adatokat használjuk, ezeket nem kell újra megadni; ha megváltoztak, e-mailben kell jelezni az info@studiofreya.hu címen.</p>
+
+        <h3>5. Foglalás bérlettel</h3>
+        <p>Időpontot a weboldalon, a bérletkód megadásával lehet foglalni. Az órákat a foglalás elküldésekor levonjuk; az időpont a szolgáltató e-mailes visszaigazolásával válik érvényessé. Ha a foglalást nem tudjuk visszaigazolni, az órák visszakerülnek a bérletre. Bérlettel csak annyi óra foglalható, amennyi az adott évre még rendelkezésre áll.</p>
+        <p><strong>Karácsonyi időszak:</strong> a november 1. és december 31. közötti időpontokra bérlettel az adott év augusztus 1-jétől, bérlet nélkül szeptember 1-jétől lehet foglalni. A bérlet nem garantálja, hogy egy adott időpont szabad.</p>
+
+        <h3>6. Lemondás, módosítás</h3>
+        <p>A bérlettel foglalt időpont legalább <strong>48 órával</strong> előtte díjmentesen lemondható vagy módosítható az <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> címre írva; ilyenkor az órák visszakerülnek a bérletre, az eredeti évre. 48 órán belüli lemondás vagy meg nem jelenés esetén a levont órák felhasználtnak minősülnek.</p>
+        <p>Ha a szolgáltató mondja le az időpontot, az órák visszakerülnek a bérletre. Ha emiatt az adott évben már nem használhatók fel, az arányos árukat (óránként 11 000 Ft) visszafizetjük.</p>
+
+        <h3>7. Elállási jog</h3>
+        <p>A fogyasztó és a vállalkozás közötti szerződések részletes szabályairól szóló <strong>45/2014. (II. 26.) Korm. rendelet</strong> alapján a vásárló a bérlet megvásárlásától számított <strong>14 napon belül</strong> indokolás nélkül elállhat a szerződéstől. Az elállási szándékot az <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> címre küldött e-mailben kell jelezni. Ilyenkor a bérlet árát az elállás kézhezvételétől számított 14 napon belül visszautaljuk, a már felhasznált órák arányos ára (óránként 11 000 Ft) nélkül.</p>
+
+        <h3>8. Panaszkezelés és fogyasztói jogviták</h3>
+        <p>Panasz esetén fordulj hozzánk az <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a> e-mail-címen vagy a <a href="tel:+36303066297">+36 30 306 6297</a> telefonszámon. A panaszt kivizsgáljuk, és legkésőbb 15 munkanapon belül írásban megválaszoljuk.</p>
+        <p>Ha a fogyasztó a panasz kezelésével nem ért egyet, az alábbi szervekhez fordulhat:</p>
+        <p><strong>Fejér Vármegyei Békéltető Testület</strong> – 2024. január 1-jétől ez a testület jár el a Veszprém vármegyei vállalkozásokat érintő ügyekben is. Az eljárás a fogyasztó számára ingyenes.<br>
+        Cím: 8000 Székesfehérvár, Hosszúsétatér 4–6. (Gazdaság Háza)<br>
+        Levelezési cím: 8050 Székesfehérvár, Pf. 357<br>
+        Telefon: +36 22 510 310<br>
+        E-mail: <a href="mailto:bekeltetes@fmkik.hu">bekeltetes@fmkik.hu</a><br>
+        Weboldal: <a href="https://www.bekeltetesfejer.hu" target="_blank" rel="noopener">www.bekeltetesfejer.hu</a></p>
+        <p><strong>Fogyasztóvédelmi hatóság</strong> – Veszprém Vármegyei Kormányhivatal, Fogyasztóvédelmi Ügyfélszolgálat<br>
+        Cím: 8200 Veszprém, Kistó utca 1.<br>
+        Telefon: +36 88 550 510<br>
+        E-mail: <a href="mailto:fogyasztovedelem@veszprem.gov.hu">fogyasztovedelem@veszprem.gov.hu</a></p>
+        <p><strong>Bíróság</strong> – a fogyasztó jogosult igényét bírósági úton is érvényesíteni.</p>
+
+        <h3>9. Adatkezelés</h3>
+        <p>A megrendeléskor megadott adatokat (név, e-mail-cím, telefonszám, megjegyzés, számlázási adatok), valamint a bérletkódot, a feltöltéseket, a bérlettel foglalt időpontokat és a megmaradt órák számát a bérlet kiállításához, nyilvántartásához és számlázásához kezeljük. A jogalap a szerződés teljesítése (GDPR 6. cikk (1) bekezdés b) pont).</p>
+        <p>A bérlet adatait az utolsó feltöltéstől számított 2 évig, a számlázási adatokat a számvitelről szóló törvény alapján 8 évig őrizzük meg. Az adatfeldolgozókról és a jogaidról az <a href="#adatkezeles">adatkezelési tájékoztató</a> szól.</p>
 
         <h3>10. Irányadó jog</h3>
         <p>Jelen feltételekre a magyar jog az irányadó. Vitás kérdésekben a felek tárgyalásos megoldást keresnek; ennek hiányában a Veszprémi Járásbíróság illetékességét kötik ki.</p>
@@ -1536,6 +1716,36 @@
         <h3>Alkalmazandó jog</h3>
         <p>A weboldal működésére a magyar jog, különösen a 2001. évi CVIII. törvény (az elektronikus kereskedelmi szolgáltatásokról) rendelkezései az irányadók.</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Egy terem galériája teljes képernyőn -->
+  <div class="terem-nezet" id="terem-nezet" role="dialog" aria-modal="true" aria-label="A terem képei" hidden>
+    <div class="terem-fejlec">
+      <div class="terem-fulek">
+        <button type="button" class="terem-ful" data-terem="sol">Sol</button>
+        <button type="button" class="terem-ful" data-terem="mani">Mani</button>
+        <button type="button" class="terem-ful" data-terem="saga">Saga</button>
+      </div>
+      <button type="button" class="terem-zar" id="terem-zar" aria-label="Vissza az oldalra"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
+    </div>
+    <div class="terem-sor" data-terem="sol" role="group" aria-label="Sol terem képei" hidden>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5266-640.webp 640w, images/studio/karacsony/web/IMG_5266.webp 1080w, images/studio/karacsony/web/IMG_5266-1800.webp 1800w, images/studio/karacsony/web/IMG_5266-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5266.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5266.jpg" alt="Karácsonyi dekoráció a Sol teremben: bézs kanapé piros és cukorpálcás párnákkal, fénylő díszfa a falpanel előtt" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5264-640.webp 640w, images/studio/karacsony/web/IMG_5264.webp 1080w, images/studio/karacsony/web/IMG_5264-1800.webp 1800w, images/studio/karacsony/web/IMG_5264-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5264.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5264.jpg" alt="Piros hintaló a kandalló előtt, karácsonyi zoknikkal és fenyőfával" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5257-640.webp 640w, images/studio/karacsony/web/IMG_5257.webp 1080w, images/studio/karacsony/web/IMG_5257-1800.webp 1800w, images/studio/karacsony/web/IMG_5257-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5257.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5257.jpg" alt="Piros „Letters to Santa” postaláda a feldíszített fenyőfán" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5255-640.webp 640w, images/studio/karacsony/web/IMG_5255.webp 1080w, images/studio/karacsony/web/IMG_5255-1800.webp 1800w, images/studio/karacsony/web/IMG_5255-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5255.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5255.jpg" alt="Piros bőrönd rénszarvasfigurával, karácsonyi zokni a háttérben" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5258-640.webp 640w, images/studio/karacsony/web/IMG_5258.webp 1080w, images/studio/karacsony/web/IMG_5258-1800.webp 1800w, images/studio/karacsony/web/IMG_5258-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5258.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5258.jpg" alt="Barna papírba csomagolt ajándékok piros-fehér zsinórral a fa alatt" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5260-640.webp 640w, images/studio/karacsony/web/IMG_5260.webp 1080w, images/studio/karacsony/web/IMG_5260-1800.webp 1800w, images/studio/karacsony/web/IMG_5260-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5260.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5260.jpg" alt="Fénylő díszfa és norvégmintás takaró a kanapén" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_4812-640.webp 640w, images/studio/karacsony/web/IMG_4812.webp 1080w, images/studio/karacsony/web/IMG_4812-1800.webp 1800w, images/studio/karacsony/web/IMG_4812-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_4812.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_4812.jpg" alt="Christmas Express zsák, cukorka alakú párna és zöld párnák" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_4814-640.webp 640w, images/studio/karacsony/web/IMG_4814.webp 1080w, images/studio/karacsony/web/IMG_4814-1800.webp 1800w, images/studio/karacsony/web/IMG_4814-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_4814.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_4814.jpg" alt="Plüssmaci a fenyőfüzérrel díszített létra előtt" loading="lazy" /></picture></figure>
+    </div>
+    <div class="terem-sor" data-terem="mani" role="group" aria-label="Mani terem képei" hidden>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5276-640.webp 640w, images/studio/karacsony/web/IMG_5276.webp 1080w, images/studio/karacsony/web/IMG_5276-1800.webp 1800w, images/studio/karacsony/web/IMG_5276-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5276.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5276.jpg" alt="Karácsonyi dekoráció a Mani teremben: fényekkel díszített fenyőfa, fa hintaló és bézs fotel a lamellás fal előtt" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5239-640.webp 640w, images/studio/karacsony/web/IMG_5239.webp 1080w, images/studio/karacsony/web/IMG_5239-1800.webp 1800w, images/studio/karacsony/web/IMG_5239-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5239.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5239.jpg" alt="Fa rénszarvas- és fenyőfigurák az ablakpárkányon" loading="lazy" /></picture></figure>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/karacsony/web/IMG_5243-640.webp 640w, images/studio/karacsony/web/IMG_5243.webp 1080w, images/studio/karacsony/web/IMG_5243-1800.webp 1800w, images/studio/karacsony/web/IMG_5243-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 80vh" /><img width="1080" height="1350" src="images/studio/karacsony/web/IMG_5243.jpg" data-nagy="images/studio/karacsony/web/nagy/IMG_5243.jpg" alt="Arany díszgömbök a falon, bézs és barna párnák" loading="lazy" /></picture></figure>
+    </div>
+    <div class="terem-sor" data-terem="saga" role="group" aria-label="Saga terem képei" hidden>
+      <figure class="room-shot"><picture><source type="image/webp" srcset="images/studio/web/IMG_1964-1200.webp 1200w, images/studio/web/IMG_1964.webp 1800w, images/studio/web/IMG_1964-3000.webp 3000w" sizes="(max-width: 900px) 150vh, max(100vw, 150vh)" /><img width="1800" height="1200" src="images/studio/web/IMG_1964.jpg" data-nagy="images/studio/web/nagy/IMG_1964.jpg" alt="Godox stúdiólámpák softboxszal, cappuccino színű papírháttér előtt" loading="lazy" /></picture></figure>
     </div>
   </div>
 

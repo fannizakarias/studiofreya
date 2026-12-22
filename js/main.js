@@ -6,28 +6,73 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ─── Időszakos közlemények ───────────────────────────────────── */
-/* A data-eddig napja után magától eltűnik — nem kell emlékezni a levételére. */
+/* A data-eddig napja után magától eltűnik, a data-mettol napján magától megjelenik —
+   nem kell emlékezni a levételére. Így vált át az árlista és a feltételek szövege is. */
+const maiNap = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' });
 document.querySelectorAll('[data-eddig]').forEach(el => {
-  const ma = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' });
-  if (ma > el.dataset.eddig) el.remove();
+  if (maiNap() > el.dataset.eddig) el.remove();
 });
+document.querySelectorAll('[data-mettol]').forEach(el => {
+  if (maiNap() >= el.dataset.mettol) el.hidden = false;
+  else el.remove();
+});
+
+/* ─── Árlista ─────────────────────────────────────────────────── */
+/* A foglalás LEADÁSÁNAK napja szerint (nem a foglalt napé szerint). Újabb árlista a lista
+   elejére kerül; ugyanez van a worker/src/index.js-ben és a js/admin.js-ben. A kiírt
+   szövegeket az index.html data-eddig / data-mettol részei váltják. */
+const ARLISTAK = [
+  { tol: '2027-01-01', elsoOra: 13000, tovabbiOra: 11000,
+    csomagok: { 'Kis csomag': 30000, 'Közepes csomag': 50000, 'Nagy csomag': 70000 } },
+  { tol: '0000-00-00', elsoOra: 10000, tovabbiOra: 8000,
+    csomagok: { 'Kis csomag': 25000, 'Közepes csomag': 45000, 'Nagy csomag': 65000 } },
+];
+const aktualisArlista = () => ARLISTAK.find(a => a.tol <= maiNap());
+const ARLISTA = aktualisArlista();   // amivel az oldal betöltődött — a látogató ezt az árat látja
+
+/* ─── Stúdióbérlet ────────────────────────────────────────────── */
+const BERLET = { ar: 55000, ora: 5, tol: '2026-12-20', elsoEv: 2027 };   // worker/src/index.js BERLET-tel egyezik
+/* Melyik évre vehető ma bérlet: az idei évre, decemberben a következőre is. */
+function berletEvek() {
+  const [ev, ho] = maiNap().split('-').map(Number);
+  if (maiNap() < BERLET.tol) return [];
+  return (ho === 12 ? [ev, ev + 1] : [ev]).filter(e => e >= BERLET.elsoEv);
+}
 // ha a hero összes közleménye lejárt, a sávjuk se maradjon ott üresen
 document.querySelectorAll('.hero-notices').forEach(sav => {
   if (!sav.querySelector('.hero-notice')) sav.remove();
 });
 
-/* ─── Hero diavetítés ─────────────────────────────────────────── */
+/* ─── Hero diavetítés ───────────────────────────────────────────
+   A képek két csoportja a két lehetőséghez tartozik (data-kepek). Magától lapoz, és mindig
+   az a felirat világos, amelyiknek a képe látszik; egérrel vagy fókusszal a felirat választ képet. */
 (() => {
-  const slides = [...document.querySelectorAll('.hero-slide')];
-  if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const slides  = [...document.querySelectorAll('.hero-slide')];
+  const choices = [...document.querySelectorAll('.hero-choice')];
+  if (slides.length < 2) return;
   // a lusta betöltésű képek előtöltése, hogy váltáskor ne villanjon
-  slides.forEach(sl => { sl.querySelector('img').loading = 'eager'; });
-  let i = 0;
-  setInterval(() => {
-    if (document.hidden) return;
+  slides.forEach(sl => sl.querySelectorAll('img').forEach(img => { if (img.offsetParent) img.loading = 'eager'; }));
+  let i = 0, tart = false;
+  const mutat = n => {
     slides[i].classList.remove('is-active');
-    i = (i + 1) % slides.length;
+    i = n;
     slides[i].classList.add('is-active');
+    choices.forEach(c => c.classList.toggle('is-active', c.dataset.kepek === slides[i].dataset.kepek));
+  };
+  choices.forEach(c => {
+    const be = () => {
+      tart = true;
+      if (slides[i].dataset.kepek !== c.dataset.kepek) mutat(slides.findIndex(sl => sl.dataset.kepek === c.dataset.kepek));
+    };
+    const ki = () => { tart = false; };
+    c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') be(); });
+    c.addEventListener('pointerleave', ki);
+    c.addEventListener('focus', be);
+    c.addEventListener('blur', ki);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => {
+    if (!document.hidden && !tart) mutat((i + 1) % slides.length);
   }, 6500);
 })();
 
@@ -118,6 +163,20 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
 
+/* A menüben aláhúzva látszik, melyik részénél jár a látogató (a képernyő közepén lévő szakasz) */
+(() => {
+  const linkek = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const szakaszok = linkek.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !szakaszok.length) return;
+  const io = new IntersectionObserver(bejegyzesek => {
+    bejegyzesek.forEach(b => {
+      if (!b.isIntersecting) return;
+      linkek.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + b.target.id));
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  szakaszok.forEach(sz => io.observe(sz));
+})();
+
 /* Ujjal húzás balra/jobbra: cb(1) a következő, cb(-1) az előző képre.
    A függőleges görgetést nem zavarja (touch-action: pan-y a CSS-ben). */
 function onSwipe(el, cb) {
@@ -148,25 +207,125 @@ function addCarouselArrows(container, step) {
   });
 }
 
-/* ─── Stúdió szobák: vízszintesen görgethető képsor, nyilakkal ─── */
-/* A képsor magától görgethető (ujjal, trackpaddel); a nyilak egy képnyit léptetnek,
-   és csak akkor látszanak, ha arra van még kép. */
-document.querySelectorAll('.room-gallery').forEach(gallery => {
-  const strip = gallery.querySelector('.room-strip');
-  addCarouselArrows(gallery, dir => {
-    const shot = strip.querySelector('.room-shot');
-    const step = shot ? shot.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 0) : strip.clientWidth;
-    strip.scrollBy({ left: dir * step });
+/* ─── Termek ───────────────────────────────────────────────────
+   Az oldalon balra a három név, jobbra egy nagy kép: rámutatáskor a kép vált. Kattintásra teljes képernyőn
+   nyílik a terem galériája; gépen vízszintes képsor lapozóval, telefonon egymás alatt a képek.
+   A cím #terem-sol alakú lesz, így a böngésző vissza gombja is bezárja. */
+const teremNezet = (() => {
+  const nezet   = document.getElementById('terem-nezet');
+  const nevek   = [...document.querySelectorAll('.termek-nev')];
+  const hatter  = [...document.querySelectorAll('.termek-hatter')];
+  const fulek   = [...nezet.querySelectorAll('.terem-ful')];
+  const sorok   = [...nezet.querySelectorAll('.terem-sor')];
+  const fejlec  = nezet.querySelector('.terem-fejlec');
+  const zarGomb = document.getElementById('terem-zar');
+  const jelol   = (lista, id) => lista.forEach(e => e.classList.toggle('is-active', e.dataset.terem === id));
+
+  const elonezet = id => { jelol(nevek, id); jelol(hatter, id); };
+  nevek.forEach(b => {
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') elonezet(b.dataset.terem); });
+    b.addEventListener('focus', () => elonezet(b.dataset.terem));
+    b.addEventListener('click', () => nyit(b.dataset.terem, b));
   });
-  const [prev, next] = gallery.querySelectorAll('.car-arrow');
-  const update = () => {
-    prev.hidden = strip.scrollLeft <= 2;
-    next.hidden = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+
+  // a nagy képre kattintva is az éppen látszó terem nyílik
+  document.querySelector('.termek-hatterek').addEventListener('click', () => {
+    const b = nevek.find(n => n.classList.contains('is-active'));
+    nyit(b.dataset.terem, b);
+  });
+
+  /* lapozó: egy képet lép, köztük a számláló */
+  const lapozo = document.createElement('div');
+  lapozo.className = 'room-lapozo';
+  fejlec.insertBefore(lapozo, zarGomb);
+  let sor = null, honnan = null, sajatLepes = false;
+  const kepek  = () => [...sor.querySelectorAll('.room-shot')];
+  const balra  = k => k.offsetLeft - kepek()[0].offsetLeft;
+  /* a (legalább nagyrészt) látszó képek sorszáma: „1–2” */
+  const latszik = () => {
+    const x = sor.scrollLeft, v = x + sor.clientWidth, l = kepek();
+    const be = l.map((k, i) => [i + 1, (Math.min(v, balra(k) + k.offsetWidth) - Math.max(x, balra(k))) / k.offsetWidth])
+      .filter(([, r]) => r > .6).map(([n]) => n);
+    return be.length > 1 ? `${be[0]}–${be[be.length - 1]}` : String(be[0] || 1);
   };
-  strip.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-});
+  const lep = dir => {
+    const l = kepek(), x = sor.scrollLeft;
+    const cel = dir > 0 ? l.find(k => balra(k) > x + 2) : l.filter(k => balra(k) < x - 2).pop();
+    if (cel) sor.scrollTo({ left: balra(cel) });
+  };
+  addCarouselArrows(lapozo, lep);
+  const [prev, next] = lapozo.querySelectorAll('.car-arrow');
+  const szam = document.createElement('span');
+  szam.className = 'room-szamlalo';
+  prev.after(szam);
+  const frissit = () => {
+    if (!sor) return;
+    lapozo.hidden = sor.scrollWidth <= sor.clientWidth + 2;
+    szam.textContent = `${latszik()} / ${kepek().length}`;
+    prev.disabled = sor.scrollLeft <= 2;
+    next.disabled = sor.scrollLeft + sor.clientWidth >= sor.scrollWidth - 2;
+  };
+  sorok.forEach(s => s.addEventListener('scroll', frissit, { passive: true }));
+  window.addEventListener('resize', frissit);
+
+  const cim = id => location.pathname + location.search + (id ? `#terem-${id}` : '');
+  const mutat = id => {
+    sorok.forEach(s => { s.hidden = s.dataset.terem !== id; });
+    sor = sorok.find(s => s.dataset.terem === id);
+    sor.scrollTo({ left: 0, behavior: 'instant' });
+    nezet.scrollTo({ top: 0, behavior: 'instant' });
+    jelol(fulek, id);
+    fulek.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.terem === id)));
+    frissit();
+  };
+  /* a nyitott nézet mögött az oldal nem görgethető és nem fókuszálható */
+  const hatterbe = be => {
+    document.body.style.overflow = be ? 'hidden' : '';
+    [...document.body.children].forEach(e => {
+      if (e !== nezet && e.id !== 'studio-lightbox' && e.tagName !== 'SCRIPT') e.inert = be;
+    });
+  };
+  function nyit(id, gomb) {
+    honnan = gomb || null;
+    nezet.hidden = false;
+    hatterbe(true);
+    mutat(id);
+    zarGomb.focus({ preventScroll: true });
+    if (gomb) { history.pushState({ terem: id }, '', cim(id)); sajatLepes = true; }
+  }
+  const csuk = () => {
+    if (nezet.hidden) return;
+    nezet.hidden = true;
+    hatterbe(false);
+    sajatLepes = false;
+    honnan?.focus({ preventScroll: true });
+  };
+  const bezar = () => {
+    if (nezet.hidden) return;
+    if (sajatLepes) history.back();           // a popstate csukja be
+    else { history.replaceState(null, '', cim('')); csuk(); }
+  };
+  fulek.forEach(f => f.addEventListener('click', () => {
+    mutat(f.dataset.terem);
+    history.replaceState({ terem: f.dataset.terem }, '', cim(f.dataset.terem));
+  }));
+  zarGomb.addEventListener('click', bezar);
+  const cimbol = () => {
+    const id = (location.hash.match(/^#terem-(sol|mani|saga)$/) || [])[1];
+    if (!id) csuk();
+    else if (nezet.hidden) nyit(id);
+    else mutat(id);
+  };
+  window.addEventListener('popstate', cimbol);
+  cimbol();
+  document.addEventListener('keydown', e => {
+    if (nezet.hidden || !document.getElementById('studio-lightbox').hidden) return;
+    if (e.key === 'Escape') bezar();
+    if (e.key === 'ArrowRight') lep(1);
+    if (e.key === 'ArrowLeft') lep(-1);
+  }, true);
+  return { bezar };
+})();
 
 /* ═══════════════════════════════════════════════════════════════════
    IDŐPONTOK — a data/schedule.json fájlból töltődnek be.
@@ -301,6 +460,8 @@ function zaroOra(dateStr) {
 const st = {
   withFanni: false,
   utalvany: false,  // ajándékutalvány: csomag van, időpont nincs — a csomag után rögtön az adatlap jön
+  berletVetel: null, // bérletrendelés: 'uj' | 'feltoltes' | '' (még nem választott); null = nem ebben a módban vagyunk
+  berlet:  null,    // megadott bérletkód: { kod, evek: { '2027': { osszes, maradt } } }
   hours:   null,
   price:   null,
   label:   null,
@@ -329,8 +490,22 @@ const bkNextBar = document.getElementById('bk-next-bar');
 const bkNextBtn = document.getElementById('bk-next-btn');
 const kompakt   = () => window.matchMedia('(max-width: 640px)').matches;
 
-const bkKesz = () => !!bkWidget.dataset.chosen && !st.utalvany && (!st.withFanni || st.hours !== null);
-const csomagos = () => st.withFanni || st.utalvany;
+/* rendelés: előre fizetett termék (utalvány, bérlet) — nincs hozzá időpont */
+const rendeles = () => st.utalvany || st.berletVetel !== null;
+const bkKesz = () => !!bkWidget.dataset.chosen && !rendeles() && (!st.withFanni || st.hours !== null);
+const csomagos = () => st.withFanni || rendeles();
+/* stúdióbérlés megadott bérletkóddal */
+const berlettel = () => !!st.berlet && !csomagos();
+/* A bérletesek adatait a Worker a kódhoz menti: feltöltéskor és bérletes foglaláskor nem kérjük be újra. */
+const mentettAdattal = () => berlettel() || st.berletVetel === 'feltoltes';
+/* a kiválasztott nap évére hány óra maradt a bérleten */
+const berletMaradt = () => Math.max(0, (st.berlet?.evek[(st.dateStr || '').slice(0, 4)] || { maradt: 0 }).maradt);
+/* Ha a foglalás hosszabb, mint ami a bérleten maradt, a többi óra a további óra díjával fizetendő. */
+const pluszOrak = () => berlettel() && st.hours ? Math.max(0, st.hours - berletMaradt()) : 0;
+const ft = n => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} Ft`;   // 8 000 Ft, nem törő szóközzel
+/* a kijelölt bérlés díja kiírva: forintban, vagy bérlettel órákban */
+const arSzoveg = () => !berlettel() ? ft(st.price)
+  : pluszOrak() ? `${st.hours - pluszOrak()} óra bérletből + ${ft(st.price)}` : 'bérletből';
 
 /* az állapotot (st) átvezeti a widget attribútumaira */
 function bkFrissit() {
@@ -350,16 +525,16 @@ function summaryRows() {
   const nap = st.date ? st.date.toLocaleDateString('hu-HU', { month: 'short', day: 'numeric', weekday: 'long' }) : '';
   const rows = [{
     k: 'Típus',
-    v: st.utalvany ? 'Ajándékutalvány' : st.withFanni ? 'Stúdiófotózás' : 'Stúdióbérlés',
+    v: st.berletVetel !== null ? 'Stúdióbérlet' : st.utalvany ? 'Ajándékutalvány' : st.withFanni ? 'Stúdiófotózás' : 'Stúdióbérlés',
     s: csomagos() && st.label ? `${st.label} · ${st.price.toLocaleString('hu-HU')} Ft` : '',
   }];
   if (st.hour !== null) {
-    const hosszabbithato = !st.withFanni && (getSzabadOrak(st.dateStr, 1)
+    const hosszabbithato = !st.withFanni && !(berlettel() && berletMaradt() < 1) && (getSzabadOrak(st.dateStr, 1)
       .find(x => x.hour === st.hour + st.hours) || { taken: true }).taken === false;
     rows.push({
       k: 'Időpont',
       v: `${nap} · ${fmtHour(st.hour, st.hours || 1)}`,
-      s: st.withFanni ? '' : `${st.hours} óra · ${st.price.toLocaleString('hu-HU')} Ft`,
+      s: st.withFanni ? '' : `${st.hours} óra · ${arSzoveg()}`,
       stepper: !st.withFanni ? { le: st.hours > 1, fel: hosszabbithato } : null,
     });
   }
@@ -394,12 +569,12 @@ bkSummary.addEventListener('click', e => {
   const d = Number(b.dataset.d);
   if (d > 0) {
     const kov = getSzabadOrak(st.dateStr, 1).find(x => x.hour === st.hour + st.hours);
-    if (!kov || kov.taken) return;
+    if (!kov || kov.taken || (berlettel() && berletMaradt() < 1)) return;
   }
   if (st.hours + d < 1) return;
   st.hours += d;
   st.price = calcStudioPrice(st.hours);
-  st.label = `${st.hours} óra · ${st.price.toLocaleString('hu-HU')} Ft`;
+  st.label = `${st.hours} óra · ${arSzoveg()}`;
   showFormPanel();
   renderSlots();
   renderSummary();
@@ -409,7 +584,12 @@ bkSummary.addEventListener('click', e => {
 function updateNextBtn() {
   const show = !st.withFanni && st.hour !== null && bkWidget.dataset.step === 'pick';
   bkNextBar.hidden = !show;
-  if (show) bkNextBtn.textContent = `Tovább · ${st.hours} óra · ${st.price.toLocaleString('hu-HU')} Ft`;
+  if (!show) return;
+  const keves = berlettel() && berletMaradt() < 1;
+  bkNextBtn.disabled = keves;
+  bkNextBtn.textContent = keves
+    ? `A bérleteden a ${st.dateStr.slice(0, 4)}. évre nem maradt óra`
+    : `Tovább · ${st.hours} óra · ${arSzoveg()}`;
 }
 bkNextBtn.addEventListener('click', () => { showFormPanel(); setStep('form'); });
 
@@ -418,9 +598,10 @@ function setStep(step, scroll = true) {
   bkWidget.dataset.step = step;
   bkFrissit();
   bkTitle.innerHTML = step === 'pick'
-    ? '<span class="bk-step-t">Mit szeretnél foglalni?</span>'
+    ? '<span class="bk-step-t">Mit szeretnél?</span>'
     : step === 'form'
-      ? '<span class="bk-step-t">Add meg az adataidat</span><button type="button" class="bk-back"><span aria-hidden="true">‹</span> Vissza</button>'
+      ? `<span class="bk-step-t">${st.berletVetel === 'feltoltes' ? 'Add meg a bérleted kódját' : berlettel() ? 'Foglalás a bérleteddel' : 'Add meg az adataidat'}</span>`
+        + '<button type="button" class="bk-back"><span aria-hidden="true">←</span> Vissza</button>'
       : '';
   renderSummary();
   updateNextBtn();
@@ -443,8 +624,13 @@ function setStep(step, scroll = true) {
 }
 
 /* „Vissza”: az adatlapról vissza a kiválasztáshoz; a kiválasztott nap és időpont megmarad */
+/* A naptárhoz görgetünk (nem a foglalás tetejére), hogy rögtön lehessen másik napot vagy órát választani. */
 bkTitle.addEventListener('click', e => {
-  if (e.target.closest('.bk-back')) setStep('pick');
+  if (!e.target.closest('.bk-back')) return;
+  setStep('pick', false);
+  const main = document.querySelector('.bk-main');
+  const off = parseFloat(getComputedStyle(bkWidget).scrollMarginTop) || 88;
+  window.scrollTo({ top: window.scrollY + main.getBoundingClientRect().top - off, behavior: 'instant' });
 });
 
 function jumpToEarliestAvailable() {
@@ -475,11 +661,26 @@ function fmtDateHU(d) {
 
 /* ── Stúdió ár számítás ───────────────────────────────────────── */
 function calcStudioPrice(hours) {
-  return 10000 + (hours - 1) * 8000;
+  /* a bérlet óráit már kifizették; a bérleten felüli órák a további óra díjával számítanak */
+  if (berlettel()) return Math.max(0, hours - berletMaradt()) * ARLISTA.tovabbiOra;
+  return ARLISTA.elsoOra + (hours - 1) * ARLISTA.tovabbiOra;
+}
+
+/* ── Karácsonyi időpontok nyitása ─────────────────────────────────
+   A november–decemberi napok szeptember 1-jén nyílnak meg, bérletkóddal már
+   augusztus 1-jén (2027-től minden évben). Addig a naptár zártnak mutatja őket,
+   akkor is, ha az adminban már közzétették. A szabályt a Worker is betartatja
+   (worker/src/index.js KARACSONY_NYITAS). */
+const KARACSONY_NYITAS = { elsoEv: 2027, tol: '11-01', berleteseknek: '08-01', mindenkinek: '09-01' };
+function karacsonyZarva(dateStr) {
+  const k = KARACSONY_NYITAS, ev = dateStr.slice(0, 4), ma = maiNap();
+  if (Number(ev) < k.elsoEv || dateStr < `${ev}-${k.tol}`) return false;
+  return ma < `${ev}-${berlettel() ? k.berleteseknek : k.mindenkinek}`;
 }
 
 /* ── Szabad órák egy napra + időtartamra ──────────────────────── */
 function getSzabadOrak(dateStr, hours) {
+  if (karacsonyZarva(dateStr)) return [];
   const szabad  = (SZABAD[dateStr]  || [])
     .filter(h => h >= MIN_HOUR && h + hours <= zaroOra(dateStr))
     .slice().sort((a,b) => a-b);
@@ -533,6 +734,7 @@ document.querySelectorAll('.bk-mode-btn').forEach(btn => {
     bkWidget.dataset.chosen = '1';
     st.withFanni = btn.dataset.mode === 'fanni';
     st.utalvany  = btn.dataset.mode === 'utalvany';
+    st.berletVetel = btn.dataset.mode === 'berlet' ? '' : null;
     modElemek();
 
     // Szelekció nullázása
@@ -547,10 +749,15 @@ document.querySelectorAll('.bk-mode-btn').forEach(btn => {
     renderSlots();
     // a típus ott marad; stúdiónál rögtön lenyílik a naptár, Fanninál előbb a csomagok
     bkFrissit();
-    bkMutasd(csomagos() ? document.getElementById(st.utalvany ? 'bk-gift-note' : 'bk-pkg-note') : document.querySelector('.bk-main'));
+    bkMutasd(csomagos()
+      ? document.getElementById(st.berletVetel !== null ? 'bk-berlet-note' : st.utalvany ? 'bk-gift-note' : 'bk-pkg-note')
+      : document.querySelector('.bk-main'));
   });
 });
 
+
+const kuldesFelirat = () => st.berletVetel !== null ? 'Bérlet megrendelése'
+  : st.utalvany ? 'Utalvány megrendelése' : 'Foglalás elküldése';
 
 /* A választott módhoz tartozó sávok és űrlapmezők. Utalványnál nincs
    naptár, létszám és fizetési mód (előre, átutalással fizetik), viszont kell
@@ -559,27 +766,48 @@ document.querySelectorAll('.bk-mode-btn').forEach(btn => {
 function modElemek() {
   const $ = id => document.getElementById(id);
   $('bk-duration-bar').hidden = csomagos();
-  $('bk-packages').hidden     = !csomagos();
+  $('bk-packages').hidden     = !st.withFanni && !st.utalvany;
   $('bk-pkg-note').hidden     = !st.withFanni;
   $('bk-gift-note').hidden    = !st.utalvany;
 
-  $('bk-field-szemelyek').hidden = st.utalvany;
-  $('b-szemelyek').required      = !st.utalvany;
+  /* Bérletrendelés: új bérlet vagy feltöltés; évet csak akkor kérdezünk, ha több is választható. */
+  const bv = st.berletVetel !== null;
+  $('bk-berlet-note').hidden      = !bv;
+  $('bk-berlet-valaszto').hidden  = !bv;
+  $('bk-berlet-pay').hidden       = !bv;
+  $('bk-field-berlet-ev').hidden  = !bv || berletEvek().length < 2;
+  $('bk-field-berlet-kod').hidden = st.berletVetel !== 'feltoltes';
+  $('b-berlet-kod').required      = st.berletVetel === 'feltoltes';
+
+  const mentett = mentettAdattal();
+  $('bk-mentett').hidden = !mentett;
+  ['b-nev', 'b-email', 'b-telefon'].forEach(id => { $(id).closest('.bk-field').hidden = mentett; });
+  $('b-nev').required = $('b-email').required = !mentett;
+
+  $('bk-field-szemelyek').hidden = rendeles();
+  szemMezo();
   /* ajándékutalvánnyal csak stúdiófotózást lehet fizetni */
   $('bk-pay-utalvany').hidden    = !st.withFanni;
-  $('bk-payment-group').classList.toggle('bk-radio-group--3', st.withFanni);
+  /* bérletkóddal csak stúdióbérlést lehet fizetni */
+  $('bk-pay-berlet').hidden      = csomagos() || maiNap() < BERLET.tol;
+  if (csomagos()) $('b-fizetes-berlet').checked = false;
+  $('bk-mentett-le').hidden      = !berlettel();
+  $('bk-payment-group').classList.toggle('bk-radio-group--3', !rendeles());
   if (!st.withFanni) $('b-fizetes-utalvany').checked = false;
+  pluszFizetes();
   kodMezo();
   $('bk-field-kitoltve').hidden  = !st.utalvany;
   nevMezo();
   $('bk-field-minta').hidden     = !st.utalvany;
-  $('bk-payment-group').hidden   = st.utalvany;
+  /* bérlettel foglalva nincs mit fizetni és számlázni */
+  $('bk-payment-title').hidden   = berlettel();
+  $('bk-payment-group').hidden   = rendeles() || berlettel();
   $('bk-gift-pay').hidden        = !st.utalvany;
-  document.querySelectorAll('input[name="fizetesi_mod"]').forEach(r => { r.required = !st.utalvany; });
-  $('b-megjegyzes').placeholder  = st.utalvany
+  document.querySelectorAll('input[name="fizetesi_mod"]').forEach(r => { r.required = !rendeles() && !berlettel(); });
+  $('b-megjegyzes').placeholder  = rendeles()
     ? 'Ha bármi kérdésed van, ide írhatod...'
     : 'Egyéb kívánságok, kérdések...';
-  $('booking-submit').textContent = st.utalvany ? 'Utalvány megrendelése' : 'Foglalás elküldése';
+  $('booking-submit').textContent = kuldesFelirat();
 
   /* karácsony előtt a karácsonyfás kivitel az alapértelmezett */
   if (st.utalvany) {
@@ -589,15 +817,34 @@ function modElemek() {
   }
 }
 
+/* Bérlettel foglalva csak a bérleten felüli órákat kell fizetni: ilyenkor a
+   fizetési módok közül a készpénz és az átutalás látszik. */
+function pluszFizetes() {
+  const $ = id => document.getElementById(id);
+  const kell = pluszOrak() > 0;
+  $('bk-payment-title').textContent = kell ? 'A további órák fizetése' : 'Fizetési mód';
+  if (!berlettel()) return;   // a többit a modElemek állítja
+  $('bk-payment-title').hidden = !kell;
+  $('bk-payment-group').hidden = !kell;
+  $('bk-pay-berlet').hidden = $('bk-pay-utalvany').hidden = true;
+  $('bk-payment-group').classList.remove('bk-radio-group--3');
+  document.querySelectorAll('input[name="fizetesi_mod"]').forEach(r => { r.required = kell; });
+}
+
 /* Az utalványkód mezője csak akkor kell, ha ajándékutalvánnyal fizetnek.
    Ilyenkor számlázási adat sem kell: az utalvány már ki van fizetve. */
+const berletFizetes = () => !csomagos() && !berlettel() && document.getElementById('b-fizetes-berlet').checked;
 function kodMezo() {
   const kell = st.withFanni && document.getElementById('b-fizetes-utalvany').checked;
   document.getElementById('bk-field-kod').hidden = !kell;
   document.getElementById('b-utalvany-kod').required = kell;
-  document.getElementById('bk-billing').hidden = kell;
+  const berletFiz = berletFizetes();
+  document.getElementById('bk-field-fiz-berlet').hidden = !berletFiz;
+  document.getElementById('b-fiz-berlet-kod').required = berletFiz;
+  const kifizetve = kell || berletFiz || berlettel() || mentettAdattal();   // nincs mit számlázni, vagy megvannak az adatok
+  document.getElementById('bk-billing').hidden = kifizetve;
   ['b-szamla-nev', 'b-iranyitoszam', 'b-telepules', 'b-kozterulet', 'b-hazszam']
-    .forEach(id => { document.getElementById(id).required = !kell; });
+    .forEach(id => { document.getElementById(id).required = !kifizetve; });
 }
 document.querySelectorAll('input[name="fizetesi_mod"]').forEach(r => r.addEventListener('change', kodMezo));
 
@@ -614,7 +861,14 @@ document.querySelectorAll('input[name="utalvany_kitoltve"]').forEach(r => r.addE
 /* ═══════════════════════════════════════════════════════════════════
    CSOMAG VÁLASZTÓ (Fanni módban)
    ═══════════════════════════════════════════════════════════════════ */
-document.querySelectorAll('.bk-pkg-btn').forEach(btn => {
+/* a gombok ára az érvényes árlistából */
+document.querySelectorAll('#bk-packages .bk-pkg-btn').forEach(btn => {
+  const ar = ARLISTA.csomagok[btn.dataset.label];
+  btn.dataset.price = ar;
+  btn.querySelector('.bk-pkg-ft').textContent = `${ar.toLocaleString('hu-HU')} Ft`;
+});
+
+document.querySelectorAll('#bk-packages .bk-pkg-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.bk-pkg-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -641,11 +895,163 @@ document.querySelectorAll('.bk-pkg-btn').forEach(btn => {
 });
 
 /* ═══════════════════════════════════════════════════════════════════
+   STÚDIÓBÉRLET
+   Vásárlás: új bérlet vagy a meglévő kód feltöltése — mint az utalványnál,
+   nincs időpont, rögtön az adatlap jön. Foglalás: a stúdióbérlésnél megadott
+   kód egyenlegét a Worker mondja meg, az órákat is ő vonja le.
+   ═══════════════════════════════════════════════════════════════════ */
+(() => {
+  const evek = berletEvek();
+  document.getElementById('bk-berlet-evek').innerHTML = evek.map((ev, i) => `
+    <label class="bk-radio-wrap" for="b-berlet-ev-${ev}">
+      <input type="radio" class="bk-radio-input" id="b-berlet-ev-${ev}" name="berlet_ev" value="${ev}"${i === 0 ? ' checked' : ''} />
+      <span class="bk-radio-box"></span>
+      <span class="bk-radio-text">${ev}. december 31-ig</span>
+    </label>`).join('');
+})();
+const berletEv = () => document.querySelector('input[name="berlet_ev"]:checked')?.value || String(berletEvek()[0]);
+
+document.querySelectorAll('#bk-berlet-valaszto .bk-pkg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.bk-pkg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    st.berletVetel = btn.dataset.berlet;
+    if (st.berlet) document.getElementById('b-berlet-kod').value = st.berlet.kod;
+    st.price = BERLET.ar;
+    st.label = st.berletVetel === 'feltoltes' ? 'Bérlet feltöltése' : 'Új bérlet';
+    st.desc  = berletLeiras();
+    modElemek();
+    showFormPanel();
+    setStep('form');
+  });
+});
+const berletLeiras = () => `${BERLET.ora} óra · ${berletEv()}. december 31-ig`;
+document.getElementById('bk-berlet-evek').addEventListener('change', () => {
+  st.desc = berletLeiras();
+  updatePriceDisplay();
+});
+
+/* A bérletkód megadása és levétele a stúdióbérlésnél */
+const passForm  = document.getElementById('bk-pass-form');
+const passOpen  = document.getElementById('bk-pass-open');
+const passKod   = document.getElementById('bk-pass-kod');
+const passOk    = document.getElementById('bk-pass-ok');
+const passHiba  = document.getElementById('bk-pass-hiba');
+const passAktiv = document.getElementById('bk-pass-aktiv');
+document.querySelector('.bk-pass').hidden = maiNap() < BERLET.tol;   // amíg nem rendelhető, kód sincs
+
+passOpen.addEventListener('click', () => {
+  passForm.hidden = !passForm.hidden;
+  passOpen.setAttribute('aria-expanded', String(!passForm.hidden));
+  passHiba.hidden = true;
+  if (!passForm.hidden) passKod.focus();
+});
+
+document.getElementById('bk-pass-veszek').addEventListener('click', () => document.querySelector('.bk-mode-btn[data-mode="berlet"]').click());
+
+/* A bérlet állapotának átvezetése: egyenleg kiírása, árak, naptár (a karácsonyi napok is ettől függnek) */
+function setBerlet(berlet) {
+  st.berlet = berlet;
+  document.getElementById('b-fizetes-berlet').checked = false;
+  document.getElementById('b-fiz-berlet-kod').value = '';
+  document.getElementById('bk-fiz-berlet-hiba').hidden = true;
+  const van = !!berlet;
+  passOpen.hidden  = van;
+  passForm.hidden  = true;
+  passOpen.setAttribute('aria-expanded', 'false');
+  passHiba.hidden  = true;
+  passAktiv.hidden = !van;
+  if (van) {
+    const idei = maiNap().slice(0, 4);
+    const evek = Object.keys(berlet.evek).filter(ev => ev >= idei).sort();
+    document.getElementById('bk-pass-szoveg').textContent = evek.length
+      ? `${berlet.kod}: ${evek.map(ev => `a ${ev}. évre ${Math.max(0, berlet.evek[ev].maradt)} órád van`).join(', ')}.`
+      : `${berlet.kod}: erre az évre nincs feltöltve.`;
+  }
+  // a nap, amit csak bérlettel lehetett kiválasztani, a bérlet levételével bezárul
+  if (st.dateStr && karacsonyZarva(st.dateStr)) Object.assign(st, { date: null, dateStr: null, hour: null, hours: null, price: null, label: null });
+  if (st.hour !== null && st.hours) {
+    st.price = calcStudioPrice(st.hours);
+    st.label = `${st.hours} óra · ${arSzoveg()}`;
+  }
+  modElemek();
+  renderCalendar();
+  renderSlots();
+  bkFrissit();
+}
+
+/* Ugyanaz az ellenőrzés két helyről: a naptár előtt, vagy az adatlapon fizetési módként.
+   Az adatlapon már van kijelölt időpont, ott azt is nézzük, elég-e rá az óra. Igazat ad vissza, ha sikerült. */
+async function berletKodMegadas(mezo, gomb, hibaP, adatlapon = false) {
+  const kod = mezo.value.trim().toUpperCase();
+  const hiba = szoveg => { hibaP.textContent = szoveg; hibaP.hidden = false; };
+  if (!kod) { hiba('Írd be a bérletkódodat.'); mezo.focus(); return false; }
+  gomb.disabled = true;
+  hibaP.hidden = true;
+  try {
+    const res = await fetch(`${WORKER_URL}/api/berlet`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kod }),
+    });
+    const v = await res.json().catch(() => ({}));
+    if (!res.ok || !v.evek) {
+      hiba(v.error || 'A bérletet most nem sikerült ellenőrizni. Próbáld újra később.');
+      return false;
+    }
+    if (adatlapon) {
+      const ev = st.dateStr.slice(0, 4), e = v.evek[ev];
+      if (!e || !e.osszes) { hiba(`Ez a bérlet a ${ev}. évre nincs feltöltve.`); return false; }
+      if (e.maradt < 1) { hiba(`Ezen a bérleten a ${ev}. évre nem maradt óra.`); return false; }
+    }
+    setBerlet({ kod: v.kod, evek: v.evek });
+    return true;
+  } catch {
+    hiba('A bérletet most nem sikerült ellenőrizni. Próbáld újra később.');
+    return false;
+  } finally {
+    gomb.disabled = false;
+  }
+}
+const passMegad = () => berletKodMegadas(passKod, passOk, passHiba);
+passOk.addEventListener('click', passMegad);
+passKod.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); passMegad(); } });
+
+const fizKod = document.getElementById('b-fiz-berlet-kod');
+const fizOk  = document.getElementById('bk-fiz-berlet-ok');
+async function berletFizetesMegad() {
+  const jo = await berletKodMegadas(fizKod, fizOk, document.getElementById('bk-fiz-berlet-hiba'), true);
+  if (jo) { updatePriceDisplay(); setStep('form', false); }
+  return jo;
+}
+const adatlapTetejere = () => bkWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+fizOk.addEventListener('click', async () => { if (await berletFizetesMegad()) adatlapTetejere(); });
+fizKod.addEventListener('keydown', async e => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  if (await berletFizetesMegad()) adatlapTetejere();
+});
+/* az adatlapról is le lehet venni a bérletet; ha az időpont csak bérlettel volt nyitva, vissza a naptárhoz */
+document.getElementById('bk-mentett-le').addEventListener('click', () => {
+  passKod.value = '';
+  setBerlet(null);
+  if (st.hour === null) { hideForms(); setStep('pick'); return; }
+  updatePriceDisplay();
+  setStep('form', false);
+});
+document.getElementById('bk-pass-le').addEventListener('click', () => { passKod.value = ''; setBerlet(null); });
+
+/* ═══════════════════════════════════════════════════════════════════
    NAPTÁR
    ═══════════════════════════════════════════════════════════════════ */
 function renderCalendar() {
   const { calYear: yr, calMonth: mo } = st;
   document.getElementById('cal-month-label').textContent = `${yr} ${HONAPOK[mo]}`;
+
+  const note = document.getElementById('bk-cal-note');
+  note.hidden = !karacsonyZarva(`${yr}-${pad(mo + 1)}-01`);
+  if (!note.hidden) {
+    note.textContent = berlettel()
+      ? `A ${yr}. évi karácsonyi időpontokat (november–december) bérlettel augusztus 1-jétől foglalhatod.`
+      : `A ${yr}. évi karácsonyi időpontok (november–december) szeptember 1-jén nyílnak meg, stúdióbérlettel már augusztus 1-jén.`;
+  }
 
   const grid = document.getElementById('cal-grid');
   grid.innerHTML = '';
@@ -759,7 +1165,7 @@ const SLOT_PLACEHOLDER = `
 
 /* Karácsonyi díszlet: erre az időszakra eső nap kiválasztásakor figyelmeztetés jelenik meg */
 const KARACSONY = { tol: '2026-10-19', ig: '2026-12-31' };
-const KARACSONY_NOTE = `<p class="bk-slots-note bk-slots-note--xmas"><strong><svg class="bk-xmas-fenyo" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.2 9.6 6.2H7.9L10.8 10.4H1.2L4.1 6.2H2.4Z" fill="#8cc08a"/><rect x="5.2" y="10.4" width="1.6" height="2.4" fill="#c9a36b"/><circle cx="6" cy="1.2" r="1.1" fill="#f3cf6f"/></svg>Karácsonyi díszlet</strong>Október 19-től karácsonyi dekoráció van a stúdióban. Ha nem ezt a díszletet szeretnéd, a foglalás előtt vedd fel velünk a kapcsolatot: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a>, <a href="tel:+36303066297">+36 30 306 6297</a>.</p>`;
+const KARACSONY_NOTE = `<p class="bk-slots-note bk-slots-note--xmas"><strong><svg class="bk-xmas-fenyo" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.2 9.6 6.2H7.9L10.8 10.4H1.2L4.1 6.2H2.4Z" fill="currentColor"/><rect x="5.2" y="10.4" width="1.6" height="2.4" fill="currentColor"/><circle cx="6" cy="1.2" r="1.1" fill="currentColor"/></svg>Karácsonyi díszlet</strong>Október 19-től karácsonyi dekoráció van a stúdióban. Ha nem ezt a díszletet szeretnéd, a foglalás előtt vedd fel velünk a kapcsolatot: <a href="mailto:info@studiofreya.hu">info@studiofreya.hu</a>, <a href="tel:+36303066297">+36 30 306 6297</a>.</p>`;
 
 /* telefonon: „‹ Másik nap” — vissza a naptárhoz */
 document.getElementById('slots-header').addEventListener('click', e => {
@@ -786,7 +1192,7 @@ function renderSlots() {
   const karacsonyi = st.dateStr >= KARACSONY.tol && st.dateStr <= KARACSONY.ig;
   const orakTipp = st.withFanni ? '' : '<span class="bk-slots-hint">Több egymás utáni órát is kijelölhetsz.</span>';
   header.innerHTML = `<span class="bk-slots-title">${fmtDateHU(st.date)}</span>` +
-    '<button type="button" class="bk-daybtn"><span aria-hidden="true">‹</span> Másik nap</button>' +   // telefonon a naptárhoz vissza
+    '<button type="button" class="bk-daybtn"><span aria-hidden="true">←</span> Másik nap</button>' +   // telefonon a naptárhoz vissza
     `${orakTipp}${karacsonyi ? KARACSONY_NOTE : ''}`;
 
   if (st.withFanni) {
@@ -856,7 +1262,7 @@ function renderSlotsStudio(container) {
 
         if (st.hour !== null) {
           st.price = calcStudioPrice(st.hours);
-          st.label = `${st.hours} óra · ${st.price.toLocaleString('hu-HU')} Ft`;
+          st.label = `${st.hours} óra · ${arSzoveg()}`;
         }
 
         renderSlots();
@@ -912,7 +1318,7 @@ function showFormPanel() {
 
   // Rejtett mezők
   document.getElementById('hidden-duration').value = st.label || `${hours} óra`;
-  document.getElementById('hidden-price').value    = st.price ? st.price.toLocaleString('hu-HU') + ' Ft' : '';
+  document.getElementById('hidden-price').value    = st.price !== null ? st.price.toLocaleString('hu-HU') + ' Ft' : '';
   document.getElementById('hidden-date').value     = st.dateStr ?? '';
   document.getElementById('hidden-time').value     = st.hour !== null ? `${pad(st.hour)}:00` : '';
 
@@ -923,8 +1329,8 @@ function showFormPanel() {
     ? st.date.toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })
     : '—';
 
-  badge.innerHTML = st.utalvany
-    ? `Ajándékutalvány<span class="bk-badge-sep"></span>${st.label || ''}`
+  badge.innerHTML = rendeles()
+    ? `${st.utalvany ? 'Ajándékutalvány' : 'Stúdióbérlet'}<span class="bk-badge-sep"></span>${st.label || ''}`
     : `
     ${dateLabel}
     <span class="bk-badge-sep"></span>
@@ -943,7 +1349,7 @@ function hideForms() {
 
 function updatePriceDisplay() {
   const display = document.getElementById('bk-price-display');
-  if (!st.price) { display.hidden = true; return; }
+  if (st.price === null) { display.hidden = true; return; }
   display.hidden = false;
 
   const labelEl  = document.getElementById('bk-price-label');
@@ -954,9 +1360,16 @@ function updatePriceDisplay() {
     labelEl.innerHTML = `<strong>${st.label}</strong>${st.desc ? `<br><span>${st.desc}</span>` : ''}`;
   } else {
     // Stúdió mód: "X óra"
-    labelEl.innerHTML = `<strong>${st.hours} óra</strong>`;
+    /* bérlettel azt is kiírjuk, mennyi óra marad a foglalás után */
+    const utana = berlettel() && st.dateStr ? berletMaradt() - st.hours : null;
+    const ev = (st.dateStr || '').slice(0, 4), plusz = pluszOrak();
+    labelEl.innerHTML = `<strong>${st.hours} óra</strong>` + (plusz
+      ? `<br><span>A bérleteden a ${ev}. évre ${berletMaradt()} óra van, ezt levonjuk. A további ${plusz} óra ${ft(ARLISTA.tovabbiOra)}/óra, ezt készpénzzel vagy átutalással fizeted.</span>`
+      : utana !== null && utana >= 0
+      ? `<br><span>A bérleteden ${berletMaradt()} óra van a ${ev}. évre, a foglalás után ${utana} óra marad.</span>` : '');
   }
-  amountEl.textContent = st.price.toLocaleString('hu-HU') + ' Ft';
+  amountEl.textContent = berlettel() ? (pluszOrak() ? `+ ${ft(st.price)}` : 'Bérletből') : arSzoveg();
+  pluszFizetes();
 }
 
 /* Módosítás gomb */
@@ -981,10 +1394,6 @@ function validatePhone(v) {
   if (!v.trim()) return true;
   const digits = v.replace(/\D/g, '');
   return digits.length >= 8 && digits.length <= 13;
-}
-function validateSzemelyek(v) {
-  const n = parseInt(v, 10);
-  return !isNaN(n) && n >= 1 && n <= 7;
 }
 
 function setFieldError(inputEl, errEl, isError) {
@@ -1029,29 +1438,42 @@ adatkezeles.addEventListener('change', () => {
   setFieldError(adatkezeles, adatkezelesErr, !adatkezeles.checked);
 });
 
-/* ─── Résztvevők: valós idejű clamping ───────────────────────────── */
-const szemInput = document.getElementById('b-szemelyek');
-szemInput.addEventListener('input', () => {
-  const v = parseInt(szemInput.value, 10);
-  if (!isNaN(v)) {
-    if (v < 1) szemInput.value = 1;
-    if (v > 7) szemInput.value = 7;
-  }
-});
+/* ─── Létszám: legfeljebb 7 fő, vagy több (akkor előre egyeztetni kell) ─── */
+function szemMezo() {
+  document.getElementById('bk-szem-figy').hidden = !document.getElementById('b-szem-tobb').checked;
+}
+document.querySelectorAll('input[name="szemelyek"]').forEach(r => r.addEventListener('change', szemMezo));
 
 bookingForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
-  if (!st.hours)        { alert(csomagos() ? 'Kérlek válassz csomagot!' : 'Kérlek válassz időtartamot!'); return; }
-  if (!st.utalvany && !st.dateStr)      { alert('Kérlek válassz dátumot!');     return; }
-  if (!st.utalvany && st.hour === null) { alert('Kérlek válassz időpontot!');   return; }
+  /* Ha az oldal éjfél előtt nyílt meg, és közben új árlista lépett életbe, ne a régi árral menjen el. */
+  if (aktualisArlista() !== ARLISTA) {
+    alert('Időközben életbe léptek az új áraink. Az oldal frissül, kérlek ellenőrizd az árat, és küldd el újra.');
+    location.reload();
+    return;
+  }
 
-  if (!validateEmail(emailInput.value)) {
+  if (st.berletVetel === null && !st.hours) { alert(csomagos() ? 'Kérlek válassz csomagot!' : 'Kérlek válassz időtartamot!'); return; }
+  if (!rendeles() && !st.dateStr)      { alert('Kérlek válassz dátumot!');     return; }
+  if (!rendeles() && st.hour === null) { alert('Kérlek válassz időpontot!');   return; }
+  /* beírt, de még nem ellenőrzött bérletkód: előbb ellenőrizzük, és ha rendben van, megy tovább a küldés */
+  if (berletFizetes()) {
+    if (await berletFizetesMegad()) {
+      // ha a bérlet nem fedezi az egészet, előbb a további órák fizetési módját kell kiválasztani
+      if (pluszOrak()) document.getElementById('bk-payment-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else bookingForm.requestSubmit();
+    }
+    return;
+  }
+
+  const mentett = mentettAdattal();
+  if (!mentett && !validateEmail(emailInput.value)) {
     setFieldError(emailInput, emailErr, true);
     emailInput.focus();
     return;
   }
-  if (!validatePhone(telefonInput.value)) {
+  if (!mentett && !validatePhone(telefonInput.value)) {
     setFieldError(telefonInput, telefonErr, true);
     telefonInput.focus();
     return;
@@ -1070,9 +1492,17 @@ bookingForm.addEventListener('submit', async (e) => {
     alert('Kérlek add meg az ajándékutalvány kódját.');
     return;
   }
-  if (!st.utalvany && !validateSzemelyek(document.getElementById('b-szemelyek').value)) {
-    document.getElementById('b-szemelyek').focus();
-    alert('A résztvevők száma 1 és 7 között kell legyen.');
+  const berletKodInput = document.getElementById('b-berlet-kod');
+  if (st.berletVetel === 'feltoltes' && !berletKodInput.value.trim()) {
+    berletKodInput.focus();
+    alert('Kérlek add meg a feltöltendő bérlet kódját.');
+    return;
+  }
+  const berletes = berlettel();
+  const pluszFizMod = document.querySelector('input[name="fizetesi_mod"]:checked')?.value || '';
+  if (berletes && pluszOrak() && !['Készpénz', 'Átutalás'].includes(pluszFizMod)) {
+    document.getElementById('bk-payment-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alert('Kérlek válaszd ki, hogyan fizeted a bérleten felüli órákat.');
     return;
   }
 
@@ -1090,42 +1520,54 @@ bookingForm.addEventListener('submit', async (e) => {
      kettő ne tudjon szétcsúszni. */
   /* Utalványnál a dátum a megrendelés napja (a bevétel ehhez a naphoz
      tartozik), időpont nincs. */
-  const ma = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' });
+  const ma = maiNap();
   const adatok = {
-    tipus:      st.utalvany ? 'Ajándékutalvány' : st.withFanni ? 'Stúdiófotózás' : 'Stúdióbérlés',
+    tipus:      st.berletVetel !== null ? 'Stúdióbérlet' : st.utalvany ? 'Ajándékutalvány' : st.withFanni ? 'Stúdiófotózás' : 'Stúdióbérlés',
     csomag:     csomagos() ? (st.label || '') : '',
-    nev:        document.getElementById('b-nev').value,
-    email:      document.getElementById('b-email').value,
-    telefon:    document.getElementById('b-telefon').value,
-    szemelyek:  st.utalvany ? '' : document.getElementById('b-szemelyek').value,
+    nev:        mentett ? '' : document.getElementById('b-nev').value,
+    email:      mentett ? '' : document.getElementById('b-email').value,
+    telefon:    mentett ? '' : document.getElementById('b-telefon').value,
+    szemelyek:  rendeles() ? '' : (document.querySelector('input[name="szemelyek"]:checked')?.value || ''),
     megjegyzes: document.getElementById('b-megjegyzes').value,
-    fizetesi_mod:     st.utalvany ? 'Átutalás' : (document.querySelector('input[name="fizetesi_mod"]:checked')?.value || ''),
-    szamlazasi_nev:   utalvannyal ? '' : document.getElementById('b-szamla-nev').value,
-    szamlazasi_cim:   utalvannyal ? '' : `${document.getElementById('b-iranyitoszam').value} ${document.getElementById('b-telepules').value}, ${document.getElementById('b-kozterulet').value} ${document.getElementById('b-hazszam').value}.`,
-    adoszam:    utalvannyal ? '' : document.getElementById('b-adoszam').value,
-    idotartam:  st.utalvany ? '' : `${st.hours} óra`,
-    ar:         st.price ? st.price.toLocaleString('hu-HU') + ' Ft' : '',
-    datum:      st.utalvany ? ma : st.dateStr,
-    idopont:    st.utalvany ? '' : `${pad(st.hour)}:00 – ${pad(st.hour + st.hours)}:00`,
+    fizetesi_mod:     rendeles() ? 'Átutalás' : berletes ? (pluszOrak() ? `Stúdióbérlet + ${pluszFizMod}` : 'Stúdióbérlet') : (document.querySelector('input[name="fizetesi_mod"]:checked')?.value || ''),
+    szamlazasi_nev:   utalvannyal || berletes || mentett ? '' : document.getElementById('b-szamla-nev').value,
+    szamlazasi_cim:   utalvannyal || berletes || mentett ? '' : `${document.getElementById('b-iranyitoszam').value} ${document.getElementById('b-telepules').value}, ${document.getElementById('b-kozterulet').value} ${document.getElementById('b-hazszam').value}.`,
+    adoszam:    utalvannyal || berletes || mentett ? '' : document.getElementById('b-adoszam').value,
+    idotartam:  rendeles() ? '' : `${st.hours} óra`,
+    ar:         st.price !== null ? st.price.toLocaleString('hu-HU') + ' Ft' : '',
+    datum:      rendeles() ? ma : st.dateStr,
+    idopont:    rendeles() ? '' : `${pad(st.hour)}:00 – ${pad(st.hour + st.hours)}:00`,
     ...(st.utalvany ? {
       utalvany_kitoltes: kitoltve ? 'Kitöltve kéri' : 'Üresen kéri (kézzel tölti ki)',
       utalvany_nev:   kitoltve ? cimzettInput.value.trim() : '',
       utalvany_minta: document.querySelector('input[name="utalvany_minta"]:checked')?.value || '2',
     } : {}),
     ...(utalvannyal ? { utalvany_kod: kodInput.value.trim().toUpperCase() } : {}),
+    ...(st.berletVetel !== null ? {
+      berlet_ev:  berletEv(),
+      berlet_kod: st.berletVetel === 'feltoltes' ? berletKodInput.value.trim().toUpperCase() : '',
+    } : {}),
+    ...(berletes ? { berlet_kod: st.berlet.kod, ...(pluszOrak() ? { plusz_fizetes: pluszFizMod } : {}) } : {}),
   };
 
   /* A Worker rögzíti a foglalást, és közben ellenőrzi, hogy időközben nem
      vitte-e el más ugyanazt az órát. Ha nem elérhető, a foglalás az e-maillel
      akkor is elmegy — a rendszer a Worker nélkül is működik. Ilyenkor viszont
      az admin letöltése sem látja, ezért ezt az e-mail tárgyában jelezzük. */
+  /* A bérletes foglalást csak a Worker tudja elszámolni: ha ő nem fogadja el,
+     nem megy tovább e-mailben sem. Ugyanígy a még meg nem nyílt karácsonyi nap. */
+  const megall = szoveg => {
+    btn.disabled = false;
+    btn.textContent = kuldesFelirat();
+    alert(szoveg);
+  };
   let workerHiba = WORKER_URL ? '' : null;
   if (WORKER_URL) {
     try {
-      const res = await fetch(`${WORKER_URL}/api/${st.utalvany ? 'utalvany' : 'foglalas'}`, {
+      const res = await fetch(`${WORKER_URL}/api/${st.berletVetel !== null ? 'berlet-rendeles' : st.utalvany ? 'utalvany' : 'foglalas'}`, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(st.utalvany ? adatok : { ...adatok, ora: st.hour, orak: st.hours }),
+        body: JSON.stringify(rendeles() ? adatok : { ...adatok, ora: st.hour, orak: st.hours }),
       });
       if (res.status === 409) {
         const valasz = await res.json().catch(() => ({}));
@@ -1145,16 +1587,24 @@ bookingForm.addEventListener('submit', async (e) => {
       }
       if (!res.ok) {
         const valasz = await res.json().catch(() => ({}));
+        if (berletes || valasz.berlet || valasz.zarolt) {
+          megall(valasz.error || 'A foglalást most nem sikerült elküldeni. Próbáld újra később, vagy írj nekünk.');
+          return;
+        }
         workerHiba = `${res.status}${valasz.error ? ` – ${valasz.error}` : ''}`;
       }
     } catch {
+      if (berletes) {
+        megall('A bérletes foglalás most nem érhető el. Próbáld újra később, vagy írj nekünk.');
+        return;
+      }
       // Nem elérhető a Worker — megyünk tovább, az e-mail a fontos
       workerHiba = 'nem elérhető';
     }
   }
 
   // Azonnali helyi frissítés (email és GitHub eredményétől függetlenül)
-  if (!st.utalvany) {
+  if (!rendeles()) {
     if (!FOGLALT[st.dateStr]) FOGLALT[st.dateStr] = [];
     const bookedHours = Array.from({ length: st.hours || 1 }, (_, i) => st.hour + i);
     bookedHours.forEach(h => {
@@ -1168,24 +1618,45 @@ bookingForm.addEventListener('submit', async (e) => {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
       access_key: 'aba153bd-ed5e-4516-bfea-dc7e2ca838b4',
-      subject:    `${workerHiba ? '⚠️ NINCS AZ ADMINBAN – ' : ''}` + (st.utalvany
+      subject:    `${workerHiba ? '⚠️ NINCS AZ ADMINBAN – ' : ''}` + (st.berletVetel !== null
+        ? `Új bérletrendelés – ${st.label} – ${berletEv()}`
+        : st.utalvany
         ? `Új ajándékutalvány-rendelés – ${st.label} – ${adatok.utalvany_nev || 'üresen'}`
         : `Új foglalás – ${st.dateStr} ${pad(st.hour)}:00`),
       ...(workerHiba ? { worker_hiba: workerHiba } : {}),
-      from_name:  adatok.nev,
+      from_name:  adatok.nev || `Bérletes – ${adatok.berlet_kod}`,
       ...adatok,
+      ...(mentett ? { nev: `Bérletes – ${adatok.berlet_kod} (az adatai az adminban)`, email: undefined, telefon: undefined } : {}),
     }),
   }).catch(() => {});
 
   showSuccess();
 });
 
+/* bérletes foglalás után: mennyit vontunk le, mennyi maradt, és ha volt, a további órák fizetése */
+function berletSikerSzoveg() {
+  const plusz = pluszOrak(), levont = st.hours - plusz, ev = st.dateStr.slice(0, 4);
+  const fiz = document.querySelector('input[name="fizetesi_mod"]:checked')?.value;
+  return `Köszönjük! A bérletedből ${levont} órát levontunk, a ${ev}. évre ${berletMaradt() - levont} órád maradt.<br>`
+    + (plusz ? `A további ${plusz} óra díját (${ft(st.price)}) ${fiz === 'Átutalás' ? 'átutalással fizeted, az adatokat e-mailben küldjük' : 'a stúdióban, készpénzzel fizeted'}.<br>` : '')
+    + '1 munkanapon belül e-mailben megerősítjük az időpontodat.';
+}
+
 function showSuccess() {
-  document.getElementById('bk-success-title').textContent = st.utalvany ? 'Megrendelés elküldve!' : 'Foglalás elküldve!';
-  document.getElementById('bk-success-text').innerHTML = st.utalvany
+  document.getElementById('booking-reset').textContent = rendeles() ? 'Vissza a választáshoz' : 'Új foglalás';
+  document.getElementById('bk-success-title').textContent = rendeles() ? 'Megrendelés elküldve!' : 'Foglalás elküldve!';
+  document.getElementById('bk-success-text').innerHTML = st.berletVetel !== null
+    ? 'Köszönjük! 1 munkanapon belül e-mailben elküldjük az átutalási adatokat.<br>' + (st.berletVetel === 'feltoltes'
+      ? 'A befizetés után feltöltjük a bérletedet, és e-mailben szólunk.'
+      : 'A befizetés után e-mailben küldjük a bérletkódodat.')
+    : st.utalvany
     ? 'Köszönjük! 1 munkanapon belül e-mailben elküldjük az átutalási adatokat.<br>A befizetés után PDF-ben küldjük az ajándékutalványt.'
+    : berlettel()
+    ? berletSikerSzoveg()
     : 'Köszönjük! 1 munkanapon belül e-mailben megerősítjük az időpontodat.<br>Találkozunk a stúdióban – 8200 Veszprém, Rákóczi Ferenc utca 4.';
   document.getElementById('bk-gift-note').hidden     = true;
+  document.getElementById('bk-berlet-note').hidden   = true;
+  document.getElementById('bk-berlet-valaszto').hidden = true;
   document.querySelector('.bk-mode-bar').hidden      = true;
   document.querySelector('.bk-duration-bar').hidden  = true;
   document.getElementById('bk-packages').hidden      = true;
@@ -1203,7 +1674,7 @@ function showSuccess() {
 }
 
 document.getElementById('booking-reset').addEventListener('click', () => {
-  Object.assign(st, { withFanni: false, utalvany: false, hours: null, price: null, label: null,
+  Object.assign(st, { withFanni: false, utalvany: false, berletVetel: null, hours: null, price: null, label: null, desc: null,
                       date: null, dateStr: null, hour: null });
 
   document.querySelectorAll('.bk-mode-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
@@ -1217,7 +1688,9 @@ document.getElementById('booking-reset').addEventListener('click', () => {
   document.querySelectorAll('.bk-pkg-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('bk-packages').classList.remove('has-selection');
   bookingForm.reset();
-  modElemek();
+  passKod.value = '';
+  setBerlet(null);
+  updateFeltetelek();
 
   const btn = document.getElementById('booking-submit');
   btn.disabled  = false;
@@ -1247,6 +1720,7 @@ function csomagosModraValt(e, mod) {
   bkWidget.dataset.chosen = '1';
   st.withFanni = mod === 'fanni';
   st.utalvany  = mod === 'utalvany';
+  st.berletVetel = mod === 'berlet' ? '' : null;
   Object.assign(st, { hours: null, price: null, label: null,
                       date: null, dateStr: null, hour: null });
   modElemek();
@@ -1264,8 +1738,9 @@ function csomagosModraValt(e, mod) {
 }
 document.getElementById('btn-with-fotos-pkg')?.addEventListener('click', e => csomagosModraValt(e, 'fanni'));
 document.getElementById('btn-utalvany')?.addEventListener('click', e => csomagosModraValt(e, 'utalvany'));
+document.getElementById('btn-berlet')?.addEventListener('click', e => csomagosModraValt(e, 'berlet'));
 
-/* ─── GYIK: mobilon az egész lista egy koppintással nyílik / záródik ─── */
+/* ─── GYIK: az egész lista egy kattintással nyílik / záródik ─── */
 (function () {
   const section = document.getElementById('gyik');
   const toggle  = document.getElementById('faq-all-toggle');
@@ -1322,10 +1797,13 @@ const closeAszf       = makeModal('aszf-modal',       'close-aszf',       ['open
 const closeFootozas   = makeModal('fotozas-modal',    'close-fotozas',    ['open-fotozas']);
 const closeImpresszum = makeModal('impresszum-modal', 'close-impresszum', ['open-impresszum']);
 const closeUtalvany   = makeModal('utalvany-modal',   'close-utalvany',   ['open-utalvany-feltetelek']);
+const closeBerlet     = makeModal('berlet-modal',     'close-berlet',     ['open-berlet-feltetelek']);
 
 /* A visszaigazoló e-mailekből linkelhető feltételek: studiofreya.hu/#berlesi-feltetelek, /#fotozasi-feltetelek */
 const HASH_MODALS = { '#berlesi-feltetelek': 'open-aszf', '#fotozasi-feltetelek': 'open-fotozas',
-                      '#ajandekutalvany-feltetelek': 'open-utalvany-feltetelek' };
+                      '#ajandekutalvany-feltetelek': 'open-utalvany-feltetelek',
+                      '#studioberlet-feltetelek': 'open-berlet-feltetelek',
+                      '#adatkezeles': 'open-privacy-footer' };
 function openModalFromHash() {
   const btnId = HASH_MODALS[location.hash];
   if (btnId) document.getElementById(btnId)?.click();
@@ -1338,7 +1816,11 @@ function updateFeltetelek() {
   const btn  = document.getElementById('open-feltetelek-form');
   const cb   = document.getElementById('b-feltetelek');
   const err  = document.getElementById('b-feltetelek-err');
-  if (st.utalvany) {
+  if (st.berletVetel !== null) {
+    btn.textContent = 'Stúdióbérlet feltételeit';
+    btn.onclick = (e) => { e.preventDefault(); document.getElementById('berlet-modal').hidden = false; document.body.style.overflow = 'hidden'; };
+    err.textContent = 'Kérlek fogadd el a stúdióbérlet feltételeit.';
+  } else if (st.utalvany) {
     btn.textContent = 'Ajándékutalvány feltételeit';
     btn.onclick = (e) => { e.preventDefault(); document.getElementById('utalvany-modal').hidden = false; document.body.style.overflow = 'hidden'; };
     err.textContent = 'Kérlek fogadd el az ajándékutalvány feltételeit.';
@@ -1362,6 +1844,7 @@ document.addEventListener('keydown', (e) => {
   if (!document.getElementById('fotozas-modal').hidden)     closeFootozas();
   if (!document.getElementById('impresszum-modal').hidden)  closeImpresszum();
   if (!document.getElementById('utalvany-modal').hidden)    closeUtalvany();
+  if (!document.getElementById('berlet-modal').hidden)      closeBerlet();
   if (!document.getElementById('studio-lightbox').hidden)   lbClose();
 });
 
@@ -1439,8 +1922,8 @@ document.addEventListener('keydown', (e) => {
     return { imgs, srcIndex };
   }
 
-  /* szobánként külön csoport: a nagyításban csak az adott szoba képei között lehet lapozni */
-  const roomGroups      = Array.from(document.querySelectorAll('.room'))
+  /* termenként külön csoport: a nagyításban csak az adott terem képei között lehet lapozni */
+  const roomGroups      = Array.from(document.querySelectorAll('.terem-sor'))
     .map(room => buildGroup(room.querySelectorAll('.room-shot img')));
   const portfolioGroups = Array.from(document.querySelectorAll('.fanni-portfolio-carousel'))
     .map(carousel => buildGroup(carousel.querySelectorAll('.fanni-portfolio-item img')));
@@ -1468,7 +1951,7 @@ document.addEventListener('keydown', (e) => {
 
   window.lbClose = function () {
     lb.hidden = true;
-    document.body.style.overflow = '';
+    if (document.getElementById('terem-nezet').hidden) document.body.style.overflow = '';   // a terem nézete mögött az oldal zárva marad
     lbImg.src = '';
     if (visszaFokusz && document.contains(visszaFokusz)) visszaFokusz.focus();
     visszaFokusz = null;

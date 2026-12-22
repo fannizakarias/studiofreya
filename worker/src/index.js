@@ -11,6 +11,11 @@
      GET  /api/foglalt                  — nyilvános: mely órák foglaltak
      POST /api/foglalas                 — nyilvános: új foglalás rögzítése
      POST /api/utalvany                 — nyilvános: ajándékutalvány-rendelés (időpont nélkül)
+     POST /api/berlet                   — nyilvános: egy bérletkód egyenlege évenként
+     POST /api/berlet-rendeles          — nyilvános: új stúdióbérlet vagy feltöltés rendelése
+     GET  /api/berletek                 — admin: az összes bérlet, feltöltésekkel és használattal
+     POST /api/berlet/aktival           — admin: kifizetett bérletrendelés aktiválása (kód / feltöltés)
+     POST /api/berlet/adatok            — admin: a bérlethez mentett vásárlói adatok átírása
      GET  /api/foglalasok               — admin: az összes foglalás (a tartott órákkal)
      POST /api/foglalas/<id>/megerosit  — admin: véglegesítés (nem jár le)
      POST /api/foglalas/<id>/torol      — admin: időpont felszabadítása
@@ -23,6 +28,9 @@
      slot:<ÉÉÉÉ-HH-NN>:<ÓÓ>  → a foglalás azonosítója
                                (visszaigazolásig lejárati idővel)
      fog:<id>                → a foglalás teljes adatlapja
+     ber:<KÓD>               → a bérlet tulajdonosa (név, e-mail, telefon)
+     berf:<KÓD>:<rendelés>   → egy feltöltés (metaadat: év, órák száma)
+     berh:<KÓD>:<foglalás>   → egy felhasználás (metaadat: nap, órák)
      rl:<ip>                 → percenkénti darabszám (spam ellen)
      ig:token                → az Instagram-token, megújítva (lásd lent)
      ig:posztok              → a legutóbb lekért posztok listája
@@ -178,14 +186,46 @@ async function ujFoglalas(request, env) {
     return json({ error: 'Hibás kérés.' }, 400, request, env);
   }
 
+  /* Bérletes foglalásnál nem kérjük be újra a nevet és az elérhetőséget:
+     a bérlethez mentett adatokkal rögzítjük. */
+  const berletKod = kodTisztit(b.berlet_kod);
+  let tulaj = null;
+  if (berletKod) {
+    tulaj = await env.FOGLALASOK.get(`ber:${berletKod}`, 'json');
+    if (!tulaj) return json({ error: NINCS_BERLET, berlet: true }, 422, request, env);
+    Object.assign(b, { nev: tulaj.nev, email: tulaj.email, telefon: tulaj.telefon });
+  }
+
   const hiba = ellenoriz(b);
   if (hiba) return json({ error: hiba }, 400, request, env);
+
+  /* Bérlettel fizetett foglalás: a kódnak léteznie kell, és a foglalás évére
+     legalább egy óra kell, hogy maradt legyen rajta. Ha a foglalás hosszabb,
+     a megmaradt órákat levonjuk, a többi óra díját (további óradíj) a vendég
+     készpénzzel vagy átutalással fizeti; a számlát a bérlethez mentett adatokra állítjuk ki. */
+  let fedezet = null;
+  if (berletKod) {
+    if (tisztit(b.tipus, 60) !== 'Stúdióbérlés') {
+      return json({ error: 'A bérlet csak stúdióbérlésre használható.', berlet: true }, 422, request, env);
+    }
+    fedezet = await berletFedezet(env, berletKod, b.datum, Number(b.orak));
+    if (fedezet.error) return json({ error: fedezet.error, berlet: true }, 422, request, env);
+    if (fedezet.plusz) {
+      if (!PLUSZ_FIZETES.includes(tisztit(b.plusz_fizetes, 40))) {
+        return json({ error: 'Válaszd ki, hogyan fizeted a bérleten felüli órákat.' }, 400, request, env);
+      }
+      Object.assign(b, { szamlazasi_nev: tulaj.szamlazasi_nev, szamlazasi_cim: tulaj.szamlazasi_cim, adoszam: tulaj.adoszam });
+    }
+  }
+  const zar = karacsonyZar(b.datum, Boolean(berletKod));
+  if (zar) return json({ error: zar, zarolt: true }, 403, request, env);
 
   // Spamszűrés
   const ip = request.headers.get('CF-Connecting-IP') || 'ismeretlen';
   const rlKulcs = `rl:${ip}`;
   const eddig = Number(await env.FOGLALASOK.get(rlKulcs)) || 0;
-  if (eddig >= RL_MAX) {
+  // A bérletes foglalásnak a bérlet egyenlege szab határt, nem a darabszám.
+  if (eddig >= RL_MAX && !berletKod) {
     return json({ error: 'Túl sok foglalási kísérlet. Próbáld később, vagy hívj minket.' }, 429, request, env);
   }
 
@@ -193,7 +233,7 @@ async function ujFoglalas(request, env) {
   const orak = Number(b.orak);
   const orakLista = orakListaja(ora, orak);
 
-  const ar = foglalasAra(b, orak);
+  const ar = foglalasAra(b, orak, fedezet);
   if (ar.error) return json({ error: ar.error }, 400, request, env);
 
   // Ütközés-vizsgálat: foglalt-e már bármelyik érintett óra
@@ -228,11 +268,13 @@ async function ujFoglalas(request, env) {
     telefon: tisztit(b.telefon, 40),
     szemelyek: tisztit(b.szemelyek, 10),
     megjegyzes: tisztit(b.megjegyzes, 2000),
-    fizetesi_mod: tisztit(b.fizetesi_mod, 40),
+    fizetesi_mod: !fedezet ? tisztit(b.fizetesi_mod, 40)
+      : fedezet.plusz ? `${BERLET_TIPUS} + ${tisztit(b.plusz_fizetes, 40)}` : BERLET_TIPUS,
     szamlazasi_nev: tisztit(b.szamlazasi_nev, 160),
     szamlazasi_cim: tisztit(b.szamlazasi_cim, 300),
     adoszam: tisztit(b.adoszam, 40),
     utalvany_kod: tisztit(b.utalvany_kod, 20).toUpperCase(),
+    ...(berletKod ? { berlet_kod: berletKod, berlet_levont: fedezet.levon } : {}),
   };
 
   // Előbb az órák foglalása, utána az adatlap — így ha félúton elszáll,
@@ -242,39 +284,47 @@ async function ujFoglalas(request, env) {
     await env.FOGLALASOK.put(slotKulcs(b.datum, h), id, { expirationTtl: holdTtl, metadata: { id } });
   }
   await env.FOGLALASOK.put(`fog:${id}`, JSON.stringify(rekord), { expirationTtl: REC_TTL });
-  await env.FOGLALASOK.put(rlKulcs, String(eddig + 1), { expirationTtl: RL_WINDOW });
+  if (berletKod) await berletLevon(env, rekord);
+  else await env.FOGLALASOK.put(rlKulcs, String(eddig + 1), { expirationTtl: RL_WINDOW });
 
   return json({ ok: true, id, lejar: holdNap }, 201, request, env);
 }
 
 /* Az árak — szándékosan itt, nem a kérésből: az árat a vásárló böngészője
-   nem írhatja át. A honlap foglalási felületével (index.html data-price és
-   data-hours, js/main.js calcStudioPrice) és a feltételekkel egyezik. Ha ott
-   változik — akció idején is —, itt is át kell írni, és újra közzétenni a
-   Workert (npx wrangler deploy), különben a foglalás a régi árral rögzül. */
-const CSOMAGOK = {
-  'Kis csomag':     { ar: 25000, orak: 1 },
-  'Közepes csomag': { ar: 45000, orak: 1 },
-  'Nagy csomag':    { ar: 65000, orak: 2 },
+   nem írhatja át. Mindig a foglalás LEADÁSÁNAK napján érvényes árlista számít
+   (nem a foglalt napé), így a 2026. december 31-ig leadott foglalás 2027-re is
+   a 2026-os áron rögzül. Újabb árlista a lista elejére kerül; ugyanez van a
+   js/main.js-ben és a js/admin.js-ben (ARLISTAK) — ha ott változik, itt is át
+   kell írni, és újra közzétenni a Workert (npx wrangler deploy). */
+const ARLISTAK = [
+  { tol: '2027-01-01', elsoOra: 13000, tovabbiOra: 11000,
+    csomagok: { 'Kis csomag': 30000, 'Közepes csomag': 50000, 'Nagy csomag': 70000 } },
+  { tol: '0000-00-00', elsoOra: 10000, tovabbiOra: 8000,
+    csomagok: { 'Kis csomag': 25000, 'Közepes csomag': 45000, 'Nagy csomag': 65000 } },
+];
+const arlista = nap => ARLISTAK.find(a => a.tol <= nap);
+const CSOMAG_ORAK = { 'Kis csomag': 1, 'Közepes csomag': 1, 'Nagy csomag': 2 };
+const berlesAra = orak => {
+  const a = arlista(ma());
+  return a.elsoOra + (orak - 1) * a.tovabbiOra;
 };
-const berlesAra = orak => 10000 + (orak - 1) * 8000;
 
 // Ugyanabban az alakban, ahogy a honlap írja ki: "25 000 Ft", nem törő szóközzel.
 const forint = n => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Ft`;
 
 /* A foglalás típusa, csomagja és ára a Worker saját árlistájából. A típus és
    a csomag is csak a honlapon választható értékek egyike lehet. */
-function foglalasAra(b, orak) {
+function foglalasAra(b, orak, fedezet) {
   const tipus = tisztit(b.tipus, 60);
   if (tipus === 'Stúdióbérlés') {
-    return { tipus, csomag: '', ar: forint(berlesAra(orak)) };
+    // Bérletnél a levont órákat a bérlet megvásárlásakor már kifizették; a bérleten felüli órák a további óra díjába kerülnek.
+    return { tipus, csomag: '', ar: forint(fedezet ? fedezet.plusz * arlista(ma()).tovabbiOra : berlesAra(orak)) };
   }
   if (tipus === 'Stúdiófotózás') {
     const csomag = tisztit(b.csomag, 120);
-    const cs = CSOMAGOK[csomag];
-    if (!cs) return { error: 'Hibás csomag.' };
-    if (cs.orak !== orak) return { error: 'Hibás időtartam.' };
-    return { tipus, csomag, ar: forint(cs.ar) };
+    if (!Object.hasOwn(CSOMAG_ORAK, csomag)) return { error: 'Hibás csomag.' };
+    if (CSOMAG_ORAK[csomag] !== orak) return { error: 'Hibás időtartam.' };
+    return { tipus, csomag, ar: forint(arlista(ma()).csomagok[csomag]) };
   }
   return { error: 'Hibás foglalástípus.' };
 }
@@ -297,7 +347,7 @@ async function ujUtalvany(request, env) {
   }
 
   const csomag = tisztit(b.csomag, 120);
-  if (!CSOMAGOK[csomag]) return json({ error: 'Hibás csomag.' }, 400, request, env);
+  if (!Object.hasOwn(CSOMAG_ORAK, csomag)) return json({ error: 'Hibás csomag.' }, 400, request, env);
   if (!b.nev) return json({ error: 'A név megadása kötelező.' }, 400, request, env);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email || '')) return json({ error: 'Hibás e-mail cím.' }, 400, request, env);
 
@@ -318,7 +368,7 @@ async function ujUtalvany(request, env) {
     idotartam: '',
     tipus: 'Ajándékutalvány',
     csomag,
-    ar: forint(CSOMAGOK[csomag].ar),
+    ar: forint(arlista(ma()).csomagok[csomag]),
     nev: tisztit(b.nev, 120),
     email: tisztit(b.email, 160),
     telefon: tisztit(b.telefon, 40),
@@ -336,6 +386,262 @@ async function ujUtalvany(request, env) {
   await env.FOGLALASOK.put(rlKulcs, String(eddig + 1), { expirationTtl: RL_WINDOW });
 
   return json({ ok: true, id }, 201, request, env);
+}
+
+/* ─── Karácsonyi időpontok ───────────────────────────────────────────
+   A november 1. és december 31. közötti napokra szeptember 1-jétől lehet
+   foglalni, stúdióbérlettel már augusztus 1-jétől. Minden évben ugyanígy,
+   2027-től. Ugyanez a js/main.js-ben (KARACSONY_NYITAS); ott csak a naptár
+   rejti el a napokat, a szabályt ez a rész tartatja be. */
+const KARACSONY_NYITAS = { elsoEv: 2027, tol: '11-01', berleteseknek: '08-01', mindenkinek: '09-01' };
+function karacsonyZar(datum, berletes) {
+  const k = KARACSONY_NYITAS;
+  const ev = datum.slice(0, 4);
+  if (Number(ev) < k.elsoEv || datum < `${ev}-${k.tol}`) return null;
+  const nap = ma();
+  if (nap >= `${ev}-${k.mindenkinek}` || (berletes && nap >= `${ev}-${k.berleteseknek}`)) return null;
+  return `A ${ev}. évi karácsonyi időszak időpontjai szeptember 1-jén nyílnak meg, stúdióbérlettel augusztus 1-jén.`;
+}
+
+/* ─── Stúdióbérlet ───────────────────────────────────────────────────
+   55 000 Ft = 5 óra stúdióbérlés. Minden bérletnek
+   egy kódja van (SB-XXXX-XXXX); ha elfogy, ugyanaz a kód tölthető fel újra.
+   Egy feltöltés egy naptári évre szól: csak abban az évben lévő napra
+   használható, a megmaradt órák az év végén elvesznek.
+
+   A feltöltések és a felhasználások külön kulcsok (nem egy közös egyenleg),
+   így két egyidejű művelet nem írhatja felül egymást: az egyenleg mindig a
+   kettő különbsége. */
+const BERLET_TIPUS = 'Stúdióbérlet';
+const BERLET = { ar: 55000, ora: 5, tol: '2026-12-20', elsoEv: 2027 };   // tol: ettől a naptól rendelhető; elsoEv: az első év, amelyre szól
+
+/* Melyik évre lehet ma bérletet venni: az idei évre, decemberben a
+   következőre is. A BERLET.tol napja előtt még nem rendelhető. */
+function berletEvek() {
+  const [ev, ho] = ma().split('-').map(Number);
+  if (ma() < BERLET.tol) return [];
+  return (ho === 12 ? [ev, ev + 1] : [ev]).filter(e => e >= BERLET.elsoEv);
+}
+
+const NINCS_BERLET = 'Nincs ilyen bérletkód. Ellenőrizd, vagy írj nekünk.';
+/* A bérlethez mentett adatok: ezeket csak az első rendeléskor kell megadni. */
+const TULAJ_MEZOK = ['nev', 'email', 'telefon', 'szamlazasi_nev', 'szamlazasi_cim', 'adoszam'];
+const tulajAdatok = r => Object.fromEntries(TULAJ_MEZOK.map(m => [m, r[m] || '']));
+
+const kodTisztit = v => tisztit(v, 20).toUpperCase().replace(/[^A-Z0-9-]/g, '');
+
+/* Összetéveszthető karakterek (0/O, 1/I/L) nélkül; nem kitalálható. */
+function ujBerletKod() {
+  const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const s = [...crypto.getRandomValues(new Uint8Array(8))].map(x => ABC[x % ABC.length]).join('');
+  return `SB-${s.slice(0, 4)}-${s.slice(4)}`;
+}
+
+async function listaz(env, prefix) {
+  const ki = [];
+  let cursor;
+  do {
+    const res = await env.FOGLALASOK.list({ prefix, cursor, limit: 1000 });
+    ki.push(...res.keys);
+    cursor = res.list_complete ? null : res.cursor;
+  } while (cursor);
+  return ki;
+}
+
+/* Feltöltések és felhasználások → évenkénti egyenleg. */
+function berletEgyenleg(feltoltesek, hasznalatok) {
+  const evek = {};
+  const ev = e => (evek[e] ||= { osszes: 0, maradt: 0 });
+  for (const f of feltoltesek) { ev(f.ev).osszes += f.db; ev(f.ev).maradt += f.db; }
+  for (const h of hasznalatok) ev(h.datum.slice(0, 4)).maradt -= h.orak;
+  return evek;
+}
+
+/* Egy bérlet évenkénti egyenlege; null, ha nincs ilyen kód. */
+async function berletEvenkent(env, kod) {
+  if (!kod || !await env.FOGLALASOK.get(`ber:${kod}`)) return null;
+  const f = await listaz(env, `berf:${kod}:`);
+  const h = await listaz(env, `berh:${kod}:`);
+  return berletEgyenleg(f.map(k => k.metadata), h.map(k => k.metadata));
+}
+
+async function berletHiba(env, kod, datum, orak) {
+  const evek = await berletEvenkent(env, kod);
+  if (!evek) return NINCS_BERLET;
+  const ev = datum.slice(0, 4);
+  const e = evek[ev];
+  if (!e || !e.osszes) return `Ez a bérlet a ${ev}. évre nincs feltöltve.`;
+  if (e.maradt < orak) {
+    return `A bérleteden a ${ev}. évre ${Math.max(0, e.maradt)} óra maradt, ehhez a foglaláshoz ${orak} kell. Válassz rövidebb időt, vagy töltsd fel a bérletet.`;
+  }
+  return null;
+}
+
+/* Foglaláskor: mennyi órát fedez a bérlet. Legalább egy óra kell; ami efölött van,
+   az a bérleten felüli (fizetendő) óra. */
+const PLUSZ_FIZETES = ['Készpénz', 'Átutalás'];
+async function berletFedezet(env, kod, datum, orak) {
+  const evek = await berletEvenkent(env, kod);
+  if (!evek) return { error: NINCS_BERLET };
+  const ev = datum.slice(0, 4);
+  const e = evek[ev];
+  if (!e || !e.osszes) return { error: `Ez a bérlet a ${ev}. évre nincs feltöltve.` };
+  if (e.maradt < 1) return { error: `A bérleteden a ${ev}. évre nem maradt óra. Töltsd fel a bérletet, vagy foglalj bérlet nélkül.` };
+  const levon = Math.min(e.maradt, orak);
+  return { levon, plusz: orak - levon };
+}
+
+/* A levont órák: régebbi foglalásnál (berlet_levont nélkül) a foglalás teljes hossza. */
+const levontOrak = rekord => rekord.berlet_levont ?? rekord.orak;
+
+async function berletLevon(env, rekord) {
+  await env.FOGLALASOK.put(`berh:${rekord.berlet_kod}:${rekord.id}`, '1', {
+    expirationTtl: REC_TTL, metadata: { datum: rekord.datum, orak: levontOrak(rekord) },
+  });
+}
+
+async function berletFeltolt(env, rekord) {
+  await env.FOGLALASOK.put(`berf:${rekord.berlet_kod}:${rekord.id}`, '1', {
+    expirationTtl: REC_TTL,
+    metadata: { ev: rekord.berlet_ev, db: BERLET.ora, ido: new Date().toISOString() },
+  });
+}
+
+/* Nyilvános: egy kód egyenlege. Nevet és e-mail-címet nem ad vissza. */
+async function berletLekerdez(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const kod = kodTisztit(b && b.kod);
+  const evek = await berletEvenkent(env, kod);
+  if (!evek) return json({ error: NINCS_BERLET }, 404, request, env);
+  return json({ ok: true, kod, evek }, 200, request, env);
+}
+
+/* Nyilvános: új bérlet vagy feltöltés rendelése. Mint az utalványnál: csak az
+   adatlap készül el, a bérlet az átutalás után, az adminban aktiválódik. */
+async function ujBerletRendeles(request, env) {
+  if (Number(request.headers.get('Content-Length') || 0) > 16 * 1024) {
+    return json({ error: 'Túl nagy kérés.' }, 413, request, env);
+  }
+  let b;
+  try {
+    b = await request.json();
+  } catch {
+    return json({ error: 'Hibás kérés.' }, 400, request, env);
+  }
+  const ev = Number(b.berlet_ev);
+  if (ma() < BERLET.tol) return json({ error: 'A stúdióbérlet még nem rendelhető.', berlet: true }, 422, request, env);
+  if (!berletEvek().includes(ev)) return json({ error: 'Erre az évre most nem rendelhető bérlet.', berlet: true }, 422, request, env);
+
+  const kod = kodTisztit(b.berlet_kod);
+  const tulaj = kod ? await env.FOGLALASOK.get(`ber:${kod}`, 'json') : null;
+  if (kod && !tulaj) return json({ error: NINCS_BERLET, berlet: true }, 422, request, env);
+
+  // Feltöltésnél elég a kód: mindig a bérlethez mentett adatokkal megy a rendelés.
+  if (tulaj) Object.assign(b, tulajAdatok(tulaj));
+  if (!b.nev) return json({ error: 'A név megadása kötelező.' }, 400, request, env);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email || '')) return json({ error: 'Hibás e-mail cím.' }, 400, request, env);
+
+  const rlKulcs = `rl:${request.headers.get('CF-Connecting-IP') || 'ismeretlen'}`;
+  const eddig = Number(await env.FOGLALASOK.get(rlKulcs)) || 0;
+  if (eddig >= RL_MAX) {
+    return json({ error: 'Túl sok kísérlet. Próbáld később, vagy hívj minket.' }, 429, request, env);
+  }
+
+  const id = crypto.randomUUID();
+  const rekord = {
+    id,
+    submittedAt: new Date().toISOString(),
+    allapot: 'fuggo',
+    datum: ma(),
+    idopont: '',
+    idotartam: '',
+    tipus: BERLET_TIPUS,
+    csomag: `${ev}. évi bérlet, ${kod ? 'feltöltés' : 'új'}`,
+    ar: forint(BERLET.ar),
+    nev: tisztit(b.nev, 120),
+    email: tisztit(b.email, 160),
+    telefon: tisztit(b.telefon, 40),
+    szemelyek: '',
+    megjegyzes: tisztit(b.megjegyzes, 2000),
+    fizetesi_mod: 'Átutalás',
+    szamlazasi_nev: tisztit(b.szamlazasi_nev, 160),
+    szamlazasi_cim: tisztit(b.szamlazasi_cim, 300),
+    adoszam: tisztit(b.adoszam, 40),
+    berlet_ev: ev,
+    berlet_kod: kod,
+  };
+  await env.FOGLALASOK.put(`fog:${id}`, JSON.stringify(rekord), { expirationTtl: REC_TTL });
+  await env.FOGLALASOK.put(rlKulcs, String(eddig + 1), { expirationTtl: RL_WINDOW });
+  return json({ ok: true, id }, 201, request, env);
+}
+
+/* Admin: kifizetett rendelés aktiválása. Új bérletnél kódot ad, feltöltésnél
+   a meglévő kódra teszi az órákat. Újra hívva nem tölt fel kétszer (a
+   feltöltés kulcsa a rendelés azonosítója), csak visszaadja a kódot. */
+async function berletAktival(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const nyers = await env.FOGLALASOK.get(`fog:${b && b.id}`);
+  const rekord = nyers && JSON.parse(nyers);
+  if (!rekord || rekord.tipus !== BERLET_TIPUS) return json({ error: 'Nincs ilyen bérletrendelés.' }, 404, request, env);
+  if (rekord.allapot === 'torolve') return json({ error: 'Ezt a rendelést lemondták.' }, 400, request, env);
+
+  if (!rekord.berlet_aktiv) {
+    rekord.berlet_kod ||= ujBerletKod();
+    const regi = await env.FOGLALASOK.get(`ber:${rekord.berlet_kod}`, 'json');
+    // Feltöltésnél a tulajdonos adatai maradnak; az újraírás a 2 éves megőrzést is újraindítja.
+    const tulaj = regi || { kod: rekord.berlet_kod, letrehozva: new Date().toISOString(), ...tulajAdatok(rekord) };
+    await env.FOGLALASOK.put(`ber:${rekord.berlet_kod}`, JSON.stringify(tulaj), { expirationTtl: REC_TTL });
+    await berletFeltolt(env, rekord);
+    rekord.berlet_aktiv = true;
+    rekord.allapot = 'megerositve';
+    await env.FOGLALASOK.put(`fog:${rekord.id}`, JSON.stringify(rekord), { expirationTtl: REC_TTL });
+  }
+  return json({ ok: true, kod: rekord.berlet_kod, ev: rekord.berlet_ev }, 200, request, env);
+}
+
+/* Admin: a bérlethez mentett adatok átírása (ha a vendég e-mailben jelzi, hogy
+   megváltoztak). A megőrzési idő az utolsó feltöltéstől megy tovább. */
+async function berletAdatok(request, env) {
+  const b = (await request.json().catch(() => null)) || {};
+  const kulcs = `ber:${kodTisztit(b.kod)}`;
+  const { value, expiration } = await lejarattal(env, kulcs);
+  if (!value) return json({ error: 'Nincs ilyen bérlet.' }, 404, request, env);
+  const uj = tulajAdatok(b);
+  for (const m of TULAJ_MEZOK) uj[m] = tisztit(uj[m], 300);
+  if (!uj.nev) return json({ error: 'A név megadása kötelező.' }, 400, request, env);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(uj.email)) return json({ error: 'Hibás e-mail cím.' }, 400, request, env);
+  await env.FOGLALASOK.put(kulcs, JSON.stringify({ ...value, ...uj }), expiration ? { expiration } : { expirationTtl: REC_TTL });
+  return json({ ok: true }, 200, request, env);
+}
+
+/* Egy kulcs értéke a lejáratával együtt (a KV get a lejáratot nem adja vissza). */
+async function lejarattal(env, kulcs) {
+  const value = await env.FOGLALASOK.get(kulcs, 'json');
+  const k = value && (await listaz(env, kulcs)).find(x => x.name === kulcs);
+  return { value, expiration: k && k.expiration };
+}
+
+/* Admin: minden bérlet, évenkénti egyenleggel és a felhasználásokkal. */
+async function berletek(request, env) {
+  const kiFelt = {}, kiHaszn = {};
+  for (const k of await listaz(env, 'berf:')) {
+    const [, kod, id] = k.name.split(':');
+    (kiFelt[kod] ||= []).push({ id, ...k.metadata });
+  }
+  for (const k of await listaz(env, 'berh:')) {
+    const [, kod, id] = k.name.split(':');
+    (kiHaszn[kod] ||= []).push({ id, ...k.metadata });
+  }
+  const ki = [];
+  for (const k of await listaz(env, 'ber:')) {
+    const t = await env.FOGLALASOK.get(k.name, 'json');
+    if (!t) continue;
+    const feltoltesek = kiFelt[t.kod] || [];
+    const hasznalatok = (kiHaszn[t.kod] || []).sort((a, b) => (a.datum < b.datum ? -1 : 1));
+    ki.push({ ...t, feltoltesek, hasznalatok, evek: berletEgyenleg(feltoltesek, hasznalatok) });
+  }
+  ki.sort((a, b) => (a.letrehozva < b.letrehozva ? 1 : -1));
+  return json({ berletek: ki }, 200, request, env);
 }
 
 /* Ki tartja most a mai és a jövőbeli órákat: foglalás-azonosító →
@@ -434,7 +740,9 @@ async function megerosit(request, env, id) {
 }
 
 /* Admin: az időpont felszabadítása (lemondás, spam, elírás). Az adatlap
-   megmarad, csak az órák szabadulnak fel. */
+   megmarad, csak az órák szabadulnak fel. Bérletes foglalásnál a levont órák
+   visszakerülnek a bérletre, kivéve ha a kérésben orak: 'elveszik' áll
+   (48 órán belüli lemondás). Lemondott bérletrendelésnél a feltöltés is megszűnik. */
 async function torol(request, env, id) {
   const nyers = await env.FOGLALASOK.get(`fog:${id}`);
   if (!nyers) return json({ error: 'Nincs ilyen foglalás.' }, 404, request, env);
@@ -444,6 +752,11 @@ async function torol(request, env, id) {
     const kulcs = slotKulcs(rekord.datum, h);
     // Csak akkor töröljük, ha tényleg ehhez a foglaláshoz tartozik
     if ((await env.FOGLALASOK.get(kulcs)) === id) await env.FOGLALASOK.delete(kulcs);
+  }
+  if (rekord.berlet_kod) {
+    const b = await request.json().catch(() => ({}));
+    if (rekord.tipus === BERLET_TIPUS) await env.FOGLALASOK.delete(`berf:${rekord.berlet_kod}:${id}`);
+    else if (!b || b.orak !== 'elveszik') await env.FOGLALASOK.delete(`berh:${rekord.berlet_kod}:${id}`);
   }
   rekord.allapot = 'torolve';
   await env.FOGLALASOK.put(`fog:${id}`, JSON.stringify(rekord), { expirationTtl: REC_TTL });
@@ -459,8 +772,8 @@ async function visszaallit(request, env, id) {
   if (!nyers) return json({ error: 'Nincs ilyen foglalás.' }, 404, request, env);
 
   const rekord = JSON.parse(nyers);
-  // Az utalványnál a dátum a rendelés napja, nem egy időpont — az nem "múlik el".
-  if (rekord.datum < ma() && rekord.tipus !== 'Ajándékutalvány') {
+  // Az utalványnál és a bérletnél a dátum a rendelés napja, nem egy időpont — az nem "múlik el".
+  if (rekord.datum < ma() && rekord.tipus !== 'Ajándékutalvány' && rekord.tipus !== BERLET_TIPUS) {
     return json({ error: 'A foglalás napja már elmúlt, nincs mit visszaállítani.' }, 400, request, env);
   }
 
@@ -475,11 +788,20 @@ async function visszaallit(request, env, id) {
     }
   }
 
+  if (rekord.berlet_kod && rekord.tipus !== BERLET_TIPUS) {
+    // Ha az óra a lemondáskor elveszett, még mindig le van vonva — nem kell újra fedezet.
+    const levonva = await env.FOGLALASOK.get(`berh:${rekord.berlet_kod}:${id}`);
+    const hibaB = levonva ? null : await berletHiba(env, rekord.berlet_kod, rekord.datum, levontOrak(rekord));
+    if (hibaB) return json({ error: hibaB, berlet: true }, 422, request, env);
+    await berletLevon(env, rekord);
+  }
+  if (rekord.berlet_aktiv) await berletFeltolt(env, rekord);
+
   const holdTtl = Math.max(60, Math.round(Number(env.HOLD_DAYS || 4) * 24 * 60 * 60));
   for (const h of orak) {
     await env.FOGLALASOK.put(slotKulcs(rekord.datum, h), id, { expirationTtl: holdTtl, metadata: { id } });
   }
-  rekord.allapot = 'fuggo';
+  rekord.allapot = rekord.berlet_aktiv ? 'megerositve' : 'fuggo';
   await env.FOGLALASOK.put(`fog:${id}`, JSON.stringify(rekord), { expirationTtl: REC_TTL });
 
   return json({ ok: true }, 200, request, env);
@@ -534,7 +856,11 @@ async function athelyez(request, env, id) {
     idopont: `${String(ora).padStart(2, '0')}:00 – ${String(ora + orak).padStart(2, '0')}:00`,
     idotartam: `${orak} óra`,
   });
+  // rövidebbre módosítva a levont órák sem lehetnek többen, mint a foglalás órái
+  if (rekord.berlet_levont != null) rekord.berlet_levont = Math.min(rekord.berlet_levont, orak);
   await env.FOGLALASOK.put(`fog:${id}`, JSON.stringify(rekord), { expirationTtl: REC_TTL });
+  // Bérletnél az új naphoz és hosszhoz igazodik a levonás (akár mínuszba is — ezt az admin látja).
+  if (rekord.berlet_kod) await berletLevon(env, rekord);
 
   return json({ ok: true }, 200, request, env);
 }
@@ -699,6 +1025,12 @@ export default {
       if (ut === '/api/utalvany' && request.method === 'POST') {
         return ujUtalvany(request, env);
       }
+      if (ut === '/api/berlet' && request.method === 'POST') {
+        return berletLekerdez(request, env);
+      }
+      if (ut === '/api/berlet-rendeles' && request.method === 'POST') {
+        return ujBerletRendeles(request, env);
+      }
       if (ut === '/api/instagram' && request.method === 'GET') {
         return instagram(request, env);
       }
@@ -708,13 +1040,22 @@ export default {
       }
 
       // Innentől admin jogosultság kell
-      const adminUt = /^\/api\/(foglalasok$|foglalas\/[^/]+\/(megerosit|torol|visszaallit|athelyez)$)/.test(ut);
+      const adminUt = /^\/api\/(foglalasok$|berletek$|berlet\/(aktival|adatok)$|foglalas\/[^/]+\/(megerosit|torol|visszaallit|athelyez)$)/.test(ut);
       if (adminUt && !adminE(request, env)) {
         return json({ error: 'Nincs jogosultság.' }, 401, request, env);
       }
 
       if (ut === '/api/foglalasok' && request.method === 'GET') {
         return foglalasok(request, env);
+      }
+      if (ut === '/api/berletek' && request.method === 'GET') {
+        return berletek(request, env);
+      }
+      if (ut === '/api/berlet/adatok' && request.method === 'POST') {
+        return berletAdatok(request, env);
+      }
+      if (ut === '/api/berlet/aktival' && request.method === 'POST') {
+        return berletAktival(request, env);
       }
       const m = ut.match(/^\/api\/foglalas\/([^/]+)\/(megerosit|torol|visszaallit|athelyez)$/);
       if (m && request.method === 'POST') {

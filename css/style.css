@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Studio Freya — Nordic style
+   Studio Freya — skandináv; fekete, fehér, szürke, bézs
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ─── Reset ─────────────────────────────────────────────────────── */
@@ -7,25 +7,24 @@
 
 /* ─── Tokens ────────────────────────────────────────────────────── */
 :root {
-  /* palette */
-  --c-bg:        #f6f5f2;      /* warm off-white linen */
+  /* Fekete, fehér, szürke és egy bézs. Más szín nincs; egyetlen kivétel a --c-athuz. */
+  --c-bg:        #ffffff;
   --c-surface:   #ffffff;
-  --c-dark:      #1a1916;      /* warm near-black */
-  --c-mid:       #252420;      /* dark section bg */
-  --c-deep:      #1a1916;      /* footer */
-  --c-accent:    #4a6251;      /* muted nordic forest green */
-  --c-accent-lt: #e8efe9;      /* very light green tint */
-  --c-muted:     #6a6864;
-  --c-border:    #dddad4;
-  --c-soft:      #eceae5;      /* section divider / soft bg */
+  --c-dark:      #111111;
+  --c-mid:       #111111;      /* sötét szekciók */
+  --c-deep:      #111111;      /* lábléc */
+  --c-accent:    #111111;      /* kiemelés: gomb, aktív elem */
+  --c-accent-lt: #eceae5;      /* kiemelt felület: a bézs */
+  --c-muted:     #4a4a4a;
+  --c-border:    #d9d9d9;
+  --c-soft:      #eceae5;      /* a foglalás szekció bézse */
+  --c-athuz:     #c8302b;      /* csak az árak áthúzásához */
 
-  /* status colours */
+  /* foglaltság: zöld = szabad, piros = foglalt (csak a foglalási naptárban) */
   --c-free:      #3c9e60;
   --c-free-bg:   #edf7f1;
   --c-free-bd:   #9fd4b2;
   --c-taken:     #c94040;
-  --c-taken-bg:  #fdf0f0;
-  --c-taken-bd:  #eaabab;
 
   /* typography */
   --f-serif:  'Cormorant Garamond', Georgia, serif;
@@ -67,7 +66,7 @@ h1, h2, h3 {
   font-family: var(--f-serif);
   font-weight: 300;
   line-height: 1.12;
-  letter-spacing: -.01em;
+  letter-spacing: -.015em;
 }
 
 h1 { font-size: clamp(3rem, 6.5vw, 5.5rem); }
@@ -82,22 +81,12 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   margin-bottom: .8rem;
 }
 
-/* Kapitális cím („A STÚDIÓ”, „A FOTÓS”) — a logó feliratának betűtípusával és ritkításával */
+/* Szekciócím: nagy, vékony, vonal és ritkítás nélkül */
 .section-title--caps {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: .28em;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-}
-
-.section-title::after {
-  content: '';
-  display: block;
-  width: 2rem;
-  height: 1px;
-  background: var(--c-accent);
-  margin-top: .9rem;
+  font-size: clamp(2.9rem, 5.6vw, 4.8rem);
+  font-weight: 300;
+  letter-spacing: -.025em;
+  line-height: 1;
 }
 
 .section-sub {
@@ -142,10 +131,9 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   display: inline-block;
   padding: .8rem 2rem;
   font-family: var(--f-sans);
-  font-size: .75rem;
+  font-size: .85rem;
   font-weight: 400;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   background: var(--c-dark);
   color: var(--c-bg);
   border: 1px solid var(--c-dark);
@@ -167,7 +155,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .btn--ghost {
   background: transparent;
   color: var(--c-bg);
-  border-color: rgba(246,245,242,.35);
+  border-color: rgba(255,255,255,.35);
 }
 .btn--ghost:hover {
   background: var(--c-bg);
@@ -206,7 +194,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(246, 245, 242, 0.94);
+  background: rgba(255,255,255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   pointer-events: none;
@@ -247,10 +235,9 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 
 .nav-links a {
-  font-size: .76rem;
+  font-size: .85rem;
   font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: #55534e;   /* sötétebb a --c-muted-nál, hogy a világos fejlécen jól olvasható legyen */
   transition: color .2s;
 }
@@ -351,8 +338,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 55% at 50% 55%, rgba(38,26,16,.66), rgba(43,30,19,.22) 100%),
-    linear-gradient(to bottom, rgba(43,30,19,.3) 0, rgba(43,30,19,0) 22%, rgba(43,30,19,0) 62%, rgba(33,23,15,.7) 100%);
+    radial-gradient(ellipse 60% 55% at 50% 55%, rgba(0,0,0,.66), rgba(0,0,0,.22) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,.3) 0, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.7) 100%);
 }
 
 /* Keresősarkok */
@@ -376,7 +363,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   from { opacity: 0; transform: scale(1.6); }
 }
 
-.hero-slides { background: #2a2119; }
+.hero-slides { background: #111; }
 
 /* Finom filmszemcse a képeken */
 .hero-slides::after {
@@ -451,7 +438,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   margin-top: .2em;
   font-size: .6em;
   font-style: italic;
-  color: #e8d9c0;
+  color: #fff;
 }
 
 /* A két lehetőség: háttér nélküli oszlopok, köztük vékony elválasztóval */
@@ -482,14 +469,44 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .hero-choice-meta {
   margin-top: .7rem;
   padding-bottom: .25rem;
-  font-size: .72rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   font-weight: 500;
   border-bottom: 1px solid rgba(255, 255, 255, .8);
   transition: border-color .2s;
 }
 .hero-choice:hover .hero-choice-meta { border-color: #fff; }
+
+/* Időszakos ajánlat: teljes szélességű fekete sáv a keret alján, a kép alatt */
+.hero-ajanlat {
+  display: flex;
+  align-items: center;
+  gap: .3rem 2.2rem;
+  padding: 1.15rem clamp(1.6rem, 5vw, 4.5rem) 1.25rem;
+  background: var(--c-accent);
+  color: #fff;
+  transition: background .2s;
+}
+.hero-ajanlat:hover { background: #2e2e2e; }
+.hero-ajanlat:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.hero-ajanlat-cim { font-family: var(--f-serif); font-size: clamp(2rem, 2.7vw, 2.5rem); font-weight: 500; line-height: 1.05; white-space: nowrap; }
+.hero-ajanlat-szoveg { font-size: 1.02rem; line-height: 1.4; }
+.hero-ajanlat-link { display: inline-flex; align-items: center; gap: .6rem; margin-left: auto; font-size: 1.02rem; font-weight: 500; white-space: nowrap; }
+.hero-ajanlat svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.hero-ajanlat:hover svg { transform: translateX(4px); }
+@media (max-width: 800px) {
+  .hero-ajanlat { display: grid; grid-template-columns: 1fr auto; padding: .95rem 1.4rem 1.05rem; gap: .2rem 1rem; }
+  .hero-ajanlat-cim { font-size: 1.75rem; }
+  .hero-ajanlat-szoveg { grid-row: 2; font-size: .88rem; }
+  .hero-ajanlat-link { grid-column: 2; grid-row: 1 / 3; font-size: 0; }   /* keskenyen csak a nyíl */
+  .hero-ajanlat svg { width: 26px; height: 26px; }
+}
+
+/* alacsony telefonon a sávval együtt is egy képernyő maradjon a nyitókép */
+@media (max-width: 640px) and (max-height: 700px) {
+  .hero-frame .hero-stage:has(~ .hero-ajanlat) { padding-top: 2.2rem; padding-bottom: 10.6rem; }
+  .hero-stage:has(~ .hero-ajanlat) .hero-scroll { bottom: 7.4rem; }
+}
 
 /* Görgetés-jelzés: vékony lefelé mutató nyíl a kép alján, finoman ugrál */
 .hero-scroll {
@@ -540,13 +557,13 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   padding: 0 clamp(3.4rem, 5vw, 4.5rem) 1.3rem;   /* oldalt a sarkok mellett */
   font-size: .74rem;
   color: rgba(255, 255, 255, .85);
+  text-align: left;
   text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
 }
 
 .hero-foot-addr,
 .hero-foot-insta {
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 .hero-foot-insta { grid-column: 3; justify-self: end; color: inherit; transition: color .2s; }   /* közlemény nélkül is jobbra */
 .hero-foot-insta:hover { color: #fff; }
@@ -592,7 +609,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   .hero-choice { padding: .3rem .7rem; }
   .hero-choice-title { font-size: clamp(1.2rem, 5.6vw, 1.45rem); }
   .hero-choice-text { flex: 1; font-size: .8rem; }   /* a két link egy vonalba kerül */
-  .hero-choice-meta { margin-top: .5rem; font-size: .66rem; letter-spacing: .14em; }
+  .hero-choice-meta { margin-top: .5rem; font-size: .82rem; }
   /* oldalt a két alsó keresősarok mellett hagyunk helyet, hogy a közlemények ne érjenek beléjük */
   .hero-foot { gap: .8rem; padding: 0 2.5rem 1.1rem; font-size: .66rem; }
   .hero-notices { margin-bottom: .4rem; }
@@ -603,7 +620,6 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 /* nagyon keskeny telefonokon (320 px) a kapitális címek kisebb betűközzel, hogy az
    „AJÁNDÉKUTALVÁNY” is kiférjen egy sorban */
 @media (max-width: 360px) {
-  .section-title--caps { font-size: 1.3rem; letter-spacing: .14em; }
 }
 
 /* alacsony telefonokon (pl. iPhone SE) még szorosabban, hogy a landing egy képernyő legyen */
@@ -631,8 +647,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   background: var(--c-mid);
   color: var(--c-bg);
 }
-.section--dark .section-title::after { background: var(--c-accent); }
-.section--dark .section-sub { color: rgba(246,245,242,.55); }
+.section--dark .section-sub { color: rgba(255,255,255,.55); }
 
 /* ═══════════════════════════════════════════════════════════════════
    GALLERY
@@ -685,8 +700,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 
 .service-card h3 { color: var(--c-bg); margin-bottom: .6rem; }
-.service-card p { font-size: .88rem; color: rgba(246,245,242,.55); line-height: 1.65; }
-.service-gear { margin: .75rem 0 0 1rem; padding: 0; list-style: disc; font-size: .82rem; color: rgba(246,245,242,.38); line-height: 1.7; }
+.service-card p { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+.service-gear { margin: .75rem 0 0 1rem; padding: 0; list-style: disc; font-size: .82rem; color: rgba(255,255,255,.38); line-height: 1.7; }
 
 /* ═══════════════════════════════════════════════════════════════════
    ABOUT
@@ -721,9 +736,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 
 .about-meta-label {
-  font-size: .68rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-accent);
 }
 
@@ -744,7 +758,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 /* ── Mode bar ─────────────────────────────────────────────────── */
 .bk-mode-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   padding: .6rem 2rem 1.8rem;
   border-bottom: 1px solid var(--c-border);
@@ -823,9 +837,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   color: var(--c-dark);
 }
 .bk-mode-sub {
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
 }
 
@@ -871,9 +884,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   top: 1rem;
   left: 2rem;
   font-family: var(--f-sans);
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-accent);
   font-weight: 500;
 }
@@ -923,8 +935,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 
 /* ── Slot price indicator (inline, in slots list) ─────────────── */
 .bk-slots-price {
-  font-family: var(--f-serif);
-  font-size: 1.05rem;
+  font-family: var(--f-sans);
+  font-size: 0.84rem; letter-spacing: -.02em; font-weight: 500;
   color: var(--c-accent);
   padding: .6rem 2rem .4rem;
   border-bottom: 1px solid var(--c-border);
@@ -945,9 +957,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .bk-price-display[hidden] { display: none; }
 
 .bk-price-label {
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-accent);
   line-height: 1.6;
 }
@@ -1028,9 +1039,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: .68rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
   margin-bottom: .5rem;
 }
@@ -1063,7 +1073,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .bk-cal-day--avail:hover { background: var(--c-accent-lt); }
 
 /* Unavailable day */
-.bk-cal-day--off { color: #a8a49c; }
+.bk-cal-day--off { color: #8c8c8c; }
 
 /* Fully booked day */
 .bk-cal-day--foglalt {
@@ -1073,7 +1083,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 
 /* Past / empty */
 .bk-cal-day--empty { cursor: default; }
-.bk-cal-day--past  { color: #bfbbb3; }
+.bk-cal-day--past  { color: #b4b4b4; }
 
 /* Today ring */
 .bk-cal-day--today .bk-day-num {
@@ -1087,7 +1097,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   background: var(--c-dark) !important;
   color: var(--c-bg) !important;
 }
-.bk-cal-day--selected .bk-day-dot { background: var(--c-accent) !important; }
+.bk-cal-day--selected .bk-day-dot { background: #fff !important; }
 
 /* Availability dot */
 .bk-day-dot {
@@ -1146,12 +1156,12 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 .bk-slots-note strong { display: block; font-weight: 500; color: var(--c-accent); }
 .bk-slots-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-/* karácsonyi hangulat: a karácsonyi sáv sötétzöldje, arany kiemelés, kis fenyő */
+/* karácsonyi megjegyzés: fekete sáv, kis fenyő */
 .bk-slots-note--xmas {
   padding: .8rem 1.1rem;
-  color: #efe6d6;
-  background: #1f3325;
-  border-left: 3px solid #c9a36b;
+  color: #fff;
+  background: #111;
+  border-left: 3px solid #fff;
   border-radius: 0 4px 4px 0;
 }
 .bk-slots-note--xmas strong {
@@ -1159,9 +1169,9 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   align-items: center;
   gap: .45rem;
   margin-bottom: .2rem;
-  font-family: var(--f-serif);
-  font-size: 1.1rem;
-  color: #f3cf6f;
+  font-family: var(--f-sans);
+  font-size: 0.88rem; letter-spacing: -.02em; font-weight: 500;
+  color: #fff;
 }
 .bk-xmas-fenyo { flex: none; width: 15px; height: 17px; }
 .bk-slots-note--xmas a { white-space: nowrap; }
@@ -1225,7 +1235,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   background: var(--c-dark) !important;
   border-color: var(--c-dark) !important;
 }
-.bk-slot--selected .bk-slot-dot   { background: var(--c-accent) !important; }
+.bk-slot--selected .bk-slot-dot   { background: #fff !important; }
 .bk-slot--selected .bk-slot-time,
 .bk-slot--selected .bk-slot-label { color: var(--c-bg) !important; }
 
@@ -1245,9 +1255,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 
 .bk-slot-label {
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
 }
 .bk-slot--free  .bk-slot-label { color: var(--c-accent); }
 .bk-slot--taken .bk-slot-label { color: var(--c-muted); }
@@ -1325,9 +1334,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   background: none;
   border: 1px solid var(--c-border);
   padding: .5rem 1.1rem;
-  font-size: .72rem;
-  letter-spacing: .09em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   cursor: pointer;
   color: var(--c-muted);
   transition: border-color .15s, color .15s;
@@ -1349,9 +1357,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .bk-field--full { grid-column: 1 / -1; }
 
 .bk-field label {
-  font-size: .68rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
 }
 
@@ -1416,8 +1423,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem);
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: .28em;
+  letter-spacing: 0;
   margin-bottom: .8rem;
 }
 
@@ -1492,13 +1498,12 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 .bk-sum-row:last-child { border-bottom: 0; }
 .bk-sum-k {
-  font-size: .66rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
 }
 .bk-sum-text { display: flex; flex-direction: column; min-width: 0; }
-.bk-sum-v { font-family: var(--f-serif); font-size: 1.2rem; line-height: 1.3; }
+.bk-sum-v { font-family: var(--f-sans); font-size: 0.96rem; letter-spacing: -.02em; font-weight: 500; line-height: 1.3; }
 .bk-sum-s { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; font-size: .82rem; color: var(--c-muted); }
 
 /* stúdióbérlés időtartama: − / + gombok */
@@ -1574,21 +1579,20 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   flex-direction: column;
   gap: .2rem;
   font-size: .9rem;
-  color: rgba(246,245,242,.7);
+  color: rgba(255,255,255,.7);
 }
 
 .contact-detail-label {
-  font-size: .65rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #8fb39a;   /* a zöld világosabb árnyalata: a sötét háttéren is olvasható */
+  font-size: .85rem;
+  letter-spacing: 0;
+  color: #b4b4b4;   /* világosszürke: a sötét háttéren is olvasható */
 }
 
 .contact-detail-item a { transition: color .15s; }
 .contact-detail-item a:hover { color: var(--c-bg); }
 
 .contact-about {
-  color: rgba(246,245,242,.65);
+  color: rgba(255,255,255,.65);
   font-size: .93rem;
   line-height: 1.7;
   margin-bottom: 2rem;
@@ -1615,7 +1619,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 
 .contact-reach-text {
-  color: rgba(246,245,242,.6);
+  color: rgba(255,255,255,.6);
   font-size: .93rem;
   margin-bottom: 2rem;
   line-height: 1.7;
@@ -1681,9 +1685,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 
 .parking-item-tag {
-  font-size: .65rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-accent);
 }
 
@@ -1747,7 +1750,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
    ═══════════════════════════════════════════════════════════════════ */
 .footer {
   background: var(--c-deep);
-  color: rgba(246,245,242,.55);
+  color: rgba(255,255,255,.55);
   padding: 2.2rem 1.5rem;
   font-size: .78rem;
 }
@@ -1774,10 +1777,10 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .footer-nav a {
   font-size: .72rem;
   letter-spacing: .04em;
-  color: rgba(246,245,242,.6);
+  color: rgba(255,255,255,.6);
   transition: color .15s;
 }
-.footer-nav a:hover { color: rgba(246,245,242,.8); }
+.footer-nav a:hover { color: rgba(255,255,255,.8); }
 
 .footer-legal { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .footer-legal-link {
@@ -1787,16 +1790,15 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   cursor: pointer;
   font-family: var(--f-sans);
   font-size: .72rem;
-  color: rgba(246,245,242,.6);
+  color: rgba(255,255,255,.6);
   transition: color .15s;
 }
-.footer-legal-link:hover { color: rgba(246,245,242,.8); }
+.footer-legal-link:hover { color: rgba(255,255,255,.8); }
 
 .footer-social { display: flex; gap: 1.5rem; }
 .footer-social a {
-  font-size: .7rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   transition: color .18s;
 }
 .footer-social a:hover { color: var(--c-bg); }
@@ -1821,9 +1823,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
    ═══════════════════════════════════════════════════════════════════ */
 .eyebrow {
   display: block;
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-accent);
   margin-bottom: 1rem;
   font-family: var(--f-sans);
@@ -1845,9 +1846,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   border: 1px solid var(--c-border);
   padding: .4rem 1.1rem;
   font-family: var(--f-sans);
-  font-size: .7rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
   cursor: pointer;
   transition: background .15s, color .15s, border-color .15s;
@@ -1890,11 +1890,10 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .gallery-item:hover .gallery-item-caption { opacity: 1; }
 
 .gallery-caption-cat {
-  font-size: .62rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: rgba(246,245,242,.85);
-  border: 1px solid rgba(246,245,242,.3);
+  font-size: .85rem;
+  letter-spacing: 0;
+  color: rgba(255,255,255,.85);
+  border: 1px solid rgba(255,255,255,.3);
   padding: .15rem .55rem;
   line-height: 1.6;
   font-family: var(--f-sans);
@@ -1918,7 +1917,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   line-height: 1.1;
   color: var(--c-dark);
 }
-.studio-lead em { display: block; color: #7e6348; }   /* meleg barna, mint a hero „Veszprémben” sora */
+.studio-lead em { display: block; color: var(--c-muted); }   /* meleg barna, mint a hero „Veszprémben” sora */
 .studio-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1943,10 +1942,9 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .studio-facts span {
   display: block;
   margin-top: .45rem;
-  font-size: .7rem;
-  letter-spacing: .14em;
+  font-size: .85rem;
+  letter-spacing: 0;
   line-height: 1.5;
-  text-transform: uppercase;
   color: var(--c-muted);
 }
 .studio-note {
@@ -1966,7 +1964,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 .studio-note a:hover { color: var(--c-accent); }
 
-/* időszakos közlemény a szobák fölött (pl. karácsonyi enteriőr): halványzöld sáv, piros pöttyel */
+/* időszakos közlemény a szobák fölött (pl. karácsonyi enteriőr): bézs sáv, fekete pöttyel */
 .studio-season {
   display: flex;
   align-items: baseline;
@@ -1978,7 +1976,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   background: var(--c-accent-lt);
   font-size: .95rem;
   line-height: 1.55;
-  color: #1f3325;
+  color: #111;
 }
 .studio-season strong { font-weight: 500; }
 .studio-season strong::before {
@@ -1987,7 +1985,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   width: 8px; height: 8px;
   margin-right: .6rem;
   border-radius: 50%;
-  background: #c8302b;
+  background: #111;
   vertical-align: .08em;
 }
 
@@ -2099,7 +2097,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   font-family: var(--f-serif);
   font-style: italic;
   font-size: 1.05rem;
-  color: #7e6348;   /* meleg barna, mint a hero „Veszprémben” sora */
+  color: var(--c-muted);   /* meleg barna, mint a hero „Veszprémben” sora */
   margin-bottom: 0;
 }
 
@@ -2116,8 +2114,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   position: relative;
   margin: 0 0 1.8rem;
   padding-bottom: 1rem;
-  font-family: var(--f-serif);
-  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  font-family: var(--f-sans);
+  font-size: clamp(1.6rem, 2.72vw, 2.08rem); letter-spacing: -.02em;
   font-weight: 500;
   line-height: 1.1;
   color: var(--c-dark);
@@ -2160,8 +2158,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .gear-shot--pair { gap: .3rem; }
 .gear-name {
   margin-bottom: .2rem;
-  font-family: var(--f-serif);
-  font-size: 1.25rem;
+  font-family: var(--f-sans);
+  font-size: 1rem; letter-spacing: -.02em;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -2169,10 +2167,9 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 
 .gear-subtitle {
   margin: 2.6rem 0 1.1rem;
-  font-size: .68rem;
+  font-size: .85rem;
   font-weight: 500;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--c-muted);
 }
 .paper-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -2193,8 +2190,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .paper-row:last-child { border-bottom: 1px solid var(--c-border); }
 .paper-row-size {
   margin: 0;
-  font-family: var(--f-serif);
-  font-size: 1.35rem;
+  font-family: var(--f-sans);
+  font-size: 1.08rem; letter-spacing: -.02em; font-weight: 500;
   color: var(--c-dark);
 }
 .paper-list {
@@ -2213,7 +2210,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   height: 140px;
   margin-bottom: .7rem;
 }
-.paper-name { font-family: var(--f-serif); font-size: 1.15rem; font-weight: 500; }
+.paper-name { font-family: var(--f-sans); font-size: 0.92rem; letter-spacing: -.02em; font-weight: 500; }
 
 /* A stúdió Instagram-posztjai a stúdióbérlés-doboz alatt */
 .insta { margin-top: 4rem; }
@@ -2281,9 +2278,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 }
 .studio-bar-label {
   display: block;
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
   margin-bottom: .4rem;
 }
@@ -2313,8 +2309,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .section-bridge-q {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: .28em;
+  letter-spacing: 0;
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   color: var(--c-bg);
   margin-bottom: 0;
@@ -2324,7 +2319,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   display: flex;
   margin-top: 1.4rem;
   padding: .4rem;
-  color: rgba(246,245,242,.7);
+  color: rgba(255,255,255,.7);
   transition: color .2s;
 }
 .section-bridge-down:hover { color: var(--c-bg); }
@@ -2370,7 +2365,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   .studio-head { grid-template-columns: 1fr; gap: 1.8rem; }
   .studio-lead { margin-top: 1.2rem; }
   .studio-facts li { padding: 0 .8rem; }
-  .studio-facts span { font-size: .62rem; letter-spacing: .1em; }
+  .studio-facts span { font-size: .8rem; }
   .studio-season { margin: -1rem 0 1.5rem; padding: .85rem 1rem; font-size: .88rem; }
   .room-papers { margin-top: .6rem; }
   .room-name { font-size: 2.2rem; }
@@ -2380,9 +2375,9 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   .gear-title { margin-bottom: 1.2rem; }
   .gear-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 1rem; }
   .paper-row { grid-template-columns: 1fr; gap: .9rem; padding: 1.2rem 0; }
-  .paper-row-size { font-size: 1.2rem; }
+  .paper-row-size { font-size: 0.96rem; }
   .paper-list { gap: 1.3rem 1.8rem; }
-  .gear-name { font-size: 1.1rem; }
+  .gear-name { font-size: 0.88rem; }
   .gear-text { font-size: .82rem; }
   .gear-subtitle { margin-top: 2rem; }
   .paper-roll { height: 104px; }
@@ -2599,7 +2594,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
 .fanni-pkg-card:first-child { padding-left: 0; }
 .fanni-pkg-card + .fanni-pkg-card { border-left: 1px solid var(--c-border); }
 
-/* Ajánlott csomag: halványzöld háttér, felül zöld vonal — kiemelt, de a sáv része marad */
+/* Ajánlott csomag: bézs háttér, felül fekete vonal — kiemelt, de a sáv része marad */
 .fanni-pkg-card--featured {
   background: var(--c-accent-lt);
   box-shadow: inset 0 3px 0 var(--c-accent);
@@ -2610,9 +2605,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   position: absolute;
   top: 1.1rem;
   font-weight: 500;
-  font-size: .68rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-accent);
   margin-bottom: .3rem;
 }
@@ -2648,7 +2642,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   margin-top: 1.4rem;
 }
 
-/* Modern CTA: lekerekített, zöld, nyíllal, amely egérre előrébb csúszik */
+/* Modern CTA: lekerekített, fekete, nyíllal, amely egérre előrébb csúszik */
 .btn-cta {
   display: inline-flex;
   align-items: center;
@@ -2679,7 +2673,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   transition: transform .2s ease, background .2s ease;
 }
 .btn-cta:hover {
-  background: #3d5344;
+  background: #2e2e2e;
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(74,98,81,.4);
 }
@@ -2826,7 +2820,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   font-weight: 300;
   font-style: italic;
   color: var(--c-dark);
-  color: #7e6348;   /* meleg barna, mint a szobák alcímei */
+  color: var(--c-muted);   /* meleg barna, mint a szobák alcímei */
   border-left: 1px solid var(--c-accent);
   padding-left: 1rem;
   margin: 0 0 1rem;
@@ -2847,9 +2841,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   align-items: center;
   gap: .6rem;
   margin: 5rem 0 1.8rem;
-  font-size: .72rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-dark);
 }
 .fanni-portfolio-label::before {
@@ -2969,9 +2962,8 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   display: flex;
   align-items: center;
   gap: .6rem;
-  font-size: .72rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-dark);
   margin: 1.4rem 0 .1rem;
 }
@@ -3050,7 +3042,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   user-select: none;
   border-radius: 2px;
 }
-.bk-check-wrap:hover { background: #dde8df; }
+.bk-check-wrap:hover { background: #e0ddd6; }
 
 .bk-check-input { display: none; }
 
@@ -3070,7 +3062,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   border-color: var(--c-accent);
 }
 .bk-check-input.invalid ~ .bk-check-box {
-  border-color: #c0392b;
+  border-color: #111;
 }
 .bk-check-input:checked ~ .bk-check-box::after {
   content: '';
@@ -3182,8 +3174,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   font-family: var(--f-sans);
   font-size: .85rem;
   font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--c-muted);
   margin: 1.5rem 0 .5rem;
 }
@@ -3299,13 +3290,12 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
     padding: .75rem 1.25rem;
   }
   .bk-sum-k {
-    font-size: .62rem;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: 0;
     color: var(--c-muted);
   }
   .bk-sum-text { display: flex; flex-direction: column; min-width: 0; }
-  .bk-sum-v { font-family: var(--f-serif); font-size: 1.08rem; line-height: 1.3; }
+  .bk-sum-v { font-family: var(--f-sans); font-size: 0.86rem; letter-spacing: -.02em; font-weight: 500; line-height: 1.3; }
   .bk-sum-s { font-size: .78rem; color: var(--c-muted); }
 
   .bk-step-title { gap: .8rem; padding: 1.3rem 1.25rem .4rem; font-size: 1.45rem; }
@@ -3314,7 +3304,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   .bk-mode-bar { grid-template-columns: 1fr; gap: .7rem; padding: .8rem 1.25rem 1.2rem; border-bottom: 0; }
   .bk-mode-bar .bk-mode-btn { padding: 1.15rem 3rem 1.05rem 1.2rem; }
   .bk-mode-bar .bk-mode-btn::before { right: .8rem; width: 1.8rem; height: 1.8rem; font-size: 1.25rem; }
-  .bk-mode-bar .bk-mode-sub { font-size: .64rem; letter-spacing: .12em; }   /* a napok egy sorban maradjanak, ne törjön a „VA” külön sorba */
+  .bk-mode-bar .bk-mode-sub { font-size: .82rem; }   /* a napok egy sorban maradjanak, ne törjön a „VA” külön sorba */
 
   /* csomagok a foglalásban: kártyák, fent név és ár, alatta a leírás */
   .bk-packages { grid-template-columns: 1fr; gap: .7rem; padding: 1rem 1.25rem 1.2rem; border-bottom: 0; }
@@ -3349,7 +3339,7 @@ h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   }
   .bk-slot-dot { position: absolute; bottom: .9rem; right: .8rem; }
   .bk-slot-time { flex: none; font-size: .86rem; white-space: nowrap; }
-  .bk-slot-label { font-size: .58rem; letter-spacing: .14em; }
+  .bk-slot-label { font-size: .8rem; }
 
   /* időpontok fejléce: a kiválasztott nap és a „‹ Másik nap” gomb egy sorban */
   .bk-slots-header {
@@ -3423,10 +3413,9 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
     margin-left: auto;
     min-height: 40px;
     padding: 0 1.1rem;
-    font-size: .74rem;
+    font-size: .85rem;
     font-weight: 500;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: #fff;
     background: var(--c-accent);
     border-radius: 999px;
@@ -3442,7 +3431,7 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
   .bk-field textarea { font-size: 1rem; padding: .8rem .9rem; }
   /* számlázási cím: a rövid mezők párban (irányítószám + település, közterület + házszám) */
   .bk-form-grid.bk-form-grid--addr { grid-template-columns: 6.5rem minmax(0, 1fr) 5.5rem; gap: 1rem .7rem; }
-  .bk-form-grid--addr label { letter-spacing: .1em; }
+  .bk-form-grid--addr label { letter-spacing: 0; }
   .bk-check-wrap { padding: .6rem 0; }
   .bk-dur button { width: 36px; height: 36px; }   /* időtartam −/+ */
 
@@ -3462,12 +3451,12 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
   .contact-map { margin-top: 0; }
 
   /* lábléc: olvashatóbb szöveg, nagyobb koppintási felület, a szerzői jog a végén */
-  .footer { padding: 2.4rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); color: rgba(246,245,242,.6); }
+  .footer { padding: 2.4rem 0 calc(2rem + env(safe-area-inset-bottom, 0px)); color: rgba(255,255,255,.6); }
   .footer-inner { gap: 1.4rem; }
   .footer-nav, .footer-legal { gap: 0 1.4rem; }
   .footer-nav a,
   .footer-legal-link,
-  .footer-social a { padding: .55rem 0; font-size: .8rem; color: rgba(246,245,242,.7); }
+  .footer-social a { padding: .55rem 0; font-size: .8rem; color: rgba(255,255,255,.7); }
   .footer-address { opacity: .8; }
   .footer-copy { order: 10; }
 
@@ -3569,9 +3558,8 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
 .bk-gift-nevvalaszto { border: 0; padding: 0; margin: 0; min-width: 0; }
 .bk-gift-nevvalaszto legend,
 .bk-gift-designs legend {
-  font-size: .68rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  letter-spacing: 0;
   color: var(--c-muted);
   margin-bottom: .45rem;
 }
@@ -3627,3 +3615,676 @@ a, button, summary, label, .bk-cal-day, .bk-slot { touch-action: manipulation; }
 @media (max-width: 640px) {
   .bk-radio-group--3 { grid-template-columns: 1fr; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ÁRVÁLTOZÁS ÉS STÚDIÓBÉRLET
+   ═══════════════════════════════════════════════════════════════════ */
+/* „2027-re is idei áron” – az árak alatt, december 31. után magától eltűnik */
+.ar-hir { margin: 1.1rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--c-dark); }
+.ar-hir strong { font-weight: 600; color: var(--c-accent); }
+
+/* a bérlet doboza a bérlés árai alatt: balra az ár és a gomb, jobbra a szabályok */
+.pass-box {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  margin-top: 2.5rem;
+  padding-block: clamp(2rem, 4vw, 3.2rem);
+  background: var(--c-accent);   /* fekete tömb: elválik a bérlés halvány dobozától */
+  border-color: var(--c-accent);
+  color: #fff;
+}
+.pass-box .rent-title { color: #fff; font-size: clamp(1.76rem, 2.88vw, 2.4rem); }
+.pass-box .rent-title::after { background: rgba(255, 255, 255, .7); }
+.pass-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; margin-bottom: 1rem; }
+.pass-price strong { font-family: var(--f-serif); font-size: clamp(2.8rem, 4.6vw, 3.6rem); font-weight: 500; line-height: 1; font-variant-numeric: lining-nums; white-space: nowrap; }
+.pass-price span { font-size: 1.1rem; color: #fff; }
+.pass-text { margin-bottom: 1.6rem; color: rgba(255, 255, 255, .9); }
+.pass-box .gift-facts { margin: 0; border-color: rgba(255, 255, 255, .3); }
+.pass-box .gift-facts li { color: rgba(255, 255, 255, .92); border-color: rgba(255, 255, 255, .3); }
+.pass-box .gift-facts li strong { color: #fff; }
+.pass-box .gift-facts li::before { background: rgba(255, 255, 255, .7); }
+.pass-box .btn-cta { background: #fff; color: var(--c-accent); box-shadow: none; }
+.pass-box .btn-cta svg { background: var(--c-accent-lt); stroke: var(--c-accent); }
+.pass-box .btn-cta:focus-visible { outline-color: #fff; }
+
+/* foglalás: bérletkód megadása, a bérlés árai alatt */
+.bk-pass { margin-top: .7rem; }
+.bk-pass-link {
+  padding: .2rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: .85rem;
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.bk-pass-link[hidden], .bk-pass-form[hidden], .bk-form-section-title[hidden] { display: none; }
+.bk-pass-form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .5rem; }
+.bk-pass-form label { flex-basis: 100%; font-size: .85rem; color: var(--c-muted); }
+.bk-pass-form input {
+  flex: 0 1 16rem;
+  min-width: 0;
+  padding: .7rem .9rem;
+  border: 1px solid var(--c-border);
+  border-radius: 2px;
+  background: var(--c-bg);
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  color: var(--c-dark);
+  text-transform: uppercase;
+}
+.bk-pass-form input::placeholder { color: var(--c-muted); opacity: .7; }
+.bk-pass-form input:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+.bk-pass-form .btn { padding: .7rem 1.4rem; }
+.bk-pass-hiba { margin: .5rem 0 0; font-size: .85rem; color: var(--c-taken); }
+.bk-pass-aktiv { margin: 0; font-size: .9rem; color: var(--c-dark); }
+.bk-pass-aktiv .bk-pass-link { margin-left: .4rem; }
+.bk-mentett { margin: 0 0 1.4rem; font-size: .9rem; color: var(--c-dark); }
+.bk-mentett a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* December 31-ig: a mostani ár nagyban, mellette kisebben, átlósan áthúzva a januári */
+[data-eddig]:has(> .ar-jov),
+.bk-pkg-ft:has(+ .ar-jov) {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-accent);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.ar-jov {
+  position: relative;
+  display: inline-block;
+  margin-left: .55em;
+  font-size: .6em;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-muted);
+  text-decoration: none;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.bk-pkg-ft + .ar-jov { font-size: .9em; margin-left: .35em; }
+.ar-jov::after {
+  content: '';
+  position: absolute;
+  inset: -.1em .05em;
+  background: linear-gradient(to bottom right, transparent calc(50% - .9px), var(--c-athuz) calc(50% - .9px), var(--c-athuz) calc(50% + .9px), transparent calc(50% + .9px));
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .fanni-pkg-price, .bk-packages .bk-pkg-price { text-align: right; }
+  [data-eddig]:has(> .ar-jov), .bk-pkg-ft:has(+ .ar-jov) { font-size: 1.35em; }
+}
+@media (max-width: 420px) {
+  .fanni-pkg-price .ar-jov, .bk-pkg-price .ar-jov { display: table; margin: .25rem .2em 0 auto; }
+}
+.pass-start { display: inline-block; margin: 0; padding: .6rem 1.1rem; border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px; font-size: .95rem; font-weight: 500; color: #fff; }
+.btn-cta[hidden], .bk-mode-btn[hidden], .footer-legal-link[hidden], .bk-pass[hidden] { display: none; }
+@media (min-width: 901px) {
+  .bk-mode-bar:not(:has([data-mode="berlet"])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.bk-packages--2 { grid-template-columns: repeat(2, 1fr); }
+.bk-next-btn:disabled { opacity: .6; cursor: not-allowed; }
+#bk-price-amount, .bk-price-amount { white-space: nowrap; }
+.bk-cal-note { margin: 1rem 0 0; font-size: .85rem; line-height: 1.5; color: var(--c-muted); }
+
+@media (max-width: 900px) {
+  .pass-box { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .pass-box { margin-top: 1.2rem; }
+  .pass-box .btn-cta { display: flex; justify-content: space-between; }
+  .bk-packages--2 { grid-template-columns: 1fr; }
+  .bk-pass-form input { flex: 1 1 10rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   EGYSÉGES ELEMEK — gombok, címek, fókusz
+   ═══════════════════════════════════════════════════════════════════ */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* gombok: tömör fekete, sötét háttéren fehér; árnyék nélkül */
+.btn, .btn-cta, .nav-cta, .bk-next-btn, #booking-submit {
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.btn:hover, .btn-cta:hover { background: #2e2e2e; border-color: #2e2e2e; transform: none; box-shadow: none; }
+.btn-cta { gap: .8rem; padding: .95rem 1.7rem; }
+.btn-cta svg, .btn-cta:hover svg { width: 1.25rem; height: 1.25rem; padding: 0; border-radius: 0; background: none; }
+.pass-box .btn-cta { background: #fff; color: var(--c-dark); }
+.pass-box .btn-cta:hover { background: var(--c-soft); }
+.pass-box .btn-cta svg { background: none; stroke: currentColor; }
+.section--dark .btn:hover { background: var(--c-soft); border-color: var(--c-soft); color: var(--c-dark); }
+
+/* címek alatti és előtti díszvonalak nélkül */
+.rent-title::after, .gear-title::after,
+.fanni-portfolio-label::before, .bk-form-section-title::before { content: none; }
+.rent-title, .gear-title { margin-bottom: 1.4rem; padding-bottom: 0; }
+.fanni-portfolio-label, .bk-form-section-title, .gear-subtitle { font-family: var(--f-serif); font-size: 1.7rem; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; color: var(--c-dark); }
+.rent-title, .gear-title { font-family: var(--f-serif); letter-spacing: -.015em; font-weight: 300; font-size: clamp(2.2rem, 3.8vw, 3rem); }
+.hero-ajanlat-cim, .fanni-pkg-body h4, .parking-item h4 { font-weight: 400; }
+
+/* a két rész közti átvezető cím */
+.section-bridge-q { font-family: var(--f-serif); font-size: clamp(2.3rem, 4.2vw, 3.5rem); font-weight: 300; letter-spacing: -.02em; }
+
+/* árak: vékony, egyforma magas számjegyek; a mostani árat a méret emeli ki, nem a vastagság */
+.studio-bar strong, .studio-facts strong, .fanni-pkg-price, .bk-pkg-price, .pass-price strong, .bk-price-amount, .hero-ajanlat-cim, .bk-cal-title, .bk-slots-title { font-variant-numeric: lining-nums; letter-spacing: -.015em; }
+.pass-price strong { font-weight: 300; font-size: clamp(3.2rem, 5.4vw, 4.4rem); }
+[data-eddig]:has(> .ar-jov), .bk-pkg-ft:has(+ .ar-jov) { font-size: 1.7em; font-weight: 400; letter-spacing: -.025em; }
+.ar-jov { font-size: .52em; font-weight: 400; letter-spacing: 0; }
+.ar-hir strong { font-weight: 500; }
+
+@media (min-width: 641px) { .parking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pass-box .rent-title { font-size: clamp(2.4rem, 4vw, 3.2rem); }
+
+.nav-link-booking { border-radius: 999px; padding-inline: 1rem !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   KERESŐKERET — nagy, éles sarkú fotók majdnem széltől szélig, vékony közökkel.
+   Az egyetlen díszítő motívum a kamera keresője: sarokjelek és hajszálvonalak
+   (nyitókép, a fotózás átvezetője). Lekerekítés sehol nincs.
+   ═══════════════════════════════════════════════════════════════════ */
+.section-title--caps { font-size: clamp(2.7rem, 5.4vw, 4.8rem); }
+#utalvany .section-title--caps, .gift-layout .section-title--caps { font-size: clamp(2.7rem, 4.6vw, 4rem); }
+
+
+
+.pass-box { overflow: hidden; padding-bottom: 0; }
+
+.photographer-portrait { position: relative; isolation: isolate; overflow: visible; }
+.photographer-intro { margin-bottom: clamp(4rem, 9vw, 8rem); }
+
+/* ── Nyitókép ──────────────────────────────────────────────────────
+   Teljes képernyő. Alul a két lehetőség óriási felirata: amelyikre rámutatsz (vagy amelyik
+   épp sorra kerül), annak a képei töltik ki a hátteret — js/main.js, „Hero diavetítés”. */
+.hero { --hero-keret: 0px; }
+.hero-corner, .hero-scroll { display: none; }
+.hero-frame .hero-stage, .hero-frame .hero-stage:has(~ .hero-ajanlat) { align-items: stretch; padding: 4.5rem clamp(1.2rem, 2.6vw, 3rem) clamp(1.4rem, 2.6vw, 2.4rem); text-align: left; }
+.hero-stage::after { background: linear-gradient(to top, rgba(0,0,0,.72) 0, rgba(0,0,0,.28) 48%, rgba(0,0,0,.34) 100%); }
+.hero-content { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: none; }
+.hero-logo { width: min(36vw, 60vh); }
+/* a logó alatt csak „Veszprém” látszik, a teljes főcímet a keresők és a képernyőolvasók kapják meg */
+.hero-logo { margin: auto 0 0; }
+.hero-tagline { margin: .2rem 0 auto; font-size: clamp(1.5rem, 2.2vw, 2.3rem); line-height: 1.2; letter-spacing: 0; text-align: center; }
+.rejtett { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-choices { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; width: 100%; }
+.hero-choice, .hero-choice + .hero-choice { display: block; padding: 0; border: 0; opacity: .5; transition: opacity .5s; }
+.hero-choice.is-active, .hero-choice:hover, .hero-choice:focus-visible { opacity: 1; }
+.hero-choice + .hero-choice { text-align: right; }
+.hero-choice-title { display: block; font-size: min(7.1vw, 15vh); font-weight: 300; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.hero-choice-text { display: block; margin-top: .5rem; font-family: var(--f-serif); font-size: clamp(1.5rem, 2.1vw, 2.2rem); font-style: italic; font-weight: 300; line-height: 1.2; letter-spacing: 0; opacity: 1; }
+.hero-choice-meta { display: none; }
+.hero-foot, .hero-stage:has(~ .hero-ajanlat) .hero-foot { display: flex; flex-direction: row; justify-content: space-between; top: 1.6rem; bottom: auto; left: 0; right: 0; width: auto; padding: 0 clamp(1.2rem, 2.6vw, 3rem); font-size: .9rem; letter-spacing: 0; }
+.hero-ajanlat { padding-inline: clamp(1.2rem, 2.6vw, 3rem); }
+.hero-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; }
+.hero-trio img { object-position: 50% 22%; }
+.hero-trio picture:nth-child(2) img { object-position: 62% 30%; }
+@media (max-width: 900px) {
+  .hero-trio { grid-template-columns: minmax(0, 1fr); }
+  .hero-trio picture:not(:nth-child(2)) { display: none; }
+  .hero-logo { width: min(74vw, 46svh, 440px); }
+  .hero-choices { display: block; }
+  .hero-choice + .hero-choice { margin-top: 1.1rem; text-align: left; }
+  .hero-choice-title { font-size: min(14.6vw, 11svh); }
+  .hero-choice-text { margin-top: .35rem; }
+  .hero-foot, .hero-stage:has(~ .hero-ajanlat) .hero-foot { font-size: .78rem; white-space: nowrap; }
+}
+
+/* ── Dobozok helyett formák ──────────────────────────────────────── */
+#studio { overflow-x: clip; }
+
+/* ── A stúdió: osztott képernyő. Balra fent a cím, alul a nevek; jobbra teljes magasságban a kép ── */
+:root { --fej: 88px; --panel: calc(100svh - var(--fej)); }
+#studio { padding-top: 0; }
+.termek { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin: 0 calc(50% - 50vw); height: var(--panel); min-height: 640px; max-height: 1050px; }
+.termek-nevek { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(2.6rem, 5vh, 4.5rem) clamp(1.5rem, 3.2vw, 4rem) clamp(1.6rem, 4vh, 3rem) var(--el); }
+.termek-lead { max-width: 22em; margin: clamp(1rem, 2.2vh, 1.8rem) 0 0; font-family: var(--f-serif); font-size: clamp(1.4rem, 1.85vw, 2.1rem); font-weight: 300; line-height: 1.28; letter-spacing: -.01em; }
+.termek-szoveg { max-width: 30em; margin: .9rem 0 0; font-size: 1.05rem; line-height: 1.55; }
+.termek-szoveg a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.termek-lista { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--c-dark); }
+.termek-lista li { border-top: 1px solid var(--c-dark); }
+.termek-nev { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: clamp(.7rem, 1.6vh, 1.3rem) 0; border: 0; background: none; color: var(--c-dark); font-family: var(--f-serif); font-size: clamp(2.4rem, min(4.2vw, 7.5vh), 4.4rem); font-weight: 300; line-height: 1; letter-spacing: -.035em; text-align: left; cursor: pointer; }
+.termek-nev span { opacity: .28; transition: opacity .4s; }
+.termek-nev.is-active span { opacity: 1; }
+.termek-nev svg { flex: none; width: clamp(1.6rem, 2vw, 2.1rem); fill: none; stroke: currentColor; stroke-width: .8; opacity: 0; translate: -.8rem 0; transition: opacity .4s, translate .4s; }
+.termek-nev.is-active svg { opacity: 1; translate: 0 0; }
+.termek-hatterek { position: relative; overflow: hidden; cursor: pointer; background: var(--c-soft); }
+.termek-hatter { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; }
+.termek-hatter.is-active { opacity: 1; }
+.termek-hatter picture { display: block; height: 100%; }
+.termek-hatter img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+
+/* ── Menüsor: ugyanaz a nyelv, mint az oldalon — vékony serif feliratok, hajszálvonal, fekete gomb ── */
+.site-header.scrolled { border-bottom-color: var(--c-border); box-shadow: none; }
+.site-header.scrolled::before { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav-links { gap: clamp(1.4rem, 2.4vw, 2.8rem); }
+.nav-links a { position: relative; padding: .3rem 0; font-family: var(--f-serif); font-size: 1.32rem; font-weight: 400; line-height: 1; letter-spacing: -.005em; color: var(--c-dark); }
+.nav-links a:not(.nav-link-booking)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.1rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.nav-links a:not(.nav-link-booking):is(:hover, [aria-current])::after { transform: scaleX(1); }
+.nav-links .nav-link-booking { padding: .62rem 1.25rem !important; border-radius: 8px; background: var(--c-dark) !important; font-family: var(--f-serif); letter-spacing: 0; }
+.nav-links .nav-link-booking:hover { background: #2e2e2e !important; }
+@media (prefers-reduced-motion: reduce) { .nav-links a::after { transition: none; } }
+@media (max-width: 640px) {
+  .nav-cta { border-radius: 8px; background: var(--c-dark); font-family: var(--f-serif); font-size: 1.15rem; font-weight: 400; }
+  .nav-links { align-items: stretch; justify-content: flex-start; gap: 0; padding: 1.2rem var(--el) 2rem; overflow-y: auto; }
+  .nav-links li { border-bottom: 1px solid var(--c-border); }
+  .nav-links li:has(.nav-link-booking) { order: 9; margin-top: 1.6rem; border: 0; }
+  .nav-links a { display: block; padding: .9rem 0; font-size: clamp(2rem, 9.5vw, 2.6rem); font-weight: 300; letter-spacing: -.025em; }
+  .nav-links a:not(.nav-link-booking)::after { content: none; }
+  .nav-links .nav-link-booking { padding: 1rem 1.25rem !important; font-size: 1.4rem; text-align: center; }
+}
+.hero-foot, .hero-stage:has(~ .hero-ajanlat) .hero-foot { justify-content: flex-end; }
+
+/* az utalványok fehér alapon, hogy ne olvadjanak bele az alatta kezdődő bézs foglalásba */
+.gift-layout .gift-mezo.gift-mezo { background: #fff; }
+
+/* foglalás: a „Vissza” és a „Másik nap” jól látható, keretes gomb */
+.bk-step-title { align-items: center; }
+.bk-widget .bk-back, .bk-widget .bk-daybtn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .55rem 1.1rem; border: 1px solid var(--c-dark); border-radius: 8px; background: #fff; color: var(--c-dark); font-family: var(--f-sans); font-size: 1rem; line-height: 1; text-decoration: none; transition: background-color .2s, color .2s; }
+.bk-widget .bk-back span, .bk-widget .bk-daybtn span { margin: 0; font-size: 1.15em; }
+@media (hover: hover) { .bk-widget .bk-back:hover, .bk-widget .bk-daybtn:hover { background: var(--c-dark); color: #fff; text-decoration: none; } }
+@media (min-width: 641px) { .bk-widget .bk-daybtn { display: none; } }
+@media (max-width: 900px) { .bk-main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .bk-slots-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 400px) { .bk-widget.bk-widget[data-step="pick"] .bk-mode-title { font-size: min(5.4vw, 1.35rem); } }
+@media (max-width: 345px) { .bk-slot { padding-inline: .6rem; } .bk-slot-time { font-size: .9rem; } }
+@media (max-width: 640px) { .bk-slots-header { flex-wrap: wrap; } .bk-widget .bk-daybtn { min-height: 40px; padding: .45rem .9rem; font-size: .95rem; } }
+
+.bk-szem-figy { margin: .7rem 0 0; font-size: .95rem; line-height: 1.5; color: var(--c-dark); }
+.bk-szem-figy a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.bk-szem-figy[hidden] { display: none; }
+
+/* foglalás után: a köszönő képernyő a honlap betűivel */
+.bk-success h3 { font-family: var(--f-serif); font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 300; line-height: 1.1; margin-bottom: 1rem; }
+.bk-success p { max-width: 34rem; margin-inline: auto; color: var(--c-dark); font-size: 1rem; }
+.bk-success-icon { background: transparent; border-color: var(--c-dark); color: var(--c-dark); }
+@media (hover: none) { .bk-success .btn--outline:hover { background: transparent; color: var(--c-dark); } }
+
+/* Ajándékutalvány: „Hogyan működik?” — számozott lépések, a bérletéhez hasonlóan, világos háttéren */
+.gift-alcim { margin: 0 0 .6rem; font-family: var(--f-serif); font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 300; line-height: 1.15; color: var(--c-dark); }
+.gift-lepesek { margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: gl; font-size: .95rem; line-height: 1.55; }
+.gift-lepesek li { counter-increment: gl; display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; padding: .75rem 0; border-top: 1px solid var(--c-border); }
+.gift-lepesek li:last-child { border-bottom: 1px solid var(--c-border); }
+.gift-lepesek li::before { content: counter(gl); font-family: var(--f-serif); font-size: 1.7rem; font-weight: 300; line-height: 1; color: var(--c-dark); }
+.gift-lepesek strong { display: block; margin-bottom: .15rem; font-weight: 500; color: var(--c-dark); }
+.gift-lepesek li > span { color: var(--c-muted); }
+.gift-copy .section-title + .gift-text { margin-top: 1rem; }
+
+/* A foglalás fejlécében az elérhetőségek külön sorban, hogy ne törjön a mondat közepén */
+.section-custom-kapcs { display: block; margin-top: .35rem; }
+.section--booking p.section-custom { max-width: 52rem; text-wrap: pretty; }
+
+/* ── Stúdióbérlet 2027 ── */
+.pass-ev { font-style: italic; }
+.pass-lead { max-width: 24em; margin: clamp(1.6rem, 2.8vw, 2.8rem) 0 0; font-family: var(--f-serif); font-size: clamp(1.5rem, 2.1vw, 2.3rem); font-weight: 300; line-height: 1.28; color: #fff; }
+.pass-box .pass-price { margin-top: clamp(1.8rem, 3vw, 3rem); }
+.pass-box .pass-price span { font-size: 1.1rem; }
+.pass-box .pass-text { max-width: 34em; font-size: 1.05rem; }
+.pass-alcim { margin: 0 0 1rem; font-family: var(--f-serif); font-size: clamp(1.6rem, 2.2vw, 2.2rem); font-weight: 300; line-height: 1.15; color: #fff; }
+.pass-lepesek, .pass-elonyok { margin: 0 0 clamp(2rem, 3.4vw, 3.2rem); padding: 0; list-style: none; color: rgba(255,255,255,.92); font-size: 1.05rem; line-height: 1.55; }
+.pass-lepesek { counter-reset: l; }
+.pass-lepesek li { counter-increment: l; display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; padding: .8rem 0; border-top: 1px solid rgba(255,255,255,.28); }
+.pass-lepesek li::before { content: counter(l); font-family: var(--f-serif); font-size: 1.9rem; font-weight: 300; line-height: 1; }
+.pass-lepesek strong { display: block; margin-bottom: .2rem; font-weight: 500; color: #fff; }
+.pass-elonyok li { padding: .8rem 0; border-top: 1px solid rgba(255,255,255,.28); }
+.pass-ervenyes { margin: 0; font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,.8); }
+
+/* bérletkód a fizetési módnál */
+.bk-kod-sor { display: flex; gap: .6rem; }
+.bk-kod-sor input { flex: 1; min-width: 0; text-transform: uppercase; }
+.bk-kod-sor input::placeholder { text-transform: none; }
+.bk-kod-sor .btn { flex: none; padding: .7rem 1.5rem; }
+
+/* a megnyitott terem */
+.terem-nezet { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; background: var(--c-bg); overflow: hidden; animation: terem-nyit .35s ease both; }
+.terem-nezet[hidden], .terem-sor[hidden] { display: none; }
+@keyframes terem-nyit { from { opacity: 0; } }
+.terem-fejlec { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); flex: none; padding: clamp(.8rem, 1.6vw, 1.5rem) var(--el); background: var(--c-bg); }
+.terem-fulek { display: flex; align-items: baseline; gap: clamp(1.1rem, 2.6vw, 2.8rem); margin-right: auto; }
+.terem-ful { padding: 0; border: 0; background: none; color: var(--c-dark); font-family: var(--f-serif); font-size: clamp(2.2rem, 4.4vw, 4.4rem); font-weight: 300; line-height: 1; letter-spacing: -.04em; cursor: pointer; opacity: .3; transition: opacity .3s; }
+.terem-ful.is-active, .terem-ful:hover { opacity: 1; }
+.terem-zar { display: grid; place-items: center; flex: none; width: 3.4rem; height: 3.4rem; padding: 0; border: 0; background: var(--c-dark); color: #fff; cursor: pointer; }
+.terem-zar svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.terem-sor { position: relative; display: flex; gap: 4px; flex: 1; min-height: 0; overflow: auto hidden; scroll-behavior: smooth; scrollbar-width: none; }
+.terem-sor::-webkit-scrollbar { display: none; }
+.terem-sor .room-shot { flex: none; width: auto; height: 100%; aspect-ratio: 4 / 5; margin: 0; }
+.terem-sor[data-terem="saga"] .room-shot { width: 100%; aspect-ratio: auto; }
+.terem-sor .room-shot picture { display: block; height: 100%; }
+.terem-sor .room-shot img { width: 100%; height: 100%; object-fit: cover; }
+.room-lapozo { display: flex; align-items: center; gap: .6rem; flex: none; }
+.room-lapozo[hidden] { display: none; }
+.room-szamlalo { min-width: 5.2rem; text-align: center; font-size: 1rem; color: var(--c-muted); white-space: nowrap; }
+.room-lapozo .car-arrow { position: static; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin: 0; padding: 0; translate: none; transform: none; border: 1px solid var(--c-dark); border-radius: 0; background: none; color: var(--c-dark); opacity: 1; filter: none; transition: background .2s, color .2s, opacity .2s; }
+.room-lapozo .car-arrow svg { width: 1.5rem; height: 1.5rem; stroke: currentColor; filter: none; }
+.room-lapozo .car-arrow:disabled { opacity: .25; cursor: default; }
+@media (hover: hover) { .room-lapozo .car-arrow:not(:disabled):hover { background: var(--c-dark); color: #fff; } }
+.room-papers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 4rem; max-width: var(--max-w); margin: 0 auto; padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem 0; }
+.room-papers .gear-subtitle { grid-column: 1 / -1; font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 300; }
+
+/* eszközök: egyetlen összefüggő bézs sáv, külön dobozok nélkül */
+.gear-list { gap: 0; padding: clamp(1.2rem, 2.4vw, 2.2rem) 0; background: var(--c-soft); }
+.gear-item { padding: 0 clamp(.8rem, 1.6vw, 1.5rem); }
+.gear-shot { padding: .6rem; border: 0; background: none; }
+.gear-shot img { mix-blend-mode: multiply; }
+
+/* bérlés: keret nélkül, nagy számokkal */
+.rent-box:not(.pass-box) { margin-top: clamp(5rem, 10vw, 9rem); padding: 0; max-width: none; background: none; border: 0; border-radius: 0; }
+.rent-box:not(.pass-box) .rent-title { font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.03em; }
+.studio-bar { border: 0; padding: 1rem 0; }
+.studio-bar [data-eddig], .studio-bar [data-mettol] { font-size: clamp(2rem, 3.6vw, 3.3rem); }
+#fotos, #utalvany, .section--gift { border-top: 0; }
+
+/* bérlet: teljes szélességű fekete mező */
+.pass-box { max-width: none; margin-top: clamp(4rem, 8vw, 7rem); padding: clamp(3.2rem, 6vw, 5rem) 0; border: 0; border-radius: 0; overflow: visible; box-shadow: 0 0 0 100vmax var(--c-dark); clip-path: inset(0 -100vmax); }
+.pass-box .rent-title { font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.03em; }
+
+/* átvezető: a logó fényrekesze fekete korongként */
+
+
+/* csomagok: keret és háttér nélküli hasábok, köztük vékony vonal */
+.fanni-pkg-cards { border: 0; }
+.fanni-pkg-card.fanni-pkg-card--featured { background: none; box-shadow: none; }
+.fanni-pkg-body h4 { font-size: 1.9rem; }
+@media (min-width: 641px) {
+  .fanni-pkg-card { padding-block: 2.2rem .6rem; }
+  .fanni-pkg-badge { top: .5rem; }
+}
+@media (max-width: 640px) {
+  .fanni-pkg-cards { gap: 0; max-width: none; }
+  .fanni-pkg-card, .fanni-pkg-card:first-child, .fanni-pkg-card + .fanni-pkg-card, .fanni-pkg-card.fanni-pkg-card--featured { padding: 1.4rem 0; background: none; border: 0; border-top: 1px solid var(--c-border) !important; border-radius: 0; }
+  .fanni-pkg-body h4 { font-size: 1.6rem; }
+}
+
+/* átláthatóság: azonos szintű alcímek egyforma méretben, kisebb üres terek, olvashatóbb apró szöveg */
+.gear-title, .fanni-portfolio-label, .faq-parking .fanni-portfolio-label { font-family: var(--f-serif); font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.gear { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.rent-box:not(.pass-box) { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+.pass-box { margin-top: clamp(3rem, 5vw, 4.5rem); }
+.photographer-intro { margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+.fanni-packages-info { margin-top: clamp(3rem, 5vw, 4.5rem); }
+.studio-bar-label, .studio-bar-note, .gear-text, .fanni-pkg-body p, .fanni-packages-note, .studio-facts span, .parking-note, .parking-item p, .parking-item-tag { font-size: .95rem; }
+.photographer-bio, .parking-intro, .fanni-packages-sub { font-size: 1.05rem; }
+
+/* éles sarkok mindenhol (a jelölőpontok és a lapozónyilak maradnak kerekek) */
+.hero-frame, .hero-stage, .room-shot, .gear-shot, .photographer-portrait, .photographer-portrait img, .fanni-portfolio-viewport,
+.fanni-pkg-card, .rent-box, .studio-season, .parking-map, .contact-map, .insta-poszt, .bk-widget, .bk-mode-btn, .bk-packages > *,
+.bk-cal-day, .bk-slot, .bk-field :is(input, select, textarea), .bk-pass-form input, .btn, .btn-cta, .nav-link-booking, .pass-start { border-radius: 0; }
+
+
+/* eszközök: a bézs sáv a képernyő széléig fut */
+.gear-list { box-shadow: 0 0 0 100vmax var(--c-soft); clip-path: inset(0 -100vmax); }
+
+/* ── A fotós: osztott képernyő, balra a kép a széltől a feléig ── */
+#studio { padding-bottom: 0; }
+.insta { padding-bottom: clamp(3rem, 6vw, 5rem); }
+#fotos { padding-top: 0; }
+.photographer-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0 calc(50% - 50vw) clamp(3rem, 5vw, 4.5rem); }
+.photographer-portrait { max-width: none; margin: 0; height: var(--panel); min-height: 520px; }
+.photographer-portrait picture { display: block; height: 100%; }
+.photographer-portrait img { aspect-ratio: auto; height: 100%; object-position: 50% 20%; }
+.photographer-text { align-self: center; max-width: 50rem; padding: 2rem clamp(1.5rem, 6vw, 6.5rem); }
+#fotos .photographer-text .section-title { font-size: clamp(2.9rem, 5.6vw, 5.4rem); line-height: 1; white-space: nowrap; }
+
+/* ── Portfólió: három kép széltől szélig, a nevük a képen ── */
+.fanni-portfolio-columns { gap: 0; max-width: none; margin-inline: calc(50% - 50vw); }
+.fanni-portfolio-col { position: relative; padding: 0; }
+.fanni-portfolio-carousel::after { content: ''; position: absolute; inset: 60% 0 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+.fanni-portfolio-category-title { position: absolute; z-index: 2; left: clamp(1.2rem, 2.6vw, 3rem); bottom: 1.3rem; margin: 0; padding: 0; font-size: clamp(2.2rem, 3.6vw, 3.6rem); font-weight: 300; line-height: 1; letter-spacing: -.03em; color: #fff; pointer-events: none; }
+.fanni-portfolio-dots { position: absolute; z-index: 2; right: 1.4rem; bottom: 1.9rem; margin: 0; }
+.fanni-portfolio-dots button { width: 12px; background: rgba(255, 255, 255, .45); }
+.fanni-portfolio-dots button.is-active { background: #fff; }
+
+@media (max-width: 900px) {
+  /* telefonon: cím, kép, nevek egymás alatt */
+  .termek { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; }
+  .termek-nevek { display: contents; }
+  .termek-fej { order: 1; padding: clamp(3rem, 9vw, 5rem) var(--el) 2rem; }
+  .termek-hatterek { order: 2; height: min(110vw, 62svh); }
+  .termek-lista { order: 3; margin: 1.2rem var(--el) 0; }
+  .termek-nev { padding: .7rem 0 .8rem; font-size: min(11vw, 4rem); }
+  /* telefonon a terem képei egymás alatt, vágás nélkül */
+  .terem-nezet { display: block; overflow: hidden auto; overscroll-behavior: contain; }
+  .terem-fejlec { position: sticky; top: 0; z-index: 2; }
+  .terem-sor { display: grid; gap: 4px; overflow: visible; }
+  .terem-sor .room-shot { width: 100%; height: auto; }
+  .terem-sor[data-terem="saga"] .room-shot { aspect-ratio: auto; height: calc(100svh - 5.2rem); }
+  .terem-sor[data-terem="saga"] .room-shot img { object-position: 80% 50%; }
+  .room-papers { grid-template-columns: minmax(0, 1fr); }
+  .photographer-intro { grid-template-columns: minmax(0, 1fr); }
+  .photographer-portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; min-height: 0; max-height: var(--panel); }
+  .photographer-text { max-width: none; padding: 2.4rem 1.5rem 0; }
+}
+@media (max-width: 640px) {
+  :root { --fej: 68px; --panel: calc(100svh - 68px); }
+  .terem-zar { width: 2.9rem; height: 2.9rem; }
+}
+
+/* ══ Egységes nyelv az egész oldalon ══════════════════════════════
+   Óriási könnyű feliratok a lap bal szélén, széltől szélig érő mezők és osztott képernyők. */
+:root { --el: clamp(1.2rem, 2.6vw, 3rem); --cim: clamp(4.4rem, 8.6vw, 9.5rem); --cim-fel: clamp(3rem, 6.2vw, 7rem); }
+.container { max-width: none; padding-inline: 0; }
+.section { padding: clamp(4.5rem, 8vw, 8rem) var(--el); }
+.nav { max-width: none; padding-inline: var(--el); }
+.footer { padding-inline: var(--el); }
+.section-title.section-title--caps, .gear .gear-title, .fanni-packages-info .fanni-portfolio-label, .pass-box .rent-title { font-size: var(--cim); font-weight: 300; line-height: .95; letter-spacing: -.045em; }
+.rent-box:not(.pass-box) .rent-title, .gift-layout .section-title.section-title--caps, #fotos .photographer-text .section-title, .faq-parking .fanni-portfolio-label { font-size: var(--cim-fel); font-weight: 300; line-height: .95; letter-spacing: -.045em; }
+
+/* a stúdió */
+.studio-head { align-items: end; margin-bottom: 0; }
+.studio-season { max-width: none; margin: 0 calc(50% - 50vw); padding: 1.1rem var(--el); border: 0; background: var(--c-soft); }
+#studio { padding-bottom: 0; }
+.room-papers { max-width: none; padding-inline: 0; }
+.gear { max-width: none; margin-top: clamp(3.5rem, 6vw, 6rem); }
+.gear-title { margin-bottom: clamp(1.8rem, 3vw, 2.8rem); }
+.gear-list { padding-block: clamp(2rem, 4vw, 3.6rem); }
+.gear-name { font-size: 1.05rem; }
+
+/* bérlés: balra az árak, jobbra kép a lap széléig */
+.rent-box:not(.pass-box) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 calc(50% - 50vw); }
+.rent-szoveg { align-self: center; padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5.5rem) clamp(3rem, 5vw, 5rem) var(--el); }
+.rent-kep { min-height: min(var(--panel), 900px); position: relative; }
+.rent-kep img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rent-box .studio-bar { display: block; margin: clamp(1.6rem, 3vw, 2.8rem) 0 1.6rem; padding: 0; background: none; }
+.rent-box .studio-bar > div { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 1.1rem 0; border: 0; border-top: 1px solid var(--c-border); }
+.rent-box .studio-bar .btn-cta { margin-top: 1.4rem; }
+
+/* bérlet */
+.pass-box { margin: 0; padding-block: clamp(4rem, 8vw, 8rem); align-items: start; }
+.pass-price strong { font-size: clamp(3rem, 5vw, 5.4rem); }
+
+/* a fotós: kisebb portré, mellette a bemutatkozás */
+#fotos { padding-top: clamp(4.5rem, 8vw, 8rem); }
+.photographer-intro { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: center; margin: 0 0 clamp(4rem, 7vw, 7rem); }
+.photographer-portrait { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
+.photographer-text { max-width: none; padding: 0; }
+.photographer-text > :not(.section-title) { max-width: 38rem; }
+#fotos .photographer-text .section-title { font-size: var(--cim); }
+.gift-cards { max-width: 560px !important; }
+.fanni-packages-info { max-width: none; margin-top: clamp(4.5rem, 8vw, 8rem); }
+.fanni-pkg-cards { max-width: none; margin-top: clamp(1.5rem, 3vw, 3rem); }
+.fanni-pkg-price, .fanni-pkg-price > [data-eddig], .fanni-pkg-price > [data-mettol] { font-size: clamp(2.4rem, 4.4vw, 4.8rem); letter-spacing: -.035em; }
+.fanni-pkg-body h4 { font-size: clamp(1.7rem, 2.4vw, 2.5rem); }
+
+/* ajándékutalvány: bézs képmező a lap széléig, mellette a leírás */
+.section--gift { padding: 0; }
+.gift-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.gift-mezo { display: grid; align-items: center; padding: clamp(2.5rem, 5vw, 6rem); background: var(--c-soft); }
+.gift-cards { width: 100%; max-width: 680px; margin: 0 auto; }
+.gift-copy { align-self: center; max-width: 54rem; padding: clamp(3.5rem, 6vw, 6rem) var(--el) clamp(3.5rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5.5rem); }
+
+/* foglalás: a típusok egy sorban, a kiválasztott fekete mezőben, fehér betűvel */
+/* kiemelve: a bézs alapon egy fehér, enyhén lekerekített panelben áll az egész foglalás */
+.section--booking .section-header { max-width: none; }
+.section--booking .section-custom { max-width: 44rem; font-size: 1.05rem; }
+.bk-widget.bk-widget, .bk-widget.bk-widget[data-step] { padding: clamp(1.4rem, 3vw, 3.2rem); border: 0; border-radius: 20px; background: #fff; box-shadow: none; }
+.section--booking { background: var(--c-soft); }
+.bk-widget { max-width: none; }
+.bk-widget[data-step="pick"] { padding: 0; border: 0; background: none; box-shadow: none; }
+.bk-widget[data-step="pick"] .bk-step-title { padding-inline: 0; }
+.bk-widget[data-step="pick"] .bk-mode-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; padding: 0; border: 0; }
+.bk-widget[data-step="pick"] .bk-mode-bar:not(:has([data-mode="berlet"]:not([hidden]))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bk-widget[data-step="pick"] .bk-mode-btn:not([hidden]) { display: block; width: 100%; min-height: 0; padding: clamp(1.4rem, 2vw, 2.1rem) clamp(1rem, 1.7vw, 1.9rem); border: 0; border-radius: 14px; background: var(--c-soft); box-shadow: none; color: var(--c-dark); text-align: left; transition: background-color .25s, color .25s; }
+.bk-widget[data-step="pick"] .bk-mode-btn::before { content: none; }
+.bk-widget[data-step="pick"] .bk-mode-title { display: block; color: inherit; font-size: clamp(1.55rem, 2.55vw, 3rem); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; }
+.bk-widget[data-step="pick"] .bk-mode-sub { display: block; margin-top: .6rem; color: inherit; font-size: .95rem; opacity: .75; }
+/* a .bk-widget.bk-widget azért kell, hogy a régi „még nincs választás” szabályoknál erősebb legyen:
+   az első gomb kattintás előtt is .active, de ugyanúgy kell viselkednie, mint a többinek */
+.bk-widget.bk-widget[data-step="pick"]:not([data-chosen]) .bk-mode-btn.active:not([hidden]) { background: var(--c-soft); }
+@media (hover: hover) { .bk-widget.bk-widget.bk-widget[data-step="pick"] .bk-mode-btn:not([hidden]):not(.bk-nohover):hover { background: #d5d2c9; } }
+.bk-widget.bk-widget.bk-widget.bk-widget[data-step="pick"][data-chosen] .bk-mode-btn.active:not([hidden]) { background: var(--c-dark); color: #fff; }
+.bk-widget[data-step="pick"] .bk-mode-btn:focus-visible { outline: 2px solid var(--c-dark); outline-offset: 3px; z-index: 1; }
+@media (min-width: 901px) { .bk-main { grid-template-columns: minmax(380px, 1fr) minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .bk-widget[data-step="pick"] .bk-mode-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+}
+
+/* enyhén lágyított sarkok a foglalásban és a gombokon; a fotók élesen vágottak maradnak */
+.btn, .btn-cta, .nav-cta, .bk-next-btn, #booking-submit, .nav-link-booking, .pass-start, .bk-slot, .bk-cal-day, .bk-field :is(input, select, textarea), .bk-pass-form input, .bk-change-btn, .bk-selection-badge, .bk-price-display, .bk-radio-wrap { border-radius: 8px; }
+.bk-check-box { border-radius: 3px; }
+.bk-price-display { box-shadow: none; }
+.bk-packages { gap: .7rem; padding: 1rem 0 1.4rem; border-bottom: 0; }
+.bk-packages > .bk-pkg-btn, .bk-packages > .bk-pkg-btn + .bk-pkg-btn { border: 0; border-radius: 14px; background: var(--c-soft); transition: background-color .25s, color .25s; }
+.bk-packages > .bk-pkg-btn::after { content: none; }
+@media (hover: hover) { .bk-packages > .bk-pkg-btn.bk-pkg-btn.bk-pkg-btn:not(.active):hover { background: #d5d2c9; } }
+.bk-pkg-note { padding-inline: 0; border-bottom: 0; font-size: 1rem; }
+.bk-duration-bar { padding: 1.3rem 0 1.5rem; }
+.bk-dur-rule { font-size: 1rem; }
+
+/* a bérlet kiemelt sávja a stúdióbérlés alatt */
+.bk-pass:not([hidden]) { display: block; margin-top: 1.3rem; padding: clamp(1.3rem, 2vw, 2rem) clamp(1.1rem, 1.7vw, 1.9rem); border: 1px solid var(--c-dark); border-radius: 14px; background: #fff; }
+.bk-pass-fej { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2.5rem; }
+.bk-pass:has(#bk-pass-aktiv:not([hidden])) .bk-pass-fej { display: none; }
+.bk-pass-cim { margin: 0 0 .35rem; font-family: var(--f-serif); font-size: clamp(1.7rem, 2.4vw, 2.5rem); font-weight: 300; line-height: 1.1; letter-spacing: -.025em; color: var(--c-dark); }
+.bk-pass-leiras { margin: 0; font-size: 1rem; color: var(--c-dark); }
+.bk-pass-gombok { display: flex; flex: none; gap: .6rem; }
+.bk-pass-gombok .btn { padding: .95rem 1.5rem; white-space: nowrap; }
+.bk-pass-form:not([hidden]) { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--c-border); }
+.bk-pass-form label, .bk-pass-hiba, .bk-pass-aktiv, .bk-pass-aktiv .bk-pass-link { font-size: 1rem; }
+
+/* naptár és időpontok: nagyobb napok, nagyobb betű */
+.bk-cal-title { font-size: clamp(1.6rem, 2vw, 2rem); }
+.bk-cal-nav { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; }
+.bk-cal-weekdays { font-size: 1rem; }
+.bk-cal-day { font-size: clamp(1.2rem, 1.5vw, 1.45rem); gap: 5px; }
+.bk-day-dot { width: 9px; height: 9px; }
+.bk-cal-legend, .bk-legend, .bk-cal-note, .bk-slots-hint, .bk-slots-note { font-size: 1rem; }
+.bk-slots-title { font-size: clamp(1.6rem, 2vw, 2rem); }
+.bk-slots-list { gap: .6rem; }
+.bk-slot { padding: 1.1rem 1.3rem; }
+.bk-slot-time { font-size: 1.15rem; }
+.bk-slot-label { font-size: 1rem; }
+@media (max-width: 900px) {
+  .bk-calendar > * { max-width: 36rem; }
+  .bk-pass-fej { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 640px) {
+  .bk-widget.bk-widget, .bk-widget.bk-widget[data-step] { margin-inline: -.6rem; padding: 1.2rem .9rem; border-radius: 16px; }
+  .bk-calendar { padding-inline: 0; }
+  .bk-cal-day { font-size: 1.25rem; }
+  .bk-packages { padding: 1rem 0 1.2rem; }
+  .bk-duration-bar, .bk-pkg-note { padding-inline: 0; }
+  .bk-slots-list, .bk-slots-header { padding-inline: 0; }
+  .bk-slot { padding: .9rem .8rem .85rem; }
+  .bk-slot-time { font-size: 1rem; }
+  .bk-slot-label { font-size: .9rem; }
+  .bk-mode-bar .bk-mode-sub { overflow-wrap: normal; }
+  .bk-pass-gombok { flex-wrap: wrap; }
+  .bk-pass-gombok .btn { flex: 1 1 9rem; padding-inline: .8rem; text-align: center; }
+}
+
+
+
+
+.bk-packages.bk-packages .bk-pkg-btn.bk-pkg-btn.active, .bk-packages.bk-packages .bk-pkg-btn.bk-pkg-btn.active :is(span, .ar-jov) { background-color: var(--c-dark); color: #fff; }
+
+/* a sikeres küldés után csak a visszajelzés látszik, a választó nem */
+.bk-widget:not([data-step="pick"]) .bk-mode-bar { display: none; }
+
+/* gyakori kérdések: összecsukva csak a felirat látszik, kattintásra nyílik a lista */
+#gyik { padding-block: clamp(2.2rem, 3.6vw, 3.4rem); }
+#gyik .section-header { position: relative; max-width: none; margin: 0; padding: 0 3.5rem 0 0; }
+#gyik .section-title { margin: 0; }
+#gyik .section-title.section-title--caps { font-size: clamp(2rem, 3.2vw, 2.7rem); line-height: 1.1; letter-spacing: -.02em; }
+#gyik .faq-all-toggle { display: block; position: absolute; inset: 0; width: 100%; background: none; border: 0; cursor: pointer; }
+#gyik .section-header::after { content: ''; position: absolute; right: 0; top: 50%; translate: 0 -50%; width: var(--jel); height: var(--jel); --jel: 1.4rem; background: linear-gradient(var(--c-dark), var(--c-dark)) center / 100% 1px no-repeat, linear-gradient(var(--c-dark), var(--c-dark)) center / 1px 100% no-repeat; transition: rotate .35s; }
+#gyik.faq-open .section-header { margin-bottom: clamp(1.8rem, 3vw, 3rem); }
+#gyik.faq-open .section-header::after { rotate: 45deg; background: linear-gradient(var(--c-dark), var(--c-dark)) center / 100% 1px no-repeat, linear-gradient(var(--c-dark), var(--c-dark)) center / 1px 100% no-repeat; }
+#gyik:not(.faq-open) .faq-list { display: none; }
+.faq-list { max-width: none; }
+.faq-item summary h3 { font-size: clamp(1.35rem, 1.9vw, 1.8rem); }
+.faq-item p { max-width: 70ch; }
+
+/* parkolás: balra a leírás, jobbra a térkép a lap széléig */
+.faq-parking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 calc(50% - 50vw); }
+.section--parking { padding-block: 0; }
+.parking-szoveg { padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5.5rem) clamp(3rem, 5vw, 5rem) var(--el); }
+.parking-szoveg .fanni-portfolio-label { margin: 0 0 1.4rem; }
+.parking-terkep { display: flex; flex-direction: column; justify-content: center; background: var(--c-soft); }
+.parking-terkep .parking-map { width: 100%; max-width: none; margin: 0; }
+.parking-terkep .parking-map img { width: 100%; height: auto; }
+.parking-terkep .parking-forras { margin: .8rem 0; }
+.parking-note { margin-bottom: 0; }
+
+/* kapcsolat: nagy elérhetőségek, alattuk a térkép széltől szélig */
+#kapcsolat { padding-bottom: 0; }
+.contact-detail-item > :not(.contact-detail-label) { font-family: var(--f-serif); font-size: clamp(1.5rem, 2.3vw, 2.4rem); font-weight: 300; font-variant-numeric: lining-nums; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
+.contact-details { border: 0; margin-bottom: clamp(3rem, 5vw, 5rem); padding-bottom: 0; }
+.contact-map { margin: 0 calc(50% - 50vw); opacity: 1; filter: grayscale(1); }
+.contact-map iframe { height: clamp(280px, 46vh, 480px); }
+
+@media (max-width: 900px) {
+  :root { --cim: min(12.6vw, 5.6rem); --cim-fel: min(12.6vw, 5.6rem); }
+  .rent-box:not(.pass-box), .gift-layout, .faq-parking { grid-template-columns: minmax(0, 1fr); }
+  .rent-kep { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  .rent-szoveg, .parking-szoveg, .gift-copy { max-width: none; padding: 3rem var(--el); }
+  .photographer-intro { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .photographer-portrait { width: 66vw; max-width: 22rem; }
+  .parking-terkep { order: -1; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .fanni-pkg-price .ar-jov { display: table; margin: .5rem 0 0; }
+  .fanni-pkg-price { text-align: left; }
+  .fanni-pkg-price, .fanni-pkg-price > [data-eddig], .fanni-pkg-price > [data-mettol] { font-size: 2.1rem; }
+}
+@media (max-width: 640px) {
+  .gear { margin-bottom: 0; }
+  .gear-list { margin-bottom: 0; }
+  #gyik .section-header { padding-right: 2.4rem; }
+  .bk-widget[data-step="pick"] .bk-mode-btn:not([hidden]) { padding: 1.1rem .85rem; }
+  .bk-widget[data-step="pick"] .bk-mode-title { font-size: min(6vw, 2rem); letter-spacing: -.025em; }
+  .bk-widget[data-step="pick"] .bk-mode-sub { margin-top: .35rem; font-size: .78rem; }
+}
+
+@media (hover: none) { .termek-nev span, .termek-nev svg { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .terem-nezet { animation: none; } .terem-sor { scroll-behavior: auto; } .termek-hatter { transition: none; } }
+
+/* foglalás */
+.bk-mode-btn::after { content: none; }
+.bk-cal-day--today { box-shadow: inset 0 0 0 1px var(--c-accent); }
+.bk-cal-day--today .bk-day-num { outline: 0; }
+
+/* parkolás: térkép egy íves sarokkal, keret nélküli leírások */
+.parking-map { border: 0; margin-bottom: .8rem; }
+.parking-forras { margin: 0 0 3rem; text-align: center; font-size: .8rem; color: var(--c-muted); }
+.parking-item { padding: 0; border: 0; background: none; }
+
+
+@media (max-width: 900px) {
+  .fanni-portfolio-col { border: 0 !important; }
+}
+@media (max-width: 640px) {
+  .gear, .rent-box { max-width: none; }
+  .gear-list { gap: 1.8rem 0; }
+  .gear-item:last-child { grid-column: 1 / -1; width: calc(50% - .7rem); margin-inline: auto; }
+}
+
