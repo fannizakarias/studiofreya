@@ -191,8 +191,12 @@ async function ujFoglalas(request, env) {
   const berletKod = kodTisztit(b.berlet_kod);
   let tulaj = null;
   if (berletKod) {
+    if (await kodTiltva(env, request)) return json({ error: KOD_TILTVA, berlet: true }, 429, request, env);
     tulaj = await env.FOGLALASOK.get(`ber:${berletKod}`, 'json');
-    if (!tulaj) return json({ error: NINCS_BERLET, berlet: true }, 422, request, env);
+    if (!tulaj) {
+      await rosszKod(env, request);
+      return json({ error: NINCS_BERLET, berlet: true }, 422, request, env);
+    }
     Object.assign(b, { nev: tulaj.nev, email: tulaj.email, telefon: tulaj.telefon });
   }
 
@@ -430,6 +434,20 @@ const tulajAdatok = r => Object.fromEntries(TULAJ_MEZOK.map(m => [m, r[m] || '']
 
 const kodTisztit = v => tisztit(v, 20).toUpperCase().replace(/[^A-Z0-9-]/g, '');
 
+/* Bérletkód-próbálgatás ellen: egy IP-ről óránként legfeljebb ennyi rossz kód;
+   utána egy óráig (az utolsó rossz próbától számítva) semmilyen kódot nem fogadunk el. */
+const KOD_RL_MAX = 20;
+const KOD_TILTVA = 'Túl sok hibás bérletkód. Próbáld újra egy óra múlva, vagy írj nekünk.';
+const kodRlKulcs = request => `rlk:${request.headers.get('CF-Connecting-IP') || 'ismeretlen'}`;
+async function kodTiltva(env, request) {
+  return (Number(await env.FOGLALASOK.get(kodRlKulcs(request))) || 0) >= KOD_RL_MAX;
+}
+async function rosszKod(env, request) {
+  const kulcs = kodRlKulcs(request);
+  const eddig = Number(await env.FOGLALASOK.get(kulcs)) || 0;
+  await env.FOGLALASOK.put(kulcs, String(eddig + 1), { expirationTtl: RL_WINDOW });
+}
+
 /* Összetéveszthető karakterek (0/O, 1/I/L) nélkül; nem kitalálható. */
 function ujBerletKod() {
   const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -511,8 +529,12 @@ async function berletFeltolt(env, rekord) {
 async function berletLekerdez(request, env) {
   const b = await request.json().catch(() => ({}));
   const kod = kodTisztit(b && b.kod);
+  if (await kodTiltva(env, request)) return json({ error: KOD_TILTVA }, 429, request, env);
   const evek = await berletEvenkent(env, kod);
-  if (!evek) return json({ error: NINCS_BERLET }, 404, request, env);
+  if (!evek) {
+    await rosszKod(env, request);
+    return json({ error: NINCS_BERLET }, 404, request, env);
+  }
   return json({ ok: true, kod, evek }, 200, request, env);
 }
 
@@ -533,8 +555,12 @@ async function ujBerletRendeles(request, env) {
   if (!berletEvek().includes(ev)) return json({ error: 'Erre az évre most nem rendelhető bérlet.', berlet: true }, 422, request, env);
 
   const kod = kodTisztit(b.berlet_kod);
+  if (kod && await kodTiltva(env, request)) return json({ error: KOD_TILTVA, berlet: true }, 429, request, env);
   const tulaj = kod ? await env.FOGLALASOK.get(`ber:${kod}`, 'json') : null;
-  if (kod && !tulaj) return json({ error: NINCS_BERLET, berlet: true }, 422, request, env);
+  if (kod && !tulaj) {
+    await rosszKod(env, request);
+    return json({ error: NINCS_BERLET, berlet: true }, 422, request, env);
+  }
 
   // Feltöltésnél elég a kód: mindig a bérlethez mentett adatokkal megy a rendelés.
   if (tulaj) Object.assign(b, tulajAdatok(tulaj));
